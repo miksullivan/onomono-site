@@ -619,6 +619,7 @@ window.addEventListener('hashchange', () => {
   if (bag.classList.contains('on')) closeBag();
   /* #newsletter is an in-page jump to the footer form, not a page */
   if (location.hash==='#newsletter' && current && current!=='#newsletter') { history.replaceState(null,'',current); $('#newsletter').scrollIntoView({behavior:'smooth'}); setTimeout(()=>$('#newsemail').focus({preventScroll:true}),400); return; }
+  if (location.hash==='#intro') { location.reload(); return; }
   if (location.hash==='#offer') { history.replaceState(null,'',current||location.pathname+location.search); maybePop(true); return; }
   current=location.hash; route(); });
 
@@ -831,9 +832,9 @@ document.addEventListener('keydown', e => { if (e.key==='Escape' && !$('#mobilem
   el.innerHTML = `<div class="tktrack" aria-hidden="true"><div class="tkrow">${seq}</div><div class="tkrow">${seq}</div></div>`;
   document.querySelector('.foot').before(el); })();
 /* Intro loader: once per session, skippable, off for reduced motion */
-(() => { let seen=false; try{seen=!!sessionStorage.getItem('onomono-intro'); sessionStorage.setItem('onomono-intro','1')}catch(e){}
+(() => { const force=location.hash==='#intro'; if(force) history.replaceState(null,'',location.pathname+location.search); let seen=false; try{seen=!!sessionStorage.getItem('onomono-intro'); sessionStorage.setItem('onomono-intro','1')}catch(e){}
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (seen || reduce || /offer/.test(location.hash)) return;
+  if (!force && (seen || reduce || /offer/.test(location.hash))) return;
   const ov = document.createElement('div'); ov.className='intro'; ov.setAttribute('aria-hidden','true');
   const pics = ['logo-hoodie','circle-tee-blue','tote-yellow','triangle-tee','circle-sweat-orange','square-tee-white','spot-sweat','circle-tee-red','tee-blue-street','circle-sweat-blue','label-detail','tote-mono'];
   const cols = ['#f08a1c','#2a9fd8','#d8f000','#000','#fff'];
