@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONOMONO store</title>
+<meta name="claude:search" content="A working online store for the ONOMONO brand in a minimal fashion-retail style. The homepage opens on a full-screen split image with the giant wordmark, then an edge-to-edge product grid and category tiles. Shoppers browse four categories, search, open product pages with an image slider and size picker, use a slide-in bag and check out to an order confirmation, with a newsletter signup in the footer.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <nav class="cats" id="catnav" aria-label="Categories"></nav>
+  <a class="tl cobk" href="#cart">Back to bag</a>
+  <a class="logo" href="#home" aria-label="ONOMONO home"><img src="logo.svg" alt="ONOMONO"></a>
+  <div class="tools">
+    <span class="cell"><button class="tl" id="searchbtn">Search</button></span>
+    <span class="cell"><button class="tl" id="bagbtn" aria-controls="bag">Bag <span id="count">0</span></button></span>
+  </div>
+</header>
+
+<div class="hrule pagerule"></div>
+<main id="view" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="footgrid">
+    <nav aria-label="Shop"><h2 class="lbl">Shop</h2><div id="footcats"></div></nav>
+    <nav aria-label="Help"><h2 class="lbl">Help</h2>
+      <a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#sizes">Size guide</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#terms">Privacy and terms</a>
+    </nav>
+    <nav aria-label="Follow"><h2 class="lbl">Follow</h2><a href="#contact">Instagram</a><a href="#contact">Twitter</a><a href="https://mister.studio" target="_blank" rel="noopener">Mister</a></nav>
+    <section class="footnews" id="newsletter">
+      <h2 class="lbl">Newsletter</h2>
+      <p>New drops, restocks and stories. No spam, unsubscribe any time.</p>
+      <form id="newsform" class="newsform" novalidate>
+        <label class="sr" for="newsemail">Email address</label>
+        <input id="newsemail" type="email" placeholder="Email address" autocomplete="email" required>
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p id="newsmsg" class="msg" role="status"></p>
+    </section>
+  </div>
+  <img src="logo.svg" alt="" class="footlogo">
+  <div class="footbase"><span></span><span>© <span id="yr"></span> ONOMONO™</span><span>Preview build · placeholder products · test checkout</span></div>
+</footer>
+
+<button class="menupill" id="menubtn" aria-expanded="false" aria-controls="mobilemenu">Menu</button>
+<nav class="mobilemenu" id="mobilemenu" hidden aria-label="Menu"></nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="bag" id="bag" aria-label="Bag" aria-hidden="true" tabindex="-1">
+  <div class="baghead"><h2 class="lbl">Bag (<span id="bagcount">0</span>)</h2><button class="tl" id="bagclose">Close</button></div>
+  <div class="bagbody" id="bagbody"></div>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog class="sg" id="sizeguide" aria-labelledby="sgh">
+  <div class="sghead"><h2 id="sgh">Size guide</h2><button class="nlx" id="sgclose" type="button" aria-label="Close">×</button></div>
+  <div id="sgbody"></div>
+</dialog>
+<aside class="nlpop" id="nlpop" aria-labelledby="nlpoph" hidden>
+  <button class="nlx" id="nlx" type="button" aria-label="Close">×</button>
+  <h2 class="nlh" id="nlpoph">New drops and restocks first</h2>
+  <p class="nlp">Join the ONOMONO list. No spam, unsubscribe any time.</p>
+  <form id="nlform" class="newsform" novalidate>
+    <label class="sr" for="nlemail">Email address</label>
+    <input id="nlemail" type="email" placeholder="Email address" autocomplete="email" required>
+    <button class="btn" type="submit">Subscribe</button>
+  </form>
+  <p class="nlmsg" id="nlmsg" role="status" aria-live="polite"></p>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>
