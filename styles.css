@@ -1132,3 +1132,7 @@ body:not(.inner) #view>.wall.one+.strip{padding-top:calc(var(--s5) - 14px)}
 .statement .inlogo{display:inline-block;height:.72em;width:auto;vertical-align:baseline;margin:0 .04em}
 .statement .inlogo{height:1.44em;margin:-.36em .06em -.1em}
 .posts{column-gap:calc(var(--pad) / 2)}
+.posts .post .pt{font-size:calc(38px - 1px);line-height:1.1;font-weight:500;letter-spacing:-.01em;text-wrap:balance;margin-top:4px}
+@media(min-width:761px){.posts .post .pt{font-size:calc(55px - 1px);line-height:1.05}}
+.posts .post .pt{font-size:calc(26px - 1px);line-height:1.15}
+@media(min-width:761px){.posts .post .pt{font-size:calc(clamp(24px,2.6vw,36px) - 1px);line-height:1.12}}
