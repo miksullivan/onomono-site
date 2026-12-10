@@ -1118,3 +1118,4 @@ body.jpage .ticker{margin-top:0}
 @media(min-width:761px){body.inner .pdp+.stickybuy+.strip,body.inner .pdp+.strip{padding-top:var(--s5)}}
 .article>.jmeta:first-child{margin-top:11px}
 @media(max-width:760px){.wall.one{padding-left:var(--pad);scroll-padding-left:var(--pad)}}
+.wall.one{padding-left:var(--pad);scroll-padding-left:var(--pad)}
