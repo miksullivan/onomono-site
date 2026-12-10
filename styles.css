@@ -1122,3 +1122,10 @@ body.jpage .ticker{margin-top:0}
 .wall.one .card .meta{padding-left:0;padding-right:0}.wall.one{gap:0 var(--pad,16px)}
 .wall.one{gap:0 calc(var(--pad) / 2)}
 .wall.one{gap:0}.wall.one .card .meta{padding-right:20px}
+/* home: one gap above every section title, one gap title->content */
+body:not(.inner) #view>.strip{padding-top:var(--s5);padding-bottom:14px}
+body:not(.inner) #view>.statement+.strip{padding-top:calc(var(--s5) - 96px)}
+body:not(.inner) #view>.strip .secr{margin-bottom:-6px}
+@media(max-width:760px){body:not(.inner) #view>.strip{padding-top:96px}body:not(.inner) #view>.statement+.strip{padding-top:48px}}
+body:not(.inner) #view>.wall.one+.strip{padding-top:calc(var(--s5) - 14px)}
+@media(max-width:760px){body:not(.inner) #view>.wall.one+.strip{padding-top:82px}}
