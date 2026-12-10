@@ -1140,3 +1140,8 @@ body:not(.inner) #view>.wall.one+.strip{padding-top:calc(var(--s5) - 14px)}
 .top #catnav a[aria-current],.top .cats a[aria-current],.top a[aria-current]{text-decoration:none;background-size:0 1px;font-weight:500}.top a[aria-current]:hover{background-size:100% 1px}
 .sizes label:only-of-type,.sizes label:only-of-type:hover{pointer-events:none;cursor:default;border-color:var(--ink);background:none;color:var(--ink)}
 .top .cats a{font-weight:400}.top .cats a[aria-current]{font-weight:500}
+@media(min-width:761px){.pdp .pdpmore{display:grid;grid-template-columns:1fr 1fr;column-gap:0;padding-right:0;padding-top:0}
+.pdp .pdpmore .desc{padding-right:40px;padding-top:calc(32px + 14px)}
+.pdp .pdpmore .acc{border-left:1px solid var(--ink);padding-left:40px;padding-right:var(--pad);padding-top:32px}}
+@media(min-width:761px){body.inner .pdp .gal .pdpmore{padding-right:0}body.inner .pdp .gal .pdpmore .acc{padding-right:var(--pad)}}
+@media(min-width:761px){body.inner .pdp .gal{padding-bottom:0}body.inner .pdp .gal .pdpmore>*{padding-bottom:32px}}
