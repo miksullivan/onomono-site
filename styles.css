@@ -1139,3 +1139,4 @@ body:not(.inner) #view>.wall.one+.strip{padding-top:calc(var(--s5) - 14px)}
 .sizes:has(label:only-of-type){grid-template-columns:1fr}.sizes label:only-of-type{grid-column:1/-1}
 .top #catnav a[aria-current],.top .cats a[aria-current],.top a[aria-current]{text-decoration:none;background-size:0 1px;font-weight:500}.top a[aria-current]:hover{background-size:100% 1px}
 .sizes label:only-of-type,.sizes label:only-of-type:hover{pointer-events:none;cursor:default;border-color:var(--ink);background:none;color:var(--ink)}
+.top .cats a{font-weight:400}.top .cats a[aria-current]{font-weight:500}
