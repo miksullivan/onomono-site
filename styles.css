@@ -1137,3 +1137,4 @@ body:not(.inner) #view>.wall.one+.strip{padding-top:calc(var(--s5) - 14px)}
 .posts .post .pt{font-size:calc(26px - 1px);line-height:1.15}
 @media(min-width:761px){.posts .post .pt{font-size:calc(clamp(24px,2.6vw,36px) - 1px);line-height:1.12}}
 .sizes:has(label:only-of-type){grid-template-columns:1fr}.sizes label:only-of-type{grid-column:1/-1}
+.top #catnav a[aria-current],.top .cats a[aria-current],.top a[aria-current]{text-decoration:none;background-size:0 1px;font-weight:500}.top a[aria-current]:hover{background-size:100% 1px}
