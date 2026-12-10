@@ -1115,3 +1115,4 @@ body.jpage .ticker{margin-top:0}
 .article .artquote p{font-size:calc(clamp(32px,4vw,64px) - 1px);line-height:1.08;max-width:31ch;margin:0 auto}
 @media(max-width:760px){.article .artquote p{font-size:calc(32px - 1px)}}
 @media(min-width:761px){body.inner .pdp+.strip{padding-top:var(--s5)}}
+@media(min-width:761px){body.inner .pdp+.stickybuy+.strip,body.inner .pdp+.strip{padding-top:var(--s5)}}
