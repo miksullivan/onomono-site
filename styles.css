@@ -1130,3 +1130,4 @@ body:not(.inner) #view>.strip .secr{margin-bottom:-6px}
 body:not(.inner) #view>.wall.one+.strip{padding-top:calc(var(--s5) - 14px)}
 @media(max-width:760px){body:not(.inner) #view>.wall.one+.strip{padding-top:82px}}
 .statement .inlogo{display:inline-block;height:.72em;width:auto;vertical-align:baseline;margin:0 .04em}
+.statement .inlogo{height:1.44em;margin:-.36em .06em -.1em}
