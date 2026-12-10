@@ -1121,3 +1121,4 @@ body.jpage .ticker{margin-top:0}
 .wall.one{padding-left:var(--pad);scroll-padding-left:var(--pad)}
 .wall.one .card .meta{padding-left:0;padding-right:0}.wall.one{gap:0 var(--pad,16px)}
 .wall.one{gap:0 calc(var(--pad) / 2)}
+.wall.one{gap:0}.wall.one .card .meta{padding-right:20px}
