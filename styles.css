@@ -1116,3 +1116,4 @@ body.jpage .ticker{margin-top:0}
 @media(max-width:760px){.article .artquote p{font-size:calc(32px - 1px)}}
 @media(min-width:761px){body.inner .pdp+.strip{padding-top:var(--s5)}}
 @media(min-width:761px){body.inner .pdp+.stickybuy+.strip,body.inner .pdp+.strip{padding-top:var(--s5)}}
+.article>.jmeta:first-child{margin-top:11px}

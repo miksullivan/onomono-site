@@ -330,7 +330,6 @@ const views = {
       [...pr.images, ...pool].forEach(src=>{ if (im.length<2 && !used.has(src)) { im.push(src); used.add(src); } });
       return `<div class="artpics n${im.length}">${im.map(src=>`<a class="ph" href="#${pr.id}"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></a>`).join('')}</div>`; };
     return `<article class="article">
-      <nav class="artcrumb" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#journal">Journal</a></nav>
       <p class="jmeta">${esc(x.cat)}<span class="dot"></span>${esc(x.date)}<span class="dot"></span>By the ONOMONO studio</p>
       <h1>${esc(x.title)}</h1>
       <div class="artbody"><p class="artintro">${esc(x.body[0])}</p></div>
@@ -394,7 +393,6 @@ const views = {
     <div class="stickybuy" id="stickybuy" aria-hidden="true"><span class="sbn">${esc(p.name)}<span class="price">${fmt(p.price)}</span></span><button type="button" class="btn" id="sbbtn" tabindex="-1">Add to bag</button></div>
     <div class="strip"><h2>You might also like</h2><span class="secr"><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
     <section class="wall one alsolike">${[...more, ...PRODUCTS.filter(x=>x!==p && !more.includes(x))].slice(0,6).map(card).join('')}</section>
-    <nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#shop">Shop</a> / <a href="#${c.id}">${esc(c.name)}</a> / <span aria-current="page">${esc(p.name)}</span></nav>
     <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Home','#home'],['Shop','#shop'],[c.name,'#'+c.id],[p.name,'#'+p.id]].map(([n,u],i)=>({'@type':'ListItem',position:i+1,name:n,item:location.origin+location.pathname+u}))}).replace(/</g,'\\u003c')}</script>`;
   },
   cart(){
