@@ -308,7 +308,7 @@ const views = {
       <div class="midr"><p class="midsub">Join the list for new drops, restocks and stories from the studio.</p>
       <form class="newsform" id="midform" novalidate><label class="sr" for="midemail">Email address</label><input id="midemail" type="email" placeholder="Email address" autocomplete="email" required><button type="submit" class="btn">Sign up</button></form>
       <p class="midmsg" id="midmsg" role="status"></p></div></section>
-    <section class="statement"><span class="lbl">About</span><p>Designed in the UK. Made to last. ONOMONO makes bold, graphic garments from high-quality materials, built to be worn hard and kept for years. Every graphic is screen printed by hand in small runs, so no two batches are quite the same. We make fewer things, better, and stand behind every one of them.</p></section>
+    <section class="statement"><span class="lbl">About</span><p>Designed in the UK. Made to last. <img class="inlogo" src="logo.svg" alt="ONOMONO"> makes bold, graphic garments from high-quality materials, built to be worn hard and kept for years. Every graphic is screen printed by hand in small runs, so no two batches are quite the same. We make fewer things, better, and stand behind every one of them.</p></section>
     ${latestPosts()}`;
   },
   shop(){ return listing('Shop', PRODUCTS); },
