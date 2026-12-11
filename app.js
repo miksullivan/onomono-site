@@ -330,17 +330,25 @@ const views = {
     const pics = pid => { const pr = byId(pid); if (!pr || !pr.images) return ''; const im = [];
       [...pr.images, ...pool].forEach(src=>{ if (im.length<2 && !used.has(src)) { im.push(src); used.add(src); } });
       return `<div class="artpics n${im.length}">${im.map(src=>`<a class="ph" href="#${pr.id}"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></a>`).join('')}</div>`; };
-    return `<article class="article">
-      <p class="jmeta">${esc(x.cat)}<span class="dot"></span>${esc(x.date)}<span class="dot"></span>By the ONOMONO studio</p>
-      <h1>${esc(x.title)}</h1>
-      <div class="artbody"><p class="artintro">${esc(x.body[0])}</p></div>
-      <div class="ph arthero"><img src="${I(x.img)}" alt=""></div>
-      <div class="artbody">${x.body.slice(1, x.body.length>2 ? -1 : undefined).map(t=>`<p>${esc(t)}</p>`).join('')}</div>
-      ${x.body.length>2 ? `<blockquote class="artquote"><p>${esc(x.body[x.body.length-1])}</p></blockquote>` : ''}
-      ${secs.map(([h,t,pid],n)=>{ const pr=byId(pid); return `<section class="artsec"><h2>${esc(h)}</h2>
-        <div class="artbody"><p>${esc(t)}${pr?` Shop the <a class="link" href="#${pr.id}">${esc(pr.name)}</a>.`:''}</p></div>${pics(pid)}</section>`; }).join('')}
-      <section class="artsec artfaq"><h2>Questions</h2><div class="artbody">${POST_FAQ.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</div></section>
-      <p class="artback"><a class="link" href="#journal">Back to Journal</a></p>
+    const strip = (() => { const out=[]; secs.forEach(([h,,pid])=>{ const pr=byId(pid); if(!pr||!pr.images) return; const src=[...pr.images,...pool].find(z=>!used.has(z)); if(src && out.length<3){ used.add(src); out.push([src, (pr.images||[]).includes(src) ? pr : (PRODUCTS.find(q=>(q.images||[]).includes(src))||pr)]); } }); return out; })();
+    const quote = x.body.length>2 ? x.body[x.body.length-1] : '';
+    const paras = x.body.slice(0, quote ? -1 : undefined);
+    const topics = [[x.cat,'#journal'], ...[...new Set(secs.map(z=>z[2]))].map(byId).filter(Boolean).map(pr=>[pr.name,'#'+pr.id])];
+    const mins = Math.max(2, Math.round((x.body.join(' ')+secs.map(z=>z[1]).join(' ')).split(/\s+/).length/200));
+    return `<article class="article nr">
+      <header class="nrhead">
+        <p class="nrmeta"><span>${esc(x.cat)}</span><span>${esc(x.date)}</span><span>${mins} min read</span></p>
+        <h1>${esc(x.title)}</h1>
+        <div class="nrtools"><button type="button" class="nrbtn" data-copylink>Copy link</button><a class="nrbtn" href="${I(x.img)}" download>Download image</a></div>
+      </header>
+      <figure class="nrhero ph"><img src="${I(x.img)}" alt=""></figure>
+      ${strip.length ? `<div class="nrmedia">${strip.map(([src,pr])=>`<a class="nrm" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span><span class="nrcap">${esc(pr.name)}</span></a>`).join('')}</div>` : ''}
+      ${secs.length ? `<section class="nrfacts" aria-label="Key facts"><h2 class="nrlabel">Key facts</h2><dl>${secs.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl></section>` : ''}
+      <section class="nrbody"><h2 class="nrlabel">The story</h2><div class="nrtext">
+        ${paras.map((t,n)=>`<p${n?'':' class="nrlead"'}>${esc(t)}</p>`).join('')}
+        ${quote ? `<blockquote class="nrquote"><p>${esc(quote)}</p><cite>The ONOMONO studio</cite></blockquote>` : ''}
+      </div></section>
+      <section class="nrtopics"><h2 class="nrlabel">Topics</h2><div>${topics.map(([n,u])=>`<a href="${u}">${esc(n)}</a>`).join('')}</div></section>
     </article>
     ${(()=>{ const ids=[...new Set(secs.map(z=>z[2]).filter(byId))]; const list=ids.map(byId); PRODUCTS.forEach(q=>{ if(list.length<4 && !list.includes(q)) list.push(q); });
       return `<div class="strip"><h2>Shop the story</h2><span class="secr"><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div><section class="wall one">${list.map(card).join('')}</section>`; })()}
@@ -935,3 +943,8 @@ document.addEventListener('click', e => { const a=e.target.closest('[data-jump]'
   addEventListener('scroll',()=>cur.classList.remove('on'),{passive:true});
   addEventListener('hashchange',()=>{ if(!lb.hidden) close(); });
 })();
+
+/* Article: copy link */
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-copylink]'); if (!b) return;
+  const done = () => { b.textContent = 'Link copied'; setTimeout(()=>{ b.textContent = 'Copy link'; }, 2000); };
+  try { navigator.clipboard.writeText(location.href).then(done, done); } catch (_) { done(); } });

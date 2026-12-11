@@ -1439,3 +1439,51 @@ html.lbon,html.lbon body{overflow:hidden}
   body.menuon .top{z-index:36;transform:none!important}
   .mobilemenu{padding-top:var(--hh);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 }
+/* ===== Journal article: newsroom layout ===== */
+.article.nr{display:block;padding:0;border-bottom:1px solid var(--ink)}
+.nr .nrhead{padding:var(--s3) var(--pad) var(--s3);display:grid;gap:var(--s1)}
+.nr .nrmeta{margin:0;display:flex;flex-wrap:wrap;gap:6px 20px;font:500 14px/1 var(--ff);text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.nr .nrmeta span:first-child{color:var(--ink)}
+.article.nr .nrhead h1{margin:0;font:500 clamp(40px,5.2vw,84px)/1.02 var(--ff);letter-spacing:-.01em;max-width:18ch;text-wrap:balance;text-transform:none;text-align:left}
+.nr .nrtools{display:flex;gap:10px;flex-wrap:wrap}
+.nrbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font:500 14px/1 var(--ff);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.nrbtn:hover,.nrbtn:focus-visible{background:var(--ink);color:var(--bg)}
+.nr .nrhero{margin:0;aspect-ratio:16/9;width:100%}
+.nr .nrhero img{width:100%;height:100%;object-fit:cover}
+.nr .nrmedia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.nr .nrm{display:grid;color:inherit;text-decoration:none}
+.nr .nrm+.nrm{border-left:1px solid var(--ink)}
+.nr .nrm .ph{aspect-ratio:1;overflow:hidden}
+.nr .nrm img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.nr .nrm:hover img{transform:scale(1.03)}
+.nr .nrcap{padding:12px var(--pad);font:500 14px/1.2 var(--ff);text-transform:uppercase;letter-spacing:.03em;border-top:1px solid var(--ink)}
+.nr .nrfacts,.nr .nrbody,.nr .nrtopics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--pad);padding:var(--s3) var(--pad);border-top:1px solid var(--ink)}
+.nr .nrlabel{margin:0;font:500 14px/1.2 var(--ff);text-transform:uppercase;letter-spacing:.03em}
+.nr .nrfacts dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1) var(--pad)}
+.nr .nrfacts dt{font:500 18px/1.25 var(--ff);margin:0 0 8px}
+.nr .nrfacts dd{margin:0;font-size:15px;line-height:1.5;color:#555}
+.nr .nrtext{max-width:680px;display:grid;gap:18px;font-size:18px;line-height:1.6}
+.nr .nrtext p{margin:0}
+.nr .nrtext .nrlead{font-size:clamp(22px,1.9vw,28px);line-height:1.3;font-weight:500}
+.nr .nrtext a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.nr .nrquote{margin:14px 0;padding:0 0 0 var(--s1);border-left:2px solid var(--ink)}
+.nr .nrquote p{font:500 clamp(22px,1.9vw,28px)/1.3 var(--ff)}
+.nr .nrquote p::before{content:"“"}.nr .nrquote p::after{content:"”"}
+.nr .nrquote cite{display:block;margin-top:12px;font:500 14px/1 var(--ff);font-style:normal;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.nr .nrtopics div{display:flex;flex-wrap:wrap;gap:8px}
+.nr .nrtopics a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;color:inherit;text-decoration:none;font:500 14px/1 var(--ff);text-transform:uppercase;letter-spacing:.03em;transition:background .2s,color .2s}
+.nr .nrtopics a:hover,.nr .nrtopics a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){
+  .nr .nrhead{padding:var(--s1) var(--pad);gap:18px}
+  .article.nr .nrhead h1{font-size:36px;line-height:1.05}
+  .nr .nrmeta{font-size:12px;gap:6px 14px}
+  .nr .nrhero{aspect-ratio:4/5}
+  .nr .nrmedia{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nr .nrcap{font-size:11px;padding:10px 8px}
+  .nr .nrfacts,.nr .nrbody,.nr .nrtopics{grid-template-columns:1fr;gap:18px;padding:var(--s1) var(--pad)}
+  .nr .nrfacts dl{grid-template-columns:1fr;gap:18px}
+  .nr .nrfacts dt{font-size:17px;margin-bottom:6px}
+  .nr .nrtext{font-size:16px;gap:16px}
+  .nr .nrtext .nrlead,.nr .nrquote p{font-size:20px}
+}
+.nr .nrm{grid-template-rows:auto 1fr;align-content:start}
