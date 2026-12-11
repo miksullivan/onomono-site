@@ -833,7 +833,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#notifybtn')) { const bx=$('#notifybox'), b=$('#notifybtn'); bx.hidden=!bx.hidden; b.setAttribute('aria-expanded',String(!bx.hidden)); if(!bx.hidden) $('#notifyemail').focus(); }
   if (e.target.closest('#notifygo')) { const v=$('#notifyemail').value.trim(), m=$('#notifymsg'); if (rules.email(v)!==true) { m.textContent='Enter a valid email address.'; $('#notifyemail').focus(); return; }
     const list=store.get('notify',[]); list.push({id:location.hash.slice(1), size:$('#notifysize').value, email:v}); store.set('notify',list);
-    m.textContent=`We'll email you when ${$('#notifysize').value} is back.`; }
+    const bx=$('#notifybox'); bx.style.minHeight=bx.offsetHeight+'px'; bx.classList.add('done'); m.textContent=`Thanks, we'll email you when ${$('#notifysize').value} is back.`; m.focus&&m.setAttribute('tabindex','-1'); m.focus(); }
 });
 /* Sticky Add to bag bar (mobile): shows once the main button scrolls away */
 const sbIO = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(en=>{ const sb=$('#stickybuy'); if (sb) sb.classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top<0); document.body.classList.toggle('sbon', !!sb && sb.classList.contains('on')); })) : null;

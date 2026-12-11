@@ -1377,3 +1377,9 @@ html.lbon,html.lbon body{overflow:hidden}
 .pdpb .notify{margin-top:11px}.pdpb .notify+.pbsg{margin-top:10px}@media(max-width:760px){.pdpb .notify{margin-top:8px}.pdpb .notify~#addbtn{margin-top:15px}}
 .foot nav a,.foot .footnews>p:not(.msg){color:#555}.foot nav a:hover,.foot nav a:focus-visible{color:var(--ink)}.foot nav a{transition:color .2s}
 .pdpb #notifybtn,.pdpb #stockmsg{font-size:15px}@media(max-width:760px){.pdpb #notifybtn,.pdpb #stockmsg{font-size:14px}}
+/* Notify me: confirmation replaces the form in place */
+.notifybox.done{display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);box-sizing:border-box;padding:16px}
+.notifybox.done>:not(#notifymsg){display:none!important}
+.notifybox.done #notifymsg{margin:0;color:var(--ink);font-size:15px;text-align:center;outline:0}
+@media(max-width:760px){.notifybox.done #notifymsg{font-size:14px}}
+.notifybox.done{width:100%}
