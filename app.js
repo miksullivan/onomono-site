@@ -342,17 +342,21 @@ const views = {
           <button type="button" class="nrcopy" data-copylink>Copy link</button></div>
       </header>
       <figure class="nrhero ph"><img src="${I(x.img)}" alt=""></figure>
-      ${strip.length ? `<div class="nrmedia">${strip.map(([src,pr])=>`<a class="nrm" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span><span class="nrcap">${esc(pr.name)}</span></a>`).join('')}</div>` : ''}
-      ${secs.length ? `<section class="nrfacts" aria-label="Key facts"><h2 class="nrlabel">Key facts</h2><dl>${secs.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl></section>` : ''}
-      <section class="nrbody"><h2 class="nrlabel">The story</h2><div class="nrtext">
-        ${paras.map((t,n)=>`<p${n?'':' class="nrlead"'}>${esc(t)}</p>`).join('')}
-        ${quote ? `<blockquote class="nrquote"><p>${esc(quote)}</p><cite>The ONOMONO studio</cite></blockquote>` : ''}
-      </div></section>
-      <section class="nrtopics"><h2 class="nrlabel">Topics</h2><div>${topics.map(([n,u])=>`<a href="${u}">${esc(n)}</a>`).join('')}</div></section>
+      <div class="nrdl"><a class="nrpill" href="${I(x.img)}" download>Download images</a></div>
+      <div class="nrintro">
+        <div class="nrgrid">${strip.map(([src,pr],n)=>`<a class="nrg nrg${n}" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span>${n===0?'<img class="nrlogo" src="logo.svg" alt="ONOMONO">':''}</a>`).join('')}</div>
+        ${secs.length ? `<dl class="nrfacts" aria-label="Key facts">${secs.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}
+      </div>
+      <div class="nrtext">
+        ${paras.map(t=>`<p>${esc(t)}</p>`).join('')}
+        ${quote ? `<p>“${esc(quote.replace(/\.$/,''))},” says the ONOMONO studio.</p>` : ''}
+        ${(()=>{ const ps=[...new Set(secs.map(z=>z[2]))].map(byId).filter(Boolean); return ps.length ? `<p>Shop the pieces from this story: ${ps.map(pr=>`<a href="#${pr.id}">${esc(pr.name)}</a>`).join(', ')}.</p>` : ''; })()}
+      </div>
+      <div class="nrend"><img class="nrmark" src="logo.svg" alt="" aria-hidden="true"><div class="nrtags">${topics.map(([n,u])=>`<a href="${u}">${esc(n)}</a>`).join('')}</div></div>
     </article>
     ${(()=>{ const ids=[...new Set(secs.map(z=>z[2]).filter(byId))]; const list=ids.map(byId); PRODUCTS.forEach(q=>{ if(list.length<4 && !list.includes(q)) list.push(q); });
       return `<div class="strip"><h2>Shop the story</h2><span class="secr"><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div><section class="wall one">${list.map(card).join('')}</section>`; })()}
-    <div class="strip"><h2>More stories</h2><a class="link" href="#journal">View all</a></div><section class="posts">${rel.map(postCard).join('')}</section>`;
+    <section class="nrmore"><h2>Read more</h2><div class="nrcards">${rel.map(r=>`<a class="nrcard" href="#${r.id}"><span class="ph"><img src="${I(r.img)}" alt="" loading="lazy"></span><span class="nrcat">${esc(r.cat)}</span><span class="nrct">${esc(r.title)}</span></a>`).join('')}</div></section>`;
   },
   notfound(){
     return `<section class="nf"><h1>This page is off the grid</h1><p>Whatever was here has wandered off. Probably wearing something heavyweight.</p>
