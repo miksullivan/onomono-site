@@ -205,7 +205,7 @@ const POST_FAQ = [
   ['Do you restock sold-out items?','Most core pieces come back. Sign up to the newsletter to hear first.'],
 ];
 const postById = id => POSTS.find(x=>x.id===id);
-const postCard = x => `<a class="post" href="#${x.id}"><div class="ph"><img src="${I(x.img)}" alt="" loading="lazy"></div><span class="pt"><span>${esc(x.title)}</span></span><span class="pd">${esc(x.date)}</span></a>`;
+const postCard = x => `<a class="post" href="#${x.id}"><div class="ph"><img src="${I(x.img)}" alt="" loading="lazy"></div><span class="pd">${esc(x.date)}</span><span class="pt"><span>${esc(x.title)}</span></span></a>`;
 const latestPosts = () => `<div class="strip"><h2>Journal</h2><a class="link" href="#journal">View all</a></div>
     <section class="posts">${POSTS.slice(0,3).map(postCard).join('')}</section>`;
 
