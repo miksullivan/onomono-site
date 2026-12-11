@@ -1291,3 +1291,7 @@ details.pbsec>summary:hover h2{color:inherit}
 }
 @media(max-width:760px){.pbtoc{display:none}}
 @media(max-width:760px){.pdpb .pbinfo{padding-bottom:24px}.pdpb .pbnote{margin-bottom:0}}
+/* Mobile menu: big logo pinned to the bottom of the screen */
+.mobilemenu{display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.mobilemenu .mlogo{margin-top:auto;padding-top:28px;box-sizing:content-box}
+body.greypage .mobilemenu{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
