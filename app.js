@@ -294,7 +294,7 @@ const views = {
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
     const LOOK = [['logo-hoodie','logo-hoodie','label-detail'],['tee-blue-street','triangle-tee','triangle-tee'],['circle-sweat-blue','circle-sweat','circle-sweat-orange'],
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','tote-mono'],['circle-tee-blue','circle-tee','circle-tee-red']];
-    const tile = ([img,id,alt]) => { const p=byId(id); return `<a class="look" href="#${id}"><div class="swap">${pic(I(img))}${pic(I(alt))}</div>
+    const tile = ([img,id,alt]) => { const p=byId(id); return `<a class="look" href="#${id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${p.sizes&&p.sizes.length>1?'Find your size':'Shop now'}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(p.name)}</span><span class="price">${fmt(p.price)}</span></span></span></a>`; };
     return `<section class="editorial" aria-label="Lookbook"><div class="herohead"><h1>Bold shapes, heavy cotton.</h1></div>
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}

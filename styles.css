@@ -1424,3 +1424,18 @@ html.lbon,html.lbon body{overflow:hidden}
 @media(max-width:760px){#notifysize{font-size:14px}}
 @media(max-width:760px){.foot nav a{line-height:18px;padding:4px 0}}
 @media(max-width:760px){.herohead h1{white-space:nowrap}}
+/* Hero tiles: same Find your size reveal; lift the name/price above it */
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+  .look .swap{overflow:hidden}
+  .look:hover .fys{transform:none}
+  .look .lookinfo{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .look:hover .lookinfo{transform:translateY(-51px)}
+}
+/* Mobile: header hamburger on every page, no floating pill */
+@media(max-width:760px){
+  .menupill,body.sbon .menupill{display:none!important}
+  .top .tools .hamcell{display:flex!important;border-left:0}
+  .top .tools .hamcell>.tl{min-width:0;padding:0 18px}
+  body.menuon .top{z-index:36;transform:none!important}
+  .mobilemenu{padding-top:var(--hh);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
