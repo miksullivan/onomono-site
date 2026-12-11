@@ -1487,3 +1487,5 @@ html.lbon,html.lbon body{overflow:hidden}
   .nr .nrtext .nrlead,.nr .nrquote p{font-size:20px}
 }
 .nr .nrm{grid-template-rows:auto 1fr;align-content:start}
+/* Mobile: no carousel arrows, swiping is obvious */
+@media(max-width:760px){.strip .arrows{display:none!important}}
