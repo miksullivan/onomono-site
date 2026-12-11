@@ -829,6 +829,12 @@ document.addEventListener('click', e => { const b=e.target.closest('[data-cw]');
   $$('.swatches [data-cw]').forEach(x=>x.setAttribute('aria-checked', String(x===b))); $('#colname').textContent=cw[0];
   const first=$('#slides .ph img'); if (first) first.src=I(cw[1]); });
 /* Notify me */
+document.addEventListener('click', e => { const l=e.target.closest('.pdpb .sizes label.so'); if (!l) return; e.preventDefault();
+  const nf=$('.pdpb .notify'); if (!nf) return; const z=$('#'+l.htmlFor).value;
+  $$('.pdpb .sizes input[name=size]:checked').forEach(i=>{ i.checked=false; i.dispatchEvent(new Event('change',{bubbles:true})); });
+  $$('.pdpb .sizes label.pick').forEach(x=>x.classList.remove('pick')); l.classList.add('pick');
+  nf.classList.add('on'); const bx=$('#notifybox'); if (!bx.classList.contains('done')) { bx.hidden=false; $('#notifybtn').setAttribute('aria-expanded','true'); $('#notifysize').value=z; $('#notifyemail').focus({preventScroll:true}); } });
+document.addEventListener('change', e => { if (e.target.matches('.pdpb input[name=size]') && e.target.checked) { const nf=$('.pdpb .notify'); if (nf) nf.classList.remove('on'); $$('.pdpb .sizes label.pick').forEach(x=>x.classList.remove('pick')); } });
 document.addEventListener('click', e => {
   if (e.target.closest('#notifybtn')) { const bx=$('#notifybox'), b=$('#notifybtn'); bx.hidden=!bx.hidden; b.setAttribute('aria-expanded',String(!bx.hidden)); if(!bx.hidden) $('#notifyemail').focus(); }
   if (e.target.closest('#notifygo')) { const v=$('#notifyemail').value.trim(), m=$('#notifymsg'); if (rules.email(v)!==true) { m.textContent='Enter a valid email address.'; $('#notifyemail').focus(); return; }

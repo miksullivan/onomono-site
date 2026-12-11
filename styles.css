@@ -1398,3 +1398,9 @@ html.lbon,html.lbon body{overflow:hidden}
 .pdpb .sizes .pbsgm{display:block;position:absolute;right:0;top:-26px;margin:0;padding:0}
 .pdpb .pbsg:not(.pbsgm){display:none}
 @media(min-width:761px){.pdpb #addbtn{margin-top:16px}.pdpb .pbinfo:has(.notify) #addbtn{margin-top:20px}.pdpb .pbinfo:has(input[name=size]:checked) #addbtn{margin-top:16px}.pdpb .pbinfo:has(#stockmsg:not(:empty)) #addbtn{margin-top:20px}.pdpb .sizes .pbsgm{top:-29px}}
+/* Notify me only after tapping a sold-out size */
+.pdpb .notify{display:none}
+.pdpb .notify.on{display:block}
+.sizes label.so.pick{border-color:var(--ink);color:var(--ink)}
+@media(min-width:761px){.pdpb .pbinfo:has(.notify:not(.on)) #addbtn{margin-top:16px}.pdpb .pbinfo:has(#stockmsg:not(:empty)) #addbtn{margin-top:20px}}
+@media(max-width:760px){.pdpb .notify:not(.on)~#addbtn{margin-top:12px}.pdpb .pbinfo:has(#stockmsg:not(:empty)) #addbtn{margin-top:17px}}
