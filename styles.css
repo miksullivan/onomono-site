@@ -1393,3 +1393,8 @@ html.lbon,html.lbon body{overflow:hidden}
 @media(hover:hover) and (pointer:fine){.ticker:hover .tktrack{animation-play-state:paused}}
 @media(max-width:760px){.tktrack{animation-duration:30s}}
 @media(prefers-reduced-motion:reduce){.tktrack{animation:tick 120s linear infinite}}
+/* Size guide on the SIZE line at all widths */
+.pdpb .sizes{position:relative}
+.pdpb .sizes .pbsgm{display:block;position:absolute;right:0;top:-26px;margin:0;padding:0}
+.pdpb .pbsg:not(.pbsgm){display:none}
+@media(min-width:761px){.pdpb #addbtn{margin-top:16px}.pdpb .pbinfo:has(.notify) #addbtn{margin-top:20px}.pdpb .pbinfo:has(input[name=size]:checked) #addbtn{margin-top:16px}.pdpb .pbinfo:has(#stockmsg:not(:empty)) #addbtn{margin-top:20px}.pdpb .sizes .pbsgm{top:-29px}}
