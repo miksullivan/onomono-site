@@ -351,7 +351,6 @@ const views = {
         ${quote ? `<p>“${esc(quote.replace(/\.$/,''))},” says the ONOMONO studio.</p>` : ''}
         ${(()=>{ const ps=[...new Set(secs.map(z=>z[2]))].map(byId).filter(Boolean); return ps.length ? `<p>Shop the pieces from this story: ${ps.map(pr=>`<a href="#${pr.id}">${esc(pr.name)}</a>`).join(', ')}.</p>` : ''; })()}
       </div>
-      <div class="nrend"><img class="nrmark" src="logo.svg" alt="" aria-hidden="true"><div class="nrtags">${topics.map(([n,u])=>`<a href="${u}">${esc(n)}</a>`).join('')}</div></div>
     </article>
     ${(()=>{ const ids=[...new Set(secs.map(z=>z[2]).filter(byId))]; const list=ids.map(byId); PRODUCTS.forEach(q=>{ if(list.length<4 && !list.includes(q)) list.push(q); });
       return `<div class="strip"><h2>Shop the story</h2><span class="secr"><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div><section class="wall one">${list.map(card).join('')}</section>`; })()}
