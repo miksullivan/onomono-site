@@ -1177,3 +1177,4 @@ body:not(.inner) #view>.statement+.strip{padding-top:0}
 #view>.article+.strip,body.inner .pdp+.stickybuy+.strip,body.inner .pdp+.strip{padding-top:calc(var(--gapbig) - 2px)}}
 @media(max-width:760px){#view>.article+.strip{padding-top:calc(var(--gapbig) - 12px)}body.inner .pdp+.stickybuy+.strip,body.inner .pdp+.strip{padding-top:calc(var(--gapbig) - 14px)}}
 @media(max-width:760px){body.inner .pdp+.stickybuy+.strip,body.inner .pdp+.strip{padding-top:calc(var(--gapbig) - 26px)}}
+.ticker{margin-top:var(--gapbig)}body:has(#view>.wall.one:nth-last-child(1)) .ticker,body:has(#view>.wall.one+script:last-child) .ticker{margin-top:calc(var(--gapbig) - 14px)}
