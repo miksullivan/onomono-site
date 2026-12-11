@@ -351,7 +351,58 @@ const views = {
       <nav class="nflinks" aria-label="Suggested pages"><a href="#shop">Shop all</a>${CATEGORIES.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join('')}<button type="button" id="searchagain">Search</button><a href="#contact">Help and contact</a></nav>
       <div><a class="btn" href="#shop">Back to the shop</a></div></section>`;
   },
+  /* Alternative PDP (layout study): long image column + sticky buy panel, then numbered
+     full-width info sections. Used for the first product only, to compare with the standard PDP. */
+  productB(p){
+    const one = p.sizes.length===1, cws = COLOURS[p.id];
+    const nImg = p.images?p.images.length:SHOTS; const n = Math.min(6, nImg);
+    const imgs = Array.from({length:n},(_,i)=>shot(p,i));
+    const worn = PRODUCTS.filter(x=>x!==p && x.cat!==p.cat).slice(0,2);
+    const more = PRODUCTS.filter(x=>x!==p).slice(0,6);
+    const secs = [['01','Size and fit','szfit'],['02','Details','dets'],['03','Making','making'],['04','Care','care'],['05','Related','related']];
+    const row = (k,v) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`;
+    return `<section class="pdpb">
+      <div class="pbgal">
+        <div class="pbimgs" id="slides" tabindex="0" aria-label="Product images">${imgs.join('')}</div>
+        <div class="pbworn"><p class="pblbl">Worn with</p><div class="pbwornrow">${worn.map(card).join('')}</div></div>
+      </div>
+      <form class="pbinfo info" id="addform">
+        <p class="pblbl">${esc(catOf(p.cat).name)}</p>
+        <h1>${esc(p.name)}</h1>
+        <p class="price">${fmt(p.price)}</p>
+        <p class="pbdesc">${esc(p.desc)}</p>
+        <div class="pbopt"><p class="pblbl">Colour: <span id="colname">${esc(cws?cws[0][0]:p.colour)}</span></p>
+          ${cws ? `<div class="swatches" role="radiogroup" aria-label="Colour">${cws.map(([nm,img],k)=>`<button type="button" class="swatch" role="radio" aria-checked="${k===0}" aria-label="${esc(nm)}" data-cw="${k}"><span class="ph"><img src="${I(img)}" alt=""></span></button>`).join('')}</div>` : ''}</div>
+        <fieldset class="sizes"><legend>Size${one?'':': select'}</legend>
+          ${p.sizes.map((z,i)=>{ const so=stockOf(p.id,z)===0; return `<input type="radio" name="size" id="sz${i}" value="${esc(z)}" ${one&&!so?'checked':''} ${so?'disabled':''}><label for="sz${i}" class="${so?'so':''}">${esc(z)}${so?'<span class="sr"> (sold out)</span>':''}</label>`; }).join('')}
+        </fieldset>
+        <p class="stockmsg" id="stockmsg" aria-live="polite"></p>
+        <a class="link pbsg" href="#sizes">Size guide</a>
+        <button class="btn wide ${one?'':'off'}" type="submit" id="addbtn">${one?'Add to bag':'Select a size'}</button>
+        <p class="pbnote">In stock. Ships in 1 to 2 working days. Free returns within 30 days.</p>
+        <nav class="pbtoc" aria-label="Product information">${secs.map(([n2,t,id])=>`<a href="#${p.id}" data-jump="${id}"><span>${n2}</span>${t}</a>`).join('')}</nav>
+      </form>
+    </section>
+    <div class="stickybuy" id="stickybuy" aria-hidden="true"><span class="sbn">${esc(p.name)}<span class="price">${fmt(p.price)}</span></span><button type="button" class="btn" id="sbbtn" tabindex="-1">Add to bag</button></div>
+    <section class="pbsec" id="szfit"><h2><span>01</span>Size and fit</h2><div class="pbbody"><p>${esc(p.fit)}</p>${sizeTable}</div></section>
+    <section class="pbsec" id="dets"><h2><span>02</span>Details</h2><div class="pbbody"><table class="pbtab">
+      ${row('Fabric',esc(p.material||''))}${row('Print','Hand screen printed, water-based ink')}${row('Fit','Relaxed, dropped shoulder')}${row('Made in',esc(p.madeIn||''))}${row('Release','Core range, restocked')}</table></div></section>
+    <section class="pbsec" id="making"><h2><span>03</span>Making</h2><div class="pbbody">
+      <table class="pbtab pbcols"><thead><tr><th>Step</th><th>Partner</th><th>Location</th></tr></thead><tbody>
+        <tr><td>Cotton</td><td>Organic grower</td><td>Turkey</td></tr><tr><td>Knitting and dyeing</td><td>Family-run mill</td><td>Portugal</td></tr>
+        <tr><td>Cut and sew</td><td>Garment workshop</td><td>Portugal</td></tr><tr><td>Screen printing</td><td>ONOMONO studio</td><td>United Kingdom</td></tr></tbody></table>
+      <table class="pbtab pbcols"><thead><tr><th>Where the money goes</th><th></th></tr></thead><tbody>
+        <tr><td>Fabric</td><td>${fmt(7.10)}</td></tr><tr><td>Making</td><td>${fmt(6.40)}</td></tr><tr><td>Printing</td><td>${fmt(3.20)}</td></tr><tr><td>Trims and labels</td><td>${fmt(1.30)}</td></tr><tr><td>Freight and duties</td><td>${fmt(1.90)}</td></tr>
+        <tr class="pbtot"><td>True cost</td><td>${fmt(19.90)}</td></tr><tr class="pbtot"><td>Our price</td><td>${fmt(p.price)}</td></tr></tbody></table>
+      <p class="mute">Placeholder figures for layout only.</p></div></section>
+    <section class="pbsec" id="care"><h2><span>04</span>Care</h2><div class="pbbody"><ul class="pbcare">
+      <li>Wash at 30°C, inside out</li><li>Do not tumble dry</li><li>Iron on reverse, never over the print</li><li>Do not dry clean</li></ul>
+      <p>Wash less, air more. Turning it inside out keeps the print sharp for years.</p></div></section>
+    <div class="strip pbrel" id="related"><h2><span class="pbn">05</span>Related</h2><span class="secr"><a class="link" href="#shop">Browse all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
+    <section class="wall one alsolike">${more.map(card).join('')}</section>`;
+  },
   product(p){
+    if (p.id===PRODUCTS[0].id) return views.productB(p);
     const c = catOf(p.cat);
     const more = [...PRODUCTS.filter(x=>x!==p && x.cat===p.cat), ...PRODUCTS.filter(x=>x!==p && x.cat!==p.cat)].slice(0,4);
     const one = p.sizes.length===1;
@@ -851,3 +902,4 @@ saveCart();
 const offerOnLoad = location.hash==='#offer'; if (offerOnLoad) history.replaceState(null,'',location.pathname+location.search);
 route(); if (offerOnLoad) maybePop(true);
 }
+document.addEventListener('click', e => { const a=e.target.closest('[data-jump]'); if(!a) return; e.preventDefault(); const t=document.getElementById(a.dataset.jump); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
