@@ -1384,3 +1384,12 @@ html.lbon,html.lbon body{overflow:hidden}
 @media(max-width:760px){.notifybox.done #notifymsg{font-size:14px}}
 .notifybox.done{width:100%}
 .sizes label.so{position:relative;text-decoration:none}.sizes label.so::after{content:"";position:absolute;left:10%;right:10%;top:50%;height:1px;background:currentColor;pointer-events:none}
+.pdpb .pbinfo:has(input[name=size]:checked) .notify{display:none}.pdpb .pbinfo:has(input[name=size]:checked) .notify+.pbsg{margin-top:7px}@media(max-width:760px){.pdpb .pbinfo:has(input[name=size]:checked) .notify~#addbtn{margin-top:12px}}
+.pdpb #stockmsg:not(:empty){margin-top:13px}.pdpb .pbinfo:has(#stockmsg:not(:empty)) .pbsg:not(.pbsgm){margin-top:11px}@media(max-width:760px){.pdpb #stockmsg:not(:empty){margin-top:9px}.pdpb .pbinfo:has(#stockmsg:not(:empty)) #addbtn{margin-top:17px}}
+/* Ticker: keep moving on touch devices and iOS */
+.tktrack{will-change:transform;-webkit-animation:tick 40s linear infinite;animation:tick 40s linear infinite}
+@keyframes tick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.ticker:hover .tktrack{animation-play-state:running}
+@media(hover:hover) and (pointer:fine){.ticker:hover .tktrack{animation-play-state:paused}}
+@media(max-width:760px){.tktrack{animation-duration:30s}}
+@media(prefers-reduced-motion:reduce){.tktrack{animation:tick 120s linear infinite}}
