@@ -1280,3 +1280,4 @@ details.pbsec>summary:hover h2{color:inherit}
 }
 .pdpb .pbsg{margin-top:10px}
 @media(max-width:760px){.pdpb .pbsg{margin-top:11px}}
+.pdpb .pbtab.pbcols th,.pdpb .pbtab.pbcols td,.pbsec .pbtab.pbcols th,.pbsec .pbtab.pbcols td{text-align:left}
