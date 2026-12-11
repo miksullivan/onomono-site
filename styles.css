@@ -1157,3 +1157,4 @@ body:not(.inner) #view>.wall.one+.strip{padding-top:82px}
 body:not(.inner) #view>.statement+.strip{padding-top:0}
 @media(max-width:760px){body:not(.inner) #view>.strip{padding-top:48px}body:not(.inner) #view>.wall.one+.strip{padding-top:34px}body:not(.inner) #view>.statement+.strip{padding-top:0}}
 @media(hover:hover) and (min-width:761px){.top{transition:filter .2s}.top:has(.logo:hover){filter:invert(1)}}
+.posts .post .pt{max-width:20ch;text-wrap:balance;box-sizing:content-box}
