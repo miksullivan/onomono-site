@@ -1268,3 +1268,13 @@ details.pbsec>.pbbody{padding-top:var(--s3);padding-right:calc(var(--pad) + 56px
 @media(max-width:760px){.pdpb .pbinfo{padding-top:14px}}
 @media(min-width:761px){body.inner .pdpb .pbinfo{top:var(--th,60px)}}
 .pdpb .notify{display:none}
+/* Alt PDP panels: bigger, bolder +/-; hover inverts the whole block */
+.pbic{width:22px;height:22px;flex:0 0 22px}
+details.pbsec .pbic{margin-top:-3px}
+.pbic::before,.pbic::after{top:10px;width:22px;height:2px}
+details.pbsec{background:var(--bg)}
+details.pbsec>summary:hover h2{color:inherit}
+@media(hover:hover) and (min-width:761px){
+  details.pbsec{transition:filter .2s}
+  details.pbsec:has(>summary:hover){filter:invert(1)}
+}
