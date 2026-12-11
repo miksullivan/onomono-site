@@ -1372,3 +1372,4 @@ html.lbon,html.lbon body{overflow:hidden}
 @media(hover:none),(pointer:coarse){#slides .zbtn{top:12px;right:12px;bottom:auto;opacity:1}}
 @media(min-width:761px){.pdpb .pbinfo .price{margin-top:-7px}.pdpb .pbdesc{margin-top:-7px}.pdpb .pbopt{margin-top:-6px}.pdpb .sizes{margin-top:-3px}.pdpb .pbsg{margin-top:7px}}
 @media(min-width:761px){.pdpb #addbtn{margin-top:-9px}}
+@media(hover:none),(pointer:coarse){#slides .zbtn{top:auto;bottom:12px;right:12px}}
