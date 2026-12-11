@@ -1158,3 +1158,13 @@ body:not(.inner) #view>.statement+.strip{padding-top:0}
 @media(max-width:760px){body:not(.inner) #view>.strip{padding-top:48px}body:not(.inner) #view>.wall.one+.strip{padding-top:34px}body:not(.inner) #view>.statement+.strip{padding-top:0}}
 @media(hover:hover) and (min-width:761px){.top{transition:filter .2s}.top:has(.logo:hover){filter:invert(1)}}
 .posts .post .pt{max-width:20ch;text-wrap:balance;box-sizing:content-box}
+/* big section gap: 171px desktop (96 + 75) */
+@media(min-width:761px){:root{--gapbig:171px}
+#view>.strip{padding-top:var(--gapbig)}
+#view>.wall.one+.strip{padding-top:calc(var(--gapbig) - 14px)}
+body:not(.inner) #view>.strip{padding-top:var(--gapbig)}
+body:not(.inner) #view>.wall.one+.strip{padding-top:calc(var(--gapbig) - 14px)}
+body:not(.inner) #view>.statement{padding-top:var(--gapbig);padding-bottom:var(--gapbig)}
+body:not(.inner) #view>.statement+.strip{padding-top:0}
+body.inner .pdp+.stickybuy+.strip,body.inner .pdp+.strip{padding-top:var(--gapbig)}}
+@media(min-width:761px){#view>.article+.strip,body.inner .pdp+.stickybuy+.strip,body.inner .pdp+.strip{padding-top:calc(var(--gapbig) - 2px)}}
