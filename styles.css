@@ -1295,3 +1295,9 @@ details.pbsec>summary:hover h2{color:inherit}
 .mobilemenu{display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .mobilemenu .mlogo{margin-top:auto;padding-top:28px;box-sizing:content-box}
 body.greypage .mobilemenu{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+details.pbsec>summary h2>span:first-child{display:inline-block;min-width:1.6em}
+@media(max-width:760px){
+  .pbic{width:16px;height:16px;flex:0 0 16px}
+  details.pbsec .pbic{margin-top:0}
+  .pbic::before,.pbic::after{top:7px;width:16px;height:1.5px}
+}

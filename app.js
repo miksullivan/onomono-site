@@ -375,7 +375,7 @@ const views = {
         <p class="price">${fmt(p.price)}</p>
         <p class="pbdesc">${esc(p.desc)}</p>
         <div class="pbopt"><p class="pblbl">Colour: <span id="colname">${esc(cws?cws[0][0]:p.colour)}</span></p>
-          ${cws ? `<div class="swatches" role="radiogroup" aria-label="Colour">${cws.map(([nm,img],k)=>`<button type="button" class="swatch" role="radio" aria-checked="${k===0}" aria-label="${esc(nm)}" data-cw="${k}"><span class="ph"><img src="${I(img)}" alt=""></span></button>`).join('')}</div>` : ''}</div>
+          ${cws ? `<div class="swatches" role="radiogroup" aria-label="Colour">${cws.map(([nm,img],k)=>`<button type="button" class="swatch" role="radio" aria-checked="${k===0}" aria-label="${esc(nm)}" data-cw="${k}"><span class="ph"><img src="${I(img)}" alt=""></span></button>`).join('')}</div>` :(p.images ? `<div class="swatches" aria-label="Colour"><span class="swatch" aria-checked="true"><span class="ph"><img src="${p.images[0]}" alt=""></span></span></div>` : '')}</div>
         <fieldset class="sizes"><legend>Size${one?'':': select'}</legend>
           ${p.sizes.map((z,i)=>{ const so=stockOf(p.id,z)===0; return `<input type="radio" name="size" id="sz${i}" value="${esc(z)}" ${one&&!so?'checked':''} ${so?'disabled':''}><label for="sz${i}" class="${so?'so':''}">${esc(z)}${so?'<span class="sr"> (sold out)</span>':''}</label>`; }).join('')}
         </fieldset>
