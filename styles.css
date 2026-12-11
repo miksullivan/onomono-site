@@ -1383,3 +1383,4 @@ html.lbon,html.lbon body{overflow:hidden}
 .notifybox.done #notifymsg{margin:0;color:var(--ink);font-size:15px;text-align:center;outline:0}
 @media(max-width:760px){.notifybox.done #notifymsg{font-size:14px}}
 .notifybox.done{width:100%}
+.sizes label.so{position:relative;text-decoration:none}.sizes label.so::after{content:"";position:absolute;left:10%;right:10%;top:50%;height:1px;background:currentColor;pointer-events:none}
