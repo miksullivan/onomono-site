@@ -392,11 +392,7 @@ const views = {
     <details class="pbsec" id="making"><summary><h2><span>03</span>Making</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody">
       <table class="pbtab pbcols"><thead><tr><th>Step</th><th>Partner</th><th>Location</th></tr></thead><tbody>
         <tr><td>Cotton</td><td>Organic grower</td><td>Turkey</td></tr><tr><td>Knitting and dyeing</td><td>Family-run mill</td><td>Portugal</td></tr>
-        <tr><td>Cut and sew</td><td>Garment workshop</td><td>Portugal</td></tr><tr><td>Screen printing</td><td>ONOMONO studio</td><td>United Kingdom</td></tr></tbody></table>
-      <table class="pbtab pbcols"><thead><tr><th>Where the money goes</th><th></th></tr></thead><tbody>
-        <tr><td>Fabric</td><td>${fmt(7.10)}</td></tr><tr><td>Making</td><td>${fmt(6.40)}</td></tr><tr><td>Printing</td><td>${fmt(3.20)}</td></tr><tr><td>Trims and labels</td><td>${fmt(1.30)}</td></tr><tr><td>Freight and duties</td><td>${fmt(1.90)}</td></tr>
-        <tr class="pbtot"><td>True cost</td><td>${fmt(19.90)}</td></tr><tr class="pbtot"><td>Our price</td><td>${fmt(p.price)}</td></tr></tbody></table>
-      <p class="mute">Placeholder figures for layout only.</p></div></details>
+        <tr><td>Cut and sew</td><td>Garment workshop</td><td>Portugal</td></tr><tr><td>Screen printing</td><td>ONOMONO studio</td><td>United Kingdom</td></tr></tbody></table></div></details>
     <details class="pbsec" id="care"><summary><h2><span>04</span>Care</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody"><ul class="pbcare">
       <li>Wash at 30°C, inside out</li><li>Do not tumble dry</li><li>Iron on reverse, never over the print</li><li>Do not dry clean</li></ul>
       <p>Wash less, air more. Turning it inside out keeps the print sharp for years.</p></div></details>
