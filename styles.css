@@ -1317,3 +1317,10 @@ details.pbsec>summary h2>span:first-child{display:inline-block;min-width:1.6em}
 .pbrel h2{font-size:calc(clamp(24px,2.6vw,36px) - 1px)}
 @media(max-width:760px){.pbrel h2{font-size:23px}}
 body.inner #view>details.pbsec+.strip.pbrel{padding-top:40px}@media(max-width:760px){body.inner #view>details.pbsec+.strip.pbrel{padding-top:24px}}
+/* Related arrows: no boxes, chevrons matching the + icons */
+.pbrel .arr{border:0;width:30px;height:34px;background:transparent!important;color:var(--ink)!important}
+.pbrel .arr::before{width:15px;height:15px;border-width:0 0 2px 2px}
+.pbrel .arr:hover::before{opacity:.5}
+.pbrel .arr::before{transition:opacity .2s}
+@media(max-width:760px){.pbrel .arr::before{width:11px;height:11px;border-width:0 0 1.5px 1.5px}}
+.pbrel .arr[data-scroll="1"]{margin-right:-8px}@media(max-width:760px){.pbrel .arr[data-scroll="1"]{margin-right:-9px}}
