@@ -232,7 +232,8 @@ $('#catnav').innerHTML = `<span class="cell"><a href="#shop">Shop</a></span><spa
 $('#footcats').innerHTML = `<a href="#shop">Shop all</a><a href="#journal">Journal</a>`;
 $('#mobilemenu').innerHTML = `<a href="#shop">Shop</a><a href="#journal">Journal</a>` +
   `<a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><img class="mlogo" src="logo.svg" alt="" aria-hidden="true">`;
-const setMenu = open => { $('#mobilemenu').hidden=!open; $('#menubtn').setAttribute('aria-expanded',String(open)); $('#menubtn').textContent = open?'Close':'Menu'; };
+const setMenu = open => { $('#mobilemenu').hidden=!open; $('#menubtn').setAttribute('aria-expanded',String(open)); $('#menubtn').textContent = open?'Close':'Menu'; $('#hambtn').setAttribute('aria-expanded',String(open)); document.body.classList.toggle('menuon',open); };
+$('#hambtn').addEventListener('click', () => setMenu($('#mobilemenu').hidden));
 $('#menubtn').addEventListener('click', () => setMenu($('#mobilemenu').hidden));
 
 
@@ -364,7 +365,6 @@ const views = {
     return `<section class="pdpb">
       <div class="pbgal">
         <div class="pbimgs" id="slides" tabindex="0" aria-label="Product images">${imgs.join('')}</div>
-        <div class="pbworn"><p class="pblbl">Worn with</p><div class="pbwornrow">${worn.map(card).join('')}</div></div>
       </div>
       <form class="pbinfo info" id="addform">
         <p class="pblbl">${esc(catOf(p.cat).name)}</p>

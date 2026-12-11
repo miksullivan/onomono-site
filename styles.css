@@ -1245,3 +1245,26 @@ details.pbsec>.pbbody{padding-top:0}
 @media(min-width:761px){details.pbsec>summary{padding:var(--s3) var(--pad)}
 details.pbsec .pbic{top:calc(var(--s3) + 14px)}
 details.pbsec>.pbbody{padding-top:var(--s3);padding-right:calc(var(--pad) + 56px)}}
+
+/* PDP mobile: hamburger in header instead of floating menu pill */
+.hamcell{display:none!important}
+.ham{position:relative;display:block;width:24px;height:15px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.ham::after{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px solid currentColor;transition:opacity .2s}
+.ham{transition:transform .2s}
+@media(max-width:760px){
+  body.greypage .menupill{display:none}
+  body.greypage .top .tools .hamcell{display:flex!important;border-left:0}
+  body.greypage .top .tools .hamcell>.tl{min-width:0;padding:0 18px}
+  body.greypage.menuon .top{z-index:36;transform:none!important}
+  body.greypage .mobilemenu{padding-top:var(--hh)}
+  body.menuon .ham{border-color:transparent;height:15px}
+  body.menuon .ham::before,body.menuon .ham::after{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px solid currentColor;opacity:1}
+  body.menuon .ham::before{transform:rotate(45deg)}
+  body.menuon .ham::after{transform:rotate(-45deg)}
+}
+/* Alt PDP: tighter top gap, wider description */
+.pdpb .pbinfo{padding-top:18px}
+.pdpb .pbinfo .pbdesc{max-width:none}
+@media(max-width:760px){.pdpb .pbinfo{padding-top:14px}}
+@media(min-width:761px){body.inner .pdpb .pbinfo{top:var(--th,60px)}}
+.pdpb .notify{display:none}
