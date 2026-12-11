@@ -1415,3 +1415,4 @@ html.lbon,html.lbon body{overflow:hidden}
 @media(hover:hover) and (pointer:fine) and (min-width:761px){.card .swap .pill{transition:opacity .2s}.card:hover .swap .pill{opacity:0}}
 .notify:has(.notifybox.done) #notifybtn{display:none}
 .pdpb .notify:has(.notifybox.done){margin-top:4px}@media(min-width:761px){.pdpb .pbinfo:has(.notifybox.done) #addbtn{margin-top:24px}}@media(max-width:760px){.pdpb .notify:has(.notifybox.done){margin-top:0}.pdpb .pbinfo:has(.notifybox.done) #addbtn{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.tktrack{animation:tick 40s linear infinite}}@media(max-width:760px){.tktrack,html .tktrack{animation-duration:20s}}
