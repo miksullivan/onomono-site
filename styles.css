@@ -1276,7 +1276,7 @@ details.pbsec{background:var(--bg)}
 details.pbsec>summary:hover h2{color:inherit}
 @media(hover:hover) and (min-width:761px){
   details.pbsec{transition:filter .2s}
-  details.pbsec:has(>summary:hover){filter:invert(1)}
+  details.pbsec:not([open]):has(>summary:hover){filter:invert(1)}
 }
 .pdpb .pbsg{margin-top:10px}
 @media(max-width:760px){.pdpb .pbsg{margin-top:11px}}
