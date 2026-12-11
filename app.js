@@ -386,20 +386,20 @@ const views = {
       </form>
     </section>
     <div class="stickybuy" id="stickybuy" aria-hidden="true"><span class="sbn">${esc(p.name)}<span class="price">${fmt(p.price)}</span></span><button type="button" class="btn" id="sbbtn" tabindex="-1">Add to bag</button></div>
-    <section class="pbsec" id="szfit"><h2><span>01</span>Size and fit</h2><div class="pbbody"><p>${esc(p.fit)}</p>${sizeTable}</div></section>
-    <section class="pbsec" id="dets"><h2><span>02</span>Details</h2><div class="pbbody"><table class="pbtab">
-      ${row('Fabric',esc(p.material||''))}${row('Print','Hand screen printed, water-based ink')}${row('Fit','Relaxed, dropped shoulder')}${row('Made in',esc(p.madeIn||''))}${row('Release','Core range, restocked')}</table></div></section>
-    <section class="pbsec" id="making"><h2><span>03</span>Making</h2><div class="pbbody">
+    <details class="pbsec" id="szfit"><summary><h2><span>01</span>Size and fit</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody"><p>${esc(p.fit)}</p>${sizeTable}</div></details>
+    <details class="pbsec" id="dets"><summary><h2><span>02</span>Details</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody"><table class="pbtab">
+      ${row('Fabric',esc(p.material||''))}${row('Print','Hand screen printed, water-based ink')}${row('Fit','Relaxed, dropped shoulder')}${row('Made in',esc(p.madeIn||''))}${row('Release','Core range, restocked')}</table></div></details>
+    <details class="pbsec" id="making"><summary><h2><span>03</span>Making</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody">
       <table class="pbtab pbcols"><thead><tr><th>Step</th><th>Partner</th><th>Location</th></tr></thead><tbody>
         <tr><td>Cotton</td><td>Organic grower</td><td>Turkey</td></tr><tr><td>Knitting and dyeing</td><td>Family-run mill</td><td>Portugal</td></tr>
         <tr><td>Cut and sew</td><td>Garment workshop</td><td>Portugal</td></tr><tr><td>Screen printing</td><td>ONOMONO studio</td><td>United Kingdom</td></tr></tbody></table>
       <table class="pbtab pbcols"><thead><tr><th>Where the money goes</th><th></th></tr></thead><tbody>
         <tr><td>Fabric</td><td>${fmt(7.10)}</td></tr><tr><td>Making</td><td>${fmt(6.40)}</td></tr><tr><td>Printing</td><td>${fmt(3.20)}</td></tr><tr><td>Trims and labels</td><td>${fmt(1.30)}</td></tr><tr><td>Freight and duties</td><td>${fmt(1.90)}</td></tr>
         <tr class="pbtot"><td>True cost</td><td>${fmt(19.90)}</td></tr><tr class="pbtot"><td>Our price</td><td>${fmt(p.price)}</td></tr></tbody></table>
-      <p class="mute">Placeholder figures for layout only.</p></div></section>
-    <section class="pbsec" id="care"><h2><span>04</span>Care</h2><div class="pbbody"><ul class="pbcare">
+      <p class="mute">Placeholder figures for layout only.</p></div></details>
+    <details class="pbsec" id="care"><summary><h2><span>04</span>Care</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody"><ul class="pbcare">
       <li>Wash at 30°C, inside out</li><li>Do not tumble dry</li><li>Iron on reverse, never over the print</li><li>Do not dry clean</li></ul>
-      <p>Wash less, air more. Turning it inside out keeps the print sharp for years.</p></div></section>
+      <p>Wash less, air more. Turning it inside out keeps the print sharp for years.</p></div></details>
     <div class="strip pbrel" id="related"><h2><span class="pbn">05</span>Related</h2><span class="secr"><a class="link" href="#shop">Browse all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
     <section class="wall one alsolike">${more.map(card).join('')}</section>`;
   },
@@ -904,4 +904,4 @@ saveCart();
 const offerOnLoad = location.hash==='#offer'; if (offerOnLoad) history.replaceState(null,'',location.pathname+location.search);
 route(); if (offerOnLoad) maybePop(true);
 }
-document.addEventListener('click', e => { const a=e.target.closest('[data-jump]'); if(!a) return; e.preventDefault(); const t=document.getElementById(a.dataset.jump); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
+document.addEventListener('click', e => { const a=e.target.closest('[data-jump]'); if(!a) return; e.preventDefault(); const t=document.getElementById(a.dataset.jump); if(t&&t.tagName==='DETAILS') t.open=true; if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
