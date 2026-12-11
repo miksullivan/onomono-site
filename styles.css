@@ -1422,3 +1422,4 @@ html.lbon,html.lbon body{overflow:hidden}
 #notifysize::-ms-expand{display:none}
 #notifyemail{box-sizing:border-box;height:46px}
 @media(max-width:760px){#notifysize{font-size:14px}}
+@media(max-width:760px){.foot nav a{line-height:18px;padding:4px 0}}
