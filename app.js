@@ -376,7 +376,7 @@ const views = {
         <p class="pbdesc">${esc(p.desc)}</p>
         <div class="pbopt"><p class="pblbl">Colour: <span id="colname">${esc(cws?cws[0][0]:p.colour)}</span></p>
           ${cws ? `<div class="swatches" role="radiogroup" aria-label="Colour">${cws.map(([nm,img],k)=>`<button type="button" class="swatch" role="radio" aria-checked="${k===0}" aria-label="${esc(nm)}" data-cw="${k}"><span class="ph"><img src="${I(img)}" alt=""></span></button>`).join('')}</div>` :(p.images ? `<div class="swatches" aria-label="Colour"><span class="swatch" aria-checked="true"><span class="ph"><img src="${p.images[0]}" alt=""></span></span></div>` : '')}</div>
-        <fieldset class="sizes"><legend>Size${one?'':': select'}</legend>
+        <fieldset class="sizes"><legend>Size${one?'':': select'}</legend>${one?'':'<a class="link pbsg pbsgm" href="#sizes">Size guide</a>'}
           ${p.sizes.map((z,i)=>{ const so=stockOf(p.id,z)===0; return `<input type="radio" name="size" id="sz${i}" value="${esc(z)}" ${one&&!so?'checked':''} ${so?'disabled':''}><label for="sz${i}" class="${so?'so':''}">${esc(z)}${so?'<span class="sr"> (sold out)</span>':''}</label>`; }).join('')}
         </fieldset>
         <p class="stockmsg" id="stockmsg" aria-live="polite"></p>
@@ -719,7 +719,7 @@ view.addEventListener('submit', e => {
     const p = byId(location.hash.slice(1));
     const s = f.querySelector('input[name=size]:checked');
     if (!s) { toast('Pick a size first. We are good, but not psychic.'); f.querySelector('input[name=size]:not(:disabled)').focus(); return; }
-    const cw = $('.swatches [aria-checked="true"]');
+    const cw = $('.swatches [data-cw][aria-checked="true"]');
     addToCart(p.id, s.value, 1, cw ? COLOURS[p.id][+cw.dataset.cw][0] : undefined);
     openBag();
   }
@@ -837,6 +837,8 @@ document.addEventListener('click', e => {
 });
 /* Sticky Add to bag bar (mobile): shows once the main button scrolls away */
 const sbIO = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(en=>{ const sb=$('#stickybuy'); if (sb) sb.classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top<0); document.body.classList.toggle('sbon', !!sb && sb.classList.contains('on')); })) : null;
+const sbCheck = () => { const sb=$('#stickybuy'), b=$('#addbtn'); if (!sb||!b) { document.body.classList.remove('sbon'); return; } const on=b.getBoundingClientRect().bottom<0; sb.classList.toggle('on',on); sb.setAttribute('aria-hidden',String(!on)); $('#sbbtn').tabIndex=on?0:-1; document.body.classList.toggle('sbon',on); };
+addEventListener('scroll', sbCheck, {passive:true}); addEventListener('resize', sbCheck);
 const watchBuy = () => { if (!sbIO) return; sbIO.disconnect(); document.body.classList.remove('sbon'); const b=$('#addbtn'); if (b) sbIO.observe(b); };
 document.addEventListener('click', e => { if (!e.target.closest('#sbbtn')) return; const f=$('#addform');
   if (f.querySelector('input[name=size]:checked')) f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit',{cancelable:true}));

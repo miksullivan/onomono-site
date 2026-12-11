@@ -1303,3 +1303,12 @@ details.pbsec>summary h2>span:first-child{display:inline-block;min-width:1.6em}
 }
 .pdpb .pbinfo{padding-bottom:24px}.pdpb .pbnote{margin-bottom:0}
 .pdpb .pbinfo h1{font-size:calc((clamp(26px,2.6vw,38px) - 1px) * 1.3)}@media(max-width:760px){.pdpb .pbinfo h1{font-size:32.5px}}
+.pbsgm{display:none}
+@media(max-width:760px){
+  .pdpb .sizes{position:relative}
+  .pdpb .sizes .pbsgm{display:block;position:absolute;right:0;top:-26px;margin:0;padding:0}
+  .pdpb .pbsg:not(.pbsgm){display:none}
+}
+@media(max-width:760px){body.sbon .nlpop{bottom:67px;border-radius:0;border-width:1px 0;padding-bottom:20px}}
+.pdpb .pbinfo h1{margin-bottom:27px}@media(max-width:760px){.pdpb .pbinfo h1{font-size:40px}}
+@media(max-width:760px){.pdpb #addbtn{margin-top:12px}}
