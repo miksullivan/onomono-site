@@ -1148,3 +1148,7 @@ body:not(.inner) #view>.wall.one+.strip{padding-top:calc(var(--s5) - 14px)}
 @media(min-width:761px){body.inner .pdp .gal .pdpmore{border-top:1px solid var(--ink)}}
 .statement .inlogo{margin:0 .06em;vertical-align:-.04em}
 .statement .inlogotxt{display:none}@media(max-width:760px){.statement .inlogo{display:none}.statement .inlogotxt{display:inline}}
+body:not(.inner) #view>.statement+.strip{padding-top:0}
+#view .posts{column-gap:0;gap:0}
+.posts .post .pd,.posts .post .pt{text-align:center;justify-self:center;margin-left:auto;margin-right:auto}
+.posts .post .pd,.posts .post .pt{padding-left:12px;padding-right:12px}
