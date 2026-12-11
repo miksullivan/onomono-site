@@ -1404,3 +1404,12 @@ html.lbon,html.lbon body{overflow:hidden}
 .sizes label.so.pick{border-color:var(--ink);color:var(--ink)}
 @media(min-width:761px){.pdpb .pbinfo:has(.notify:not(.on)) #addbtn{margin-top:16px}.pdpb .pbinfo:has(#stockmsg:not(:empty)) #addbtn{margin-top:20px}}
 @media(max-width:760px){.pdpb .notify:not(.on)~#addbtn{margin-top:12px}.pdpb .pbinfo:has(#stockmsg:not(:empty)) #addbtn{margin-top:17px}}
+/* Card hover: bar slides up with "Find your size" (desktop only) */
+.fys{display:none}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+  .card .swap{overflow:hidden}
+  .fys{display:block;position:absolute;left:0;right:0;bottom:0;z-index:3;padding:18px 16px;text-align:center;background:rgb(255 255 255 / .94);color:var(--ink);font-size:15px;line-height:1;transform:translateY(101%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .card:hover .fys,.card:focus-visible .fys{transform:none}
+}
+.notifybox.done{min-height:0!important;height:46px;padding:0 16px}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){.card .swap .pill{transition:opacity .2s}.card:hover .swap .pill{opacity:0}}

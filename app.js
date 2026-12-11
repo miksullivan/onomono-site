@@ -258,7 +258,7 @@ window.addEventListener('scroll', onScroll, {passive:true});
 /* ================= Views ================= */
 const SHAPE_SVG = {circle:'<circle cx="12" cy="12" r="10"/>', square:'<rect x="2" y="2" width="20" height="20"/>', tri:'<path d="M12 2 22 21H2Z"/>', pill:'<rect x="1" y="7" width="22" height="10" rx="5"/>'};
 const shapeIcon = (k,cls='shp') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SHAPE_SVG[k]||SHAPE_SVG.circle}</svg>`;
-const card = p => `<a class="card" href="#${p.id}"><div class="swap">${shot(p,0)}${shot(p,1)}${p.tag?`<span class="pill">${esc(p.tag)}</span>`:''}${shapeIcon(p.shape)}</div>
+const card = p => `<a class="card" href="#${p.id}"><div class="swap">${shot(p,0)}${shot(p,1)}${p.tag?`<span class="pill">${esc(p.tag)}</span>`:''}${shapeIcon(p.shape)}<span class="fys" aria-hidden="true">${p.sizes&&p.sizes.length>1?'Find your size':'Shop now'}</span></div>
   <div class="meta"><span class="nm">${esc(p.name)}</span><span class="price">${fmt(p.price)}</span></div></a>`;
 /* Product wall that never leaves an empty slot: 1 product gets a "shop everything" tile beside it, 2 sit at half width each */
 const filler = `<a class="card filler" href="#shop"><div class="swap"><div class="ph"><img src="img/label-detail.jpg" alt="" loading="lazy"></div></div><div class="meta"><span class="nm">Shop everything</span><span class="price">View all</span></div></a>`;
