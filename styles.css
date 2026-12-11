@@ -1324,3 +1324,4 @@ body.inner #view>details.pbsec+.strip.pbrel{padding-top:40px}@media(max-width:76
 .pbrel .arr::before{transition:opacity .2s}
 @media(max-width:760px){.pbrel .arr::before{width:11px;height:11px;border-width:0 0 1.5px 1.5px}}
 .pbrel .arr[data-scroll="1"]{margin-right:-8px}@media(max-width:760px){.pbrel .arr[data-scroll="1"]{margin-right:-9px}}
+@media(max-width:760px){.pdpb .pbinfo .price{margin-top:-11px}.pdpb .pbdesc{margin-top:-10.5px}.pdpb .pbopt{margin-top:-9.5px}.pdpb .sizes{margin-top:-7px}.pdpb #addbtn{margin-top:12px}}
