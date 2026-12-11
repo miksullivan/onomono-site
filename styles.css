@@ -1373,3 +1373,5 @@ html.lbon,html.lbon body{overflow:hidden}
 @media(min-width:761px){.pdpb .pbinfo .price{margin-top:-7px}.pdpb .pbdesc{margin-top:-7px}.pdpb .pbopt{margin-top:-6px}.pdpb .sizes{margin-top:-3px}.pdpb .pbsg{margin-top:7px}}
 @media(min-width:761px){.pdpb #addbtn{margin-top:-9px}}
 @media(hover:none),(pointer:coarse){#slides .zbtn{top:auto;bottom:12px;right:12px}}
+.pdpb .notify{display:block}
+.pdpb .notify{margin-top:11px}.pdpb .notify+.pbsg{margin-top:10px}@media(max-width:760px){.pdpb .notify{margin-top:8px}.pdpb .notify~#addbtn{margin-top:15px}}
