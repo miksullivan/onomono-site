@@ -1302,3 +1302,4 @@ details.pbsec>summary h2>span:first-child{display:inline-block;min-width:1.6em}
   .pbic::before,.pbic::after{top:7px;width:16px;height:1.5px}
 }
 .pdpb .pbinfo{padding-bottom:24px}.pdpb .pbnote{margin-bottom:0}
+.pdpb .pbinfo h1{font-size:calc((clamp(26px,2.6vw,38px) - 1px) * 1.3)}@media(max-width:760px){.pdpb .pbinfo h1{font-size:32.5px}}
