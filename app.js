@@ -354,7 +354,7 @@ const views = {
   /* Alternative PDP (layout study): long image column + sticky buy panel, then numbered
      full-width info sections. Used for the first product only, to compare with the standard PDP. */
   productB(p){
-    const one = p.sizes.length===1, cws = COLOURS[p.id];
+    const one = p.sizes.length===1, cws = COLOURS[p.id], soldOut = p.sizes.filter(z=>stockOf(p.id,z)===0);
     const nImg = p.images?p.images.length:SHOTS; const n = Math.min(6, nImg);
     const imgs = Array.from({length:n},(_,i)=>shot(p,i));
     const worn = PRODUCTS.filter(x=>x!==p && x.cat!==p.cat).slice(0,2);
@@ -377,6 +377,8 @@ const views = {
           ${p.sizes.map((z,i)=>{ const so=stockOf(p.id,z)===0; return `<input type="radio" name="size" id="sz${i}" value="${esc(z)}" ${one&&!so?'checked':''} ${so?'disabled':''}><label for="sz${i}" class="${so?'so':''}">${esc(z)}${so?'<span class="sr"> (sold out)</span>':''}</label>`; }).join('')}
         </fieldset>
         <p class="stockmsg" id="stockmsg" aria-live="polite"></p>
+        ${soldOut.length ? `<div class="notify"><button type="button" class="link" id="notifybtn" aria-expanded="false" aria-controls="notifybox">Size sold out? Notify me</button>
+          <div class="notifybox" id="notifybox" hidden><label class="sr" for="notifyemail">Email address</label><input id="notifyemail" type="email" placeholder="Email address" autocomplete="email"><select id="notifysize" aria-label="Size">${soldOut.map(z=>`<option>${esc(z)}</option>`).join('')}</select><button type="button" class="btn" id="notifygo">Notify me</button><p class="mute" id="notifymsg" role="status"></p></div></div>` : ''}
         <a class="link pbsg" href="#sizes">Size guide</a>
         <button class="btn wide ${one?'':'off'}" type="submit" id="addbtn">${one?'Add to bag':'Select a size'}</button>
         <p class="pbnote">In stock. Ships in 1 to 2 working days. Free returns within 30 days.</p>
