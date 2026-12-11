@@ -337,9 +337,9 @@ const views = {
     const mins = Math.max(2, Math.round((x.body.join(' ')+secs.map(z=>z[1]).join(' ')).split(/\s+/).length/200));
     return `<article class="article nr">
       <header class="nrhead">
-        <p class="nrmeta"><span>${esc(x.cat)}</span><span>${esc(x.date)}</span><span>${mins} min read</span></p>
         <h1>${esc(x.title)}</h1>
-        <div class="nrtools"><button type="button" class="nrbtn" data-copylink>Copy link</button><a class="nrbtn" href="${I(x.img)}" download>Download image</a></div>
+        <div class="nrside"><p class="nrmeta"><span>${esc(x.cat)}</span><span>${esc(x.date)}</span><span>${mins} min read</span></p>
+          <button type="button" class="nrcopy" data-copylink>Copy link</button></div>
       </header>
       <figure class="nrhero ph"><img src="${I(x.img)}" alt=""></figure>
       ${strip.length ? `<div class="nrmedia">${strip.map(([src,pr])=>`<a class="nrm" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span><span class="nrcap">${esc(pr.name)}</span></a>`).join('')}</div>` : ''}
@@ -654,6 +654,7 @@ function route(){
   view.innerHTML = po ? views.post(po) : p ? views.product(p) : c ? views.category(c) : pages[h] ? views.page(...pages[h])
     : isView ? views[h]() : known ? views.home() : views.notfound();
   document.body.classList.toggle('greypage', !!p);
+  document.body.classList.toggle('artpage', !!po);
   document.body.classList.toggle('copage', h==='checkout');
   document.body.classList.toggle('jpage', h==='journal');
   document.body.classList.toggle('inner', (!!p || !!c || !!po || !!pages[h] || isView || !known) && h!=='home'); top.classList.remove('away');

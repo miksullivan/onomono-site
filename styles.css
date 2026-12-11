@@ -1489,3 +1489,24 @@ html.lbon,html.lbon body{overflow:hidden}
 .nr .nrm{grid-template-rows:auto 1fr;align-content:start}
 /* Mobile: no carousel arrows, swiping is obvious */
 @media(max-width:760px){.strip .arrows{display:none!important}}
+/* Article header: black block, title right 2/3, meta bottom-left */
+.nr .nrhead{background:#000;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--pad);align-items:end;padding:var(--s5) var(--pad) var(--s3)}
+.article.nr .nrhead h1{grid-column:2;grid-row:1;color:#fff;max-width:none;font-size:clamp(40px,5vw,88px);line-height:1.04}
+.nr .nrside{grid-column:1;grid-row:1;display:grid;gap:8px;justify-items:start;padding-bottom:.6em}
+.nr .nrhead .nrmeta{color:rgba(255,255,255,.6);font-size:14px}
+.nr .nrhead .nrmeta span:first-child{color:#fff}
+.nrcopy{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:#fff;font:500 14px/1 var(--ff);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.nrcopy::after{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Ccircle cx='9.5' cy='2.5' r='1.6'/%3E%3Ccircle cx='9.5' cy='9.5' r='1.6'/%3E%3Ccircle cx='2.5' cy='6' r='1.6'/%3E%3Cpath d='M4 5.2l4-2M4 6.8l4 2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Ccircle cx='9.5' cy='2.5' r='1.6'/%3E%3Ccircle cx='9.5' cy='9.5' r='1.6'/%3E%3Ccircle cx='2.5' cy='6' r='1.6'/%3E%3Cpath d='M4 5.2l4-2M4 6.8l4 2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.nrcopy:hover{opacity:.6}
+.nr .nrhero{border-top:0}
+@media(max-width:760px){
+  .nr .nrhead{grid-template-columns:1fr;row-gap:var(--s3);padding:var(--s4) var(--pad) var(--s1)}
+  .article.nr .nrhead h1{grid-column:1;grid-row:1;font-size:36px}
+  .nr .nrside{grid-column:1;grid-row:2;padding:0}
+  .nr .nrhead .nrmeta{font-size:12px}
+}
+/* Article pages: nav inverted to match the black header */
+body.artpage .top{filter:invert(1)}
+@media(hover:hover) and (min-width:761px){body.artpage .top:has(.logo:hover){filter:none}}
+body.artpage .nr .nrhead{border-top:0}
+body.artpage.menuon .top{filter:none}
