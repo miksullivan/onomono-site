@@ -342,9 +342,8 @@ const views = {
           <button type="button" class="nrcopy" data-copylink>Copy link</button></div>
       </header>
       <figure class="nrhero ph"><img src="${I(x.img)}" alt=""></figure>
-      <div class="nrdl"><a class="nrpill" href="${I(x.img)}" download>Download images</a></div>
       <div class="nrintro">
-        <div class="nrgrid">${strip.map(([src,pr],n)=>`<a class="nrg nrg${n}" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span>${n===0?'<img class="nrlogo" src="logo.svg" alt="ONOMONO">':''}</a>`).join('')}</div>
+        <div class="nrgrid">${strip.map(([src,pr],n)=>`<a class="nrg nrg${n}" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span></a>`).join('')}</div>
         ${secs.length ? `<dl class="nrfacts" aria-label="Key facts">${secs.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}
       </div>
       <div class="nrtext">

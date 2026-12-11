@@ -1556,3 +1556,8 @@ body.artpage.menuon .top{filter:none}
   .nrcards{grid-template-columns:1fr;gap:var(--s1)}
 }
 .article.nr .nrhead h1{font-weight:400}
+/* Article: equal image heights, bigger body text */
+.nr .nrg0 .ph,.nr .nrg1 .ph,.nr .nrg2 .ph{aspect-ratio:3/4}
+.nr .nrintro{padding-top:var(--s3)}
+.nr .nrtext{font-size:25.5px;line-height:1.45;max-width:960px}
+@media(max-width:760px){.nr .nrtext{font-size:24px;line-height:1.4}.nr .nrintro{padding-top:var(--s1)}}
