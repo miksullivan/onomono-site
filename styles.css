@@ -1376,3 +1376,4 @@ html.lbon,html.lbon body{overflow:hidden}
 .pdpb .notify{display:block}
 .pdpb .notify{margin-top:11px}.pdpb .notify+.pbsg{margin-top:10px}@media(max-width:760px){.pdpb .notify{margin-top:8px}.pdpb .notify~#addbtn{margin-top:15px}}
 .foot nav a,.foot .footnews>p:not(.msg){color:#555}.foot nav a:hover,.foot nav a:focus-visible{color:var(--ink)}.foot nav a{transition:color .2s}
+.pdpb #notifybtn,.pdpb #stockmsg{font-size:15px}@media(max-width:760px){.pdpb #notifybtn,.pdpb #stockmsg{font-size:14px}}
