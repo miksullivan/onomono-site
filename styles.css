@@ -1282,3 +1282,10 @@ details.pbsec>summary:hover h2{color:inherit}
 @media(max-width:760px){.pdpb .pbsg{margin-top:11px}}
 .pdpb .pbtab.pbcols th,.pdpb .pbtab.pbcols td,.pbsec .pbtab.pbcols th,.pbsec .pbtab.pbcols td{text-align:left}
 .pbsec .pbcare+p{margin-top:-12px}
+/* PDP index rows: full black hover like the panels */
+@media(hover:hover) and (min-width:761px){
+  .pbtoc a{margin:0 -12px;padding-left:12px;padding-right:12px;transition:background-color .2s,color .2s}
+  .pbtoc a span{transition:color .2s}
+  .pbtoc a:hover{background:var(--ink);color:var(--bg)}
+  .pbtoc a:hover span{color:var(--bg)}
+}

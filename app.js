@@ -358,7 +358,10 @@ const views = {
     const one = p.sizes.length===1, cws = COLOURS[p.id], soldOut = p.sizes.filter(z=>stockOf(p.id,z)===0);
     const nImg = p.images?p.images.length:SHOTS; const n = Math.min(6, nImg);
     const imgs = Array.from({length:n},(_,i)=>shot(p,i));
-    const worn = PRODUCTS.filter(x=>x!==p && x.cat!==p.cat).slice(0,2);
+    const acc = p.cat==='accessories', emb = /embroider/i.test(p.desc||'');
+    const base = {'t-shirts':'Knitting and dyeing','sweats':'Fleece knitting and dyeing','accessories':'Weaving and dyeing'}[p.cat]||'Knitting and dyeing';
+    const steps = [['Cotton','Organic grower','Turkey'],[base,'Family-run mill','Portugal'],['Cut and sew','Garment workshop','Portugal'],[emb?'Embroidery':'Screen printing',emb?'Embroidery partner':'ONOMONO studio',emb?'Portugal':'United Kingdom']];
+    const care = acc ? ['Wash at 30°C','Do not tumble dry','Reshape and dry flat','Do not dry clean'] : ['Wash at 30°C, inside out','Do not tumble dry',emb?'Iron on reverse, never over the embroidery':'Iron on reverse, never over the print','Do not dry clean'];
     const more = PRODUCTS.filter(x=>x!==p).slice(0,6);
     const secs = [['01','Size and fit','szfit'],['02','Details','dets'],['03','Making','making'],['04','Care','care'],['05','Related','related']];
     const row = (k,v) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`;
@@ -379,28 +382,27 @@ const views = {
         <p class="stockmsg" id="stockmsg" aria-live="polite"></p>
         ${soldOut.length ? `<div class="notify"><button type="button" class="link" id="notifybtn" aria-expanded="false" aria-controls="notifybox">Size sold out? Notify me</button>
           <div class="notifybox" id="notifybox" hidden><label class="sr" for="notifyemail">Email address</label><input id="notifyemail" type="email" placeholder="Email address" autocomplete="email"><select id="notifysize" aria-label="Size">${soldOut.map(z=>`<option>${esc(z)}</option>`).join('')}</select><button type="button" class="btn" id="notifygo">Notify me</button><p class="mute" id="notifymsg" role="status"></p></div></div>` : ''}
-        <a class="link pbsg" href="#sizes">Size guide</a>
+        ${one?'':'<a class="link pbsg" href="#sizes">Size guide</a>'}
         <button class="btn wide ${one?'':'off'}" type="submit" id="addbtn">${one?'Add to bag':'Select a size'}</button>
         <p class="pbnote">In stock. Ships in 1 to 2 working days. Free returns within 30 days.</p>
         <nav class="pbtoc" aria-label="Product information">${secs.map(([n2,t,id])=>`<a href="#${p.id}" data-jump="${id}"><span>${n2}</span>${t}</a>`).join('')}</nav>
       </form>
     </section>
     <div class="stickybuy" id="stickybuy" aria-hidden="true"><span class="sbn">${esc(p.name)}<span class="price">${fmt(p.price)}</span></span><button type="button" class="btn" id="sbbtn" tabindex="-1">Add to bag</button></div>
-    <details class="pbsec" id="szfit"><summary><h2><span>01</span>Size and fit</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody"><p>${esc(p.fit)}</p>${sizeTable}</div></details>
+    <details class="pbsec" id="szfit"><summary><h2><span>01</span>Size and fit</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody"><p>${esc(p.fit||'')}</p>${one?'':sizeTable}</div></details>
     <details class="pbsec" id="dets"><summary><h2><span>02</span>Details</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody"><table class="pbtab">
-      ${row('Fabric',esc(p.material||''))}${row('Print','Hand screen printed, water-based ink')}${row('Fit','Relaxed, dropped shoulder')}${row('Made in',esc(p.madeIn||''))}${row('Release','Core range, restocked')}</table></div></details>
+      ${row('Fabric',esc(p.material||''))}${row(emb?'Logo':'Print',emb?'Embroidered':'Hand screen printed, water-based ink')}${row('Fit',one?'One size':'Relaxed, dropped shoulder')}${row('Made in',esc(p.madeIn||''))}${row('Release','Core range, restocked')}</table></div></details>
     <details class="pbsec" id="making"><summary><h2><span>03</span>Making</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody">
       <table class="pbtab pbcols"><thead><tr><th>Step</th><th>Partner</th><th>Location</th></tr></thead><tbody>
-        <tr><td>Cotton</td><td>Organic grower</td><td>Turkey</td></tr><tr><td>Knitting and dyeing</td><td>Family-run mill</td><td>Portugal</td></tr>
-        <tr><td>Cut and sew</td><td>Garment workshop</td><td>Portugal</td></tr><tr><td>Screen printing</td><td>ONOMONO studio</td><td>United Kingdom</td></tr></tbody></table></div></details>
+        ${steps.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
     <details class="pbsec" id="care"><summary><h2><span>04</span>Care</h2><span class="pbic" aria-hidden="true"></span></summary><div class="pbbody"><ul class="pbcare">
-      <li>Wash at 30°C, inside out</li><li>Do not tumble dry</li><li>Iron on reverse, never over the print</li><li>Do not dry clean</li></ul>
-      <p>Wash less, air more. Turning it inside out keeps the print sharp for years.</p></div></details>
+      ${care.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <p>${acc?'Spot clean where you can. Washing less keeps it looking new for longer.':`Wash less, air more. Turning it inside out keeps the ${emb?'embroidery':'print'} sharp for years.`}</p></div></details>
     <div class="strip pbrel" id="related"><h2><span class="pbn">05</span>Related</h2><span class="secr"><a class="link" href="#shop">Browse all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
     <section class="wall one alsolike">${more.map(card).join('')}</section>`;
   },
   product(p){
-    if (p.id===PRODUCTS[0].id) return views.productB(p);
+    return views.productB(p);
     const c = catOf(p.cat);
     const more = [...PRODUCTS.filter(x=>x!==p && x.cat===p.cat), ...PRODUCTS.filter(x=>x!==p && x.cat!==p.cat)].slice(0,4);
     const one = p.sizes.length===1;
