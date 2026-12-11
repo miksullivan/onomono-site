@@ -1423,3 +1423,4 @@ html.lbon,html.lbon body{overflow:hidden}
 #notifyemail{box-sizing:border-box;height:46px}
 @media(max-width:760px){#notifysize{font-size:14px}}
 @media(max-width:760px){.foot nav a{line-height:18px;padding:4px 0}}
+@media(max-width:760px){.herohead h1{white-space:nowrap}}
