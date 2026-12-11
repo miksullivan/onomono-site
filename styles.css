@@ -1289,3 +1289,5 @@ details.pbsec>summary:hover h2{color:inherit}
   .pbtoc a:hover{background:var(--ink);color:var(--bg)}
   .pbtoc a:hover span{color:var(--bg)}
 }
+@media(max-width:760px){.pbtoc{display:none}}
+@media(max-width:760px){.pdpb .pbinfo{padding-bottom:24px}.pdpb .pbnote{margin-bottom:0}}
