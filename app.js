@@ -385,7 +385,6 @@ const views = {
         ${one?'':'<a class="link pbsg" href="#sizes">Size guide</a>'}
         <button class="btn wide ${one?'':'off'}" type="submit" id="addbtn">${one?'Add to bag':'Select a size'}</button>
         <p class="pbnote">In stock. Ships in 1 to 2 working days. Free returns within 30 days.</p>
-        <nav class="pbtoc" aria-label="Product information">${secs.map(([n2,t,id])=>`<a href="#${p.id}" data-jump="${id}"><span>${n2}</span>${t}</a>`).join('')}</nav>
       </form>
     </section>
     <div class="stickybuy" id="stickybuy" aria-hidden="true"><span class="sbn">${esc(p.name)}<span class="price">${fmt(p.price)}</span></span><button type="button" class="btn" id="sbbtn" tabindex="-1">Add to bag</button></div>

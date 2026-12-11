@@ -1301,3 +1301,4 @@ details.pbsec>summary h2>span:first-child{display:inline-block;min-width:1.6em}
   details.pbsec .pbic{margin-top:0}
   .pbic::before,.pbic::after{top:7px;width:16px;height:1.5px}
 }
+.pdpb .pbinfo{padding-bottom:24px}.pdpb .pbnote{margin-bottom:0}
