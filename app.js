@@ -204,7 +204,7 @@ const POST_FAQ = [
   ['Where are the clothes made?','Everything is cut, sewn and printed by small partner workshops we visit in person.'],
   ['Do you restock sold-out items?','Most core pieces come back. Sign up to the newsletter to hear first.'],
 ];
-const catBig = () => `<nav class="catbig" aria-label="Shop by category"><a class="all" href="#shop">All<sup>${String(PRODUCTS.length).padStart(2,'0')}</sup></a>${CATEGORIES.map(c=>{const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a href="#${c.id}">${esc(c.name)}<sup>${String(n).padStart(2,'0')}</sup></a>`}).join('')}</nav>`;
+const catBig = () => `<nav class="catbig" aria-label="Shop by category"><a class="all" href="#shop"><span class="cn">All</span><sup>${String(PRODUCTS.length).padStart(2,'0')}</sup></a>${CATEGORIES.map(c=>{const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a href="#${c.id}"><span class="cn">${esc(c.name)}</span><sup>${String(n).padStart(2,'0')}</sup></a>`}).join('')}</nav>`;
 const postById = id => POSTS.find(x=>x.id===id);
 const postCard = x => `<a class="post" href="#${x.id}"><div class="ph"><img src="${I(x.img)}" alt="" loading="lazy"></div><span class="pd">${esc(x.date)}</span><span class="pt"><span>${esc(x.title)}</span></span></a>`;
 const latestPosts = () => `<div class="strip"><h2>Journal</h2><a class="link" href="#journal">View all</a></div>
