@@ -1693,3 +1693,5 @@ body.artpage.menuon .top{filter:none}
 .jarows .jatitle{text-transform:none;letter-spacing:-.01em}
 .jarows a{transition:color .2s,background-color .2s}
 .jarows .jameta .dash{color:inherit}
+@media(min-width:761px){.jaside{height:calc(100vh - var(--hh) - var(--s3) - var(--s1));justify-content:space-between;gap:var(--s1)}.jalt{min-height:calc(100vh - var(--hh))}}
+.jarows a{color:var(--ink)}@media(min-width:761px){.jarows a:hover,.jarows a:focus-visible{color:var(--bg)}}.jarows .jameta{color:inherit}
