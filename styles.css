@@ -1752,3 +1752,4 @@ body.artpage.menuon .top{filter:none}
 @media(min-width:761px){.jaside{width:min(540px,calc(100vh - var(--hh) * 2 - 44px),calc(100vw - 88px))}}
 @media(min-width:761px){.jarows a{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}.jarows .jatitle{font-size:clamp(34px,3.6vw,60px)}}
 @media(max-width:760px){.jarows .jatitle{font-size:28px}}
+.jarows .jameta,.jarows .jameta *{font-weight:400}
