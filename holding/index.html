@@ -20,12 +20,14 @@ p,time{text-box:trim-both cap alphabetic}
 time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .wm{position:relative;z-index:1;display:block;width:100%;height:auto;color:#222;margin-top:48px}
 .photo{position:absolute;z-index:0;top:var(--pad);right:var(--pad);left:47%;bottom:calc(var(--pad) + (100vw - 2 * var(--pad)) * .0045)}
-.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.photo svg{display:block;width:100%;height:100%}
+#sq{fill:#000;mix-blend-mode:screen;transition:fill 1.2s ease}
+@media (prefers-reduced-motion:reduce){#sq{transition:none}}
 @media (max-width:640px){header{flex-direction:column;gap:16px}.photo{left:var(--pad);top:auto;height:52svh;bottom:calc(var(--pad) + (100vw - 2 * var(--pad)) * .2274 + 10px)}}
 </style>
 </head>
 <body>
-<div class="photo"><img src="photo.jpg" alt="White ONOMONO tee with a black square print"></div>
+<div class="photo"><svg viewBox="0 60 1000 1440" preserveAspectRatio="xMidYMin slice" role="img" aria-label="White ONOMONO tee with a square print"><image href="photo.jpg" width="1000" height="1500"/><polygon id="sq" points="485,368 674,361 649,586 462,575"/></svg></div>
 <header>
   <p>The ONOMONO store is coming soon.<br>T-Shirts, Sweats and Accessories.<br>We’re putting the finishing touches on the shop.<br>Check back shortly.</p>
   <time id="now"></time>
@@ -47,7 +49,9 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 var d=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 var t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function tick(){var n=new Date();el.dateTime=n.toISOString();el.textContent=d.format(n)+' '+t.format(n)}
-tick();setInterval(tick,1000)})();
+tick();setInterval(tick,1000);
+var sq=document.getElementById('sq'),cols=['#000','#1f5bd8','#d8261b','#f3c515','#f2661a'],i=0;
+setInterval(function(){i=(i+1)%cols.length;sq.style.fill=cols[i]},20000)})();
 </script>
 </body>
 </html>
