@@ -362,7 +362,7 @@ const views = {
     const d = x => { const m=x.date.match(/(\d+)\D+\s(\w+)/); const mo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m?m[2]:'')+1; return m&&mo ? `${String(m[1]).padStart(2,'0')}.${String(mo).padStart(2,'0')}.2026` : x.date; };
     return `<div class="plpbar jabar"><h1>Journal</h1>
       <nav class="chips jachips" aria-label="Filter stories"><button type="button" class="chip" data-jf="" aria-current="page">All</button>${cats.map(c=>`<button type="button" class="chip" data-jf="${esc(c)}">${esc(c)}</button>`).join('')}</nav>
-      <div class="plpcell jaview"><button type="button" data-jv="grid" aria-pressed="false">Grid</button><span class="jasep" aria-hidden="true"></span><button type="button" data-jv="list" aria-pressed="true">List</button></div></div>
+      <div class="plpcell jaview"><button type="button" data-jv="grid" aria-pressed="false"><span>Grid</span></button><span class="jasep" aria-hidden="true"></span><button type="button" data-jv="list" aria-pressed="true"><span>List</span></button></div></div>
     <section class="jalt">
       <div class="jaside"><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}"${i===0?' class="on"':''}>`).join('')}</figure></div>
       <div class="jamain">
@@ -1012,3 +1012,10 @@ document.addEventListener('mouseover', e => { const a = e.target.closest && e.ta
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.jaview [data-jv]'); if (!b) return;
   const g = b.dataset.jv==='grid'; document.querySelectorAll('.jaview [data-jv]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
   const l=document.querySelector('.jalt'), gr=document.querySelector('.jagridv'); if (l) l.hidden=g; if (gr) gr.hidden=!g; });
+/* Journal: line Grid | List up under Search / Bag on mobile */
+(() => { const sync = () => { const v=document.querySelector('.jaview'); if(!v) return; const g=v.querySelector('[data-jv=grid]');
+  if (!window.matchMedia || !matchMedia('(max-width:760px)').matches) { v.style.width=''; g.style.flex=''; return; }
+  const s=document.querySelector('#searchbtn'), b=document.querySelector('#bagbtn'); if(!s||!b) return;
+  const sc=s.closest('.cell')||s, bc=b.closest('.cell')||b, sr=sc.getBoundingClientRect(), br=bc.getBoundingClientRect();
+  v.style.width=(br.right-sr.left)+'px'; g.style.flex='0 0 '+(sr.width-1)+'px'; };
+  addEventListener('hashchange',()=>setTimeout(sync,50)); addEventListener('resize',sync); addEventListener('load',()=>setTimeout(sync,50)); setTimeout(sync,300); })();
