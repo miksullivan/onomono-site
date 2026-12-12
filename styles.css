@@ -1709,3 +1709,12 @@ body.artpage.menuon .top{filter:none}
   .plpbar.jabar .chips{display:flex!important;grid-column:1/-1;grid-row:2;justify-content:flex-start;padding:0 var(--pad) 14px;gap:4px 18px}
   .jachips .chip{font-size:13px}
 }
+.jarows{border-top:0}.jaside{justify-content:flex-end}@media(max-width:760px){.jaside{display:none}}
+/* Journal: Grid | List toggle in sub-nav */
+.jaview{justify-content:flex-start;gap:14px}
+.jaview button{border:0;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;padding:0 0 3px;color:var(--mute);font:500 15px/1 var(--ff);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:background-size .3s,color .2s}
+.jaview button:hover,.jaview button[aria-pressed="true"]{color:var(--ink);background-size:100% 1px}
+.jasep{width:1px;height:16px;background:var(--ink)}
+.jalt[hidden],.jagridv[hidden],.jagridv .jpost[hidden]{display:none}
+@media(max-width:760px){.jaview button{font-size:13px}.jasep{height:13px}}
+@media(max-width:760px){.jabar+.jalt{padding-top:8px}}

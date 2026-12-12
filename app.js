@@ -172,9 +172,41 @@ const POSTS = [
   {id:'journal-street', cat:'Stories', head:'Street day', date:'3rd August', img:'tee-blue-street', title:'Out on the street with the new drop',
    body:['We took the new pieces out of the studio and into the city for a day. No set, no lights, just a camera and a long walk.',
          'The results are the most honest pictures we have of the clothes: worn, moving, a bit creased. Exactly how they are meant to be.']},
+  {id:'journal-yellow', cat:'Studio', head:'Mixing yellow', date:'15th July', img:'square-tee-yellow', title:'Mixing yellow: the hardest colour we print',
+   body:['Yellow looks simple until you try to print it. Too green and it turns sickly, too orange and it reads as mustard. The Square Tee in yellow took longer to get right than anything else this year.',
+         'We ended up mixing the ink by eye under daylight bulbs, then checking every batch against a swatch pinned to the studio wall since spring.',
+         'It is the brightest thing we make, and it is the one people stop us in the street to ask about.']},
+  {id:'journal-red-circle', cat:'Making', head:'Red circle', date:'30th June', img:'circle-tee-red', title:'One shape, five colours: how the Circle Tee grew',
+   body:['The Circle Tee started in one colour. Customers kept asking for more, so we tested every shade we could find against the same white circle.',
+         'Some worked straight away. Others looked great on screen and flat on cloth. Red made the cut on the first try.',
+         'Five colours later, the circle is still the same size, in the same place, printed by the same two hands.']},
+  {id:'journal-mono-tote', cat:'Stories', head:'Mono tote', date:'12th June', img:'tote-mono', title:'A week of errands with the Mono Tote',
+   body:['We wanted to know how the Mono Tote handles a normal week, so we used it for everything: the market, the gym, the post office and one long train ride.',
+         'Black canvas hides a lot. Coffee, rain and a leaking bottle of olive oil all came out in one cold wash.',
+         'By Sunday it had earned a permanent spot by the front door.']},
+  {id:'journal-spots', cat:'Making', head:'Spots', date:'20th May', img:'spot-sweat', title:'Spots: printing a pattern by hand',
+   body:['A single circle is one pull of the screen. A field of spots is a different job entirely. Every sweat in this run has its pattern lined up by eye.',
+         'We built a jig to keep each piece square on the press, then printed the spots in three passes so the edges stay crisp.',
+         'No two are quite identical, which is exactly how we like it.']},
 ];
 const POST_SECTIONS = {
-  'journal-print-studio':[
+  'journal-yellow':[
+    ['Daylight only','Yellow shifts under warm bulbs, so every batch is checked by the window before it goes near a shirt.','square-tee'],
+    ['One swatch to rule them','A single printed square on the studio wall is the reference for every run since spring.','square-tee'],
+    ['Wear it loud','It sits best with plain black or blue. We like it under the Logo Hoodie.','logo-hoodie']],
+  'journal-red-circle':[
+    ['Testing shades','Every new colour is printed on a short test run first and worn for a week before we commit.','circle-tee'],
+    ['Same circle, every time','The circle never moves. Same size, same position, so the set always lines up.','circle-tee'],
+    ['From tee to sweat','The best colours graduate to the Circle Sweatshirt.','circle-sweat']],
+  'journal-mono-tote':[
+    ['Monday to Wednesday','Market runs and a gym bag. The base stayed flat and the handles held.','logo-tote'],
+    ['Thursday: the spill','One leaking bottle of oil, one cold wash, no trace.','logo-tote'],
+    ['The weekend','A long train ride and a cap stuffed in the side pocket.','logo-cap']],
+  'journal-spots':[
+    ['Building the jig','A simple wooden guide keeps each sweat square on the press.','circle-sweat'],
+    ['Three passes','Spots are printed in three passes so every edge stays sharp.','circle-sweat'],
+    ['Small runs','Patterns take longer, so they come in small batches. When they are gone, they are gone.','logo-hoodie']],
+    'journal-print-studio':[
     ['Mixing the colour','The orange started as a swatch on the studio wall. Getting it onto fleece took six test runs and a lot of squinting under daylight bulbs.','circle-sweat'],
     ['Two passes per colour','Each circle is pulled twice by hand so the ink sits deep in the fibres. It is the slow way, and the reason the print survives the wash.','circle-sweat'],
     ['Curing and finishing','Prints are cured slowly, checked one by one and folded by the same two people who printed them.','logo-hoodie']],
@@ -330,11 +362,13 @@ const views = {
     const d = x => { const m=x.date.match(/(\d+)\D+\s(\w+)/); const mo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m?m[2]:'')+1; return m&&mo ? `${String(m[1]).padStart(2,'0')}.${String(mo).padStart(2,'0')}.2026` : x.date; };
     return `<div class="plpbar jabar"><h1>Journal</h1>
       <nav class="chips jachips" aria-label="Filter stories"><button type="button" class="chip" data-jf="" aria-current="page">All</button>${cats.map(c=>`<button type="button" class="chip" data-jf="${esc(c)}">${esc(c)}</button>`).join('')}</nav>
-      <div class="plpcell"><span class="count" id="jacount">${POSTS.length} stories</span></div></div>
+      <div class="plpcell jaview"><button type="button" data-jv="grid" aria-pressed="false">Grid</button><span class="jasep" aria-hidden="true"></span><button type="button" data-jv="list" aria-pressed="true">List</button></div></div>
     <section class="jalt">
-      <div class="jaside"><p class="jabig" aria-hidden="true">Journal</p><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}"${i===0?' class="on"':''}>`).join('')}</figure></div>
+      <div class="jaside"><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}"${i===0?' class="on"':''}>`).join('')}</figure></div>
       <div class="jamain">
-      <ol class="jarows">${POSTS.map((x,i)=>`<li class="jacard" data-cat="${esc(x.cat)}"><a href="#${x.id}" data-i="${i}"><span class="jameta">${d(x)}<span class="dash">–</span>${esc(x.cat)}</span><span class="jatitle">${esc(x.title)}</span><span class="jathumb ph"><img src="${I(x.img)}" alt="" loading="lazy"></span></a></li>`).join('')}</ol></div></section>`;
+      <ol class="jarows">${POSTS.map((x,i)=>`<li class="jacard" data-cat="${esc(x.cat)}"><a href="#${x.id}" data-i="${i}"><span class="jameta">${d(x)}<span class="dash">–</span>${esc(x.cat)}</span><span class="jatitle">${esc(x.title)}</span><span class="jathumb ph"><img src="${I(x.img)}" alt="" loading="lazy"></span></a></li>`).join('')}</ol></div></section>
+    <section class="jlist jagridv" hidden><h2 class="sr">Stories</h2>${POSTS.map(x=>`<article class="jpost" data-cat="${esc(x.cat)}"><a href="#${x.id}" class="ph jimg" aria-hidden="true" tabindex="-1"><img src="${I(x.img)}" alt="" loading="lazy"></a>
+      <div class="jtxt"><p class="jmeta">${esc(x.cat)}<span class="dot"></span>${esc(x.date)}</p><h2><a href="#${x.id}">${esc(x.head)}</a></h2><p class="jsub">${esc(x.title)}</p><p class="jex">${esc(x.body[0])}</p></div></article>`).join('')}</section>`;
   },
   post(x){
     const i = POSTS.indexOf(x), rel = [1,2,3].map(k=>POSTS[(i+k)%POSTS.length]);
@@ -968,9 +1002,13 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 /* Journal alt: category filter */
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.jachips [data-jf]'); if (!b) return;
   const f = b.dataset.jf; document.querySelectorAll('.jachips [data-jf]').forEach(x=>{ if (x===b) x.setAttribute('aria-current','page'); else x.removeAttribute('aria-current'); });
-  let n=0; document.querySelectorAll('.jarows .jacard').forEach(c=>{ c.hidden = !!f && c.dataset.cat!==f; if(!c.hidden) n++; });
-  const ct=document.getElementById('jacount'); if (ct) ct.textContent = n+(n===1?' story':' stories'); });
+  document.querySelectorAll('.jarows .jacard, .jagridv .jpost').forEach(c=>{ c.hidden = !!f && c.dataset.cat!==f; }); });
 
 /* Journal alt: hover preview image */
 document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('.jarows a[data-i]'); if (!a) return;
   document.querySelectorAll('.japrev img').forEach(im=>im.classList.toggle('on', im.dataset.i===a.dataset.i)); });
+
+/* Journal: Grid / List view toggle */
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.jaview [data-jv]'); if (!b) return;
+  const g = b.dataset.jv==='grid'; document.querySelectorAll('.jaview [data-jv]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  const l=document.querySelector('.jalt'), gr=document.querySelector('.jagridv'); if (l) l.hidden=g; if (gr) gr.hidden=!g; });
