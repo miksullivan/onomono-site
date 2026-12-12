@@ -1732,3 +1732,10 @@ body.artpage.menuon .top{filter:none}
 @media(min-width:761px){.jarows a{padding-top:33px;padding-bottom:32px}.jaside{top:calc(var(--hh) * 2 + var(--s1))}}
 @media(max-width:760px){.jarows a{padding-top:23px;padding-bottom:21px}.jabar+.jalt{padding-top:0}}
 .japrev{background:none}
+/* Grid / List: same hover as Search / Bag (cell inverts) */
+.jaview button{transition:background-color .2s,color .2s}
+.jaview button:hover,.jaview button:focus-visible,.jaview button[aria-pressed="true"]:hover{background-color:var(--ink);color:var(--bg)}
+.jaview button:hover>span{background-size:0 1px}
+.jaview button[aria-pressed="true"]:hover>span{background-size:100% 1px}
+.plpbar.jabar{grid-template-columns:1fr 260px}@media(max-width:760px){.plpbar.jabar{grid-template-columns:1fr auto}}
+@media(max-width:760px){.plpcell.jaview{border-left:1px solid var(--ink)}}

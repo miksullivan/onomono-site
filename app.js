@@ -361,7 +361,6 @@ const views = {
     const cats=[...new Set(POSTS.map(x=>x.cat))];
     const d = x => { const m=x.date.match(/(\d+)\D+\s(\w+)/); const mo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m?m[2]:'')+1; return m&&mo ? `${String(m[1]).padStart(2,'0')}.${String(mo).padStart(2,'0')}.2026` : x.date; };
     return `<div class="plpbar jabar"><h1>Journal</h1>
-      <nav class="chips jachips" aria-label="Filter stories"><button type="button" class="chip" data-jf="" aria-current="page">All</button>${cats.map(c=>`<button type="button" class="chip" data-jf="${esc(c)}">${esc(c)}</button>`).join('')}</nav>
       <div class="plpcell jaview"><button type="button" data-jv="grid" aria-pressed="false"><span>Grid</span></button><span class="jasep" aria-hidden="true"></span><button type="button" data-jv="list" aria-pressed="true"><span>List</span></button></div></div>
     <section class="jalt">
       <div class="jaside"><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}">`).join('')}</figure></div>
