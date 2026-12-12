@@ -1753,3 +1753,5 @@ body.artpage.menuon .top{filter:none}
 @media(min-width:761px){.jarows a{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}.jarows .jatitle{font-size:clamp(34px,3.6vw,60px)}}
 @media(max-width:760px){.jarows .jatitle{font-size:28px}}
 .jarows .jameta,.jarows .jameta *{font-weight:400}
+.readbar{display:none;position:absolute;left:0;top:100%;width:100%;height:10px;background:#fff;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+body.artpage:not(.menuon) .readbar{display:block}

@@ -278,6 +278,15 @@ setTh(); window.addEventListener('resize', setTh);
    Any scroll back up brings it straight back. */
 let lastY = window.scrollY;
 const fl = $('.footlogo');
+/* Reading progress bar under the header on article pages */
+const readbar = document.createElement('span'); readbar.className='readbar'; readbar.setAttribute('aria-hidden','true'); top.appendChild(readbar);
+function readProgress(y){
+  if (!document.body.classList.contains('artpage')) return;
+  const t = document.querySelector('.nrtext') || document.querySelector('.nr'); if (!t) return;
+  const end = t.getBoundingClientRect().bottom + y - window.innerHeight;
+  readbar.style.transform = `scaleX(${end>0 ? Math.min(1, Math.max(0, y/end)) : 1})`;
+}
+window.addEventListener('resize', () => readProgress(window.scrollY), {passive:true});
 const onScroll = () => {
   const y = window.scrollY;
   /* Only hide once the big footer logo is well into view; the header never moves anywhere else */
@@ -285,6 +294,7 @@ const onScroll = () => {
   if (!atFoot || y < lastY - 2) top.classList.remove('away');
   else if (y > lastY) top.classList.add('away');
   lastY = y;
+  readProgress(y);
 };
 window.addEventListener('scroll', onScroll, {passive:true});
 
