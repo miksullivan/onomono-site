@@ -497,8 +497,7 @@ const views = {
       </header>
       <figure class="nrhero ph"><img src="${I(x.img)}" alt=""></figure>
       <div class="nrtext">
-        ${(()=>{ const at=strip.map((_,k)=>Math.max(1,Math.round(paras.length*(k+1)/(strip.length+1)))); return paras.map((t,n)=>`<p>${esc(t)}</p>`+strip.filter((_,k)=>at[k]===n+1).map(([src,pr])=>`<a class="nrimg" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span></a>`).join('')).join(''); })()}
-        ${quote ? `<p>“${esc(quote.replace(/\.$/,''))},” says the ONOMONO studio.</p>` : ''}
+        ${(()=>{ const at=strip.map((_,k)=>Math.max(1,Math.round(paras.length*(k+1)/(strip.length+1)))); const qa=Math.max(1,Math.round(paras.length*.4)); return paras.map((t,n)=>`<p>${esc(t)}</p>`+(quote&&n+1===qa?`<figure class="nrpull"><blockquote><p>${esc(quote)}</p></blockquote><figcaption>The ONOMONO studio</figcaption></figure>`:'')+strip.filter((_,k)=>at[k]===n+1).map(([src,pr])=>`<a class="nrimg" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span></a>`).join('')).join(''); })()}
         ${(()=>{ const ps=[...new Set(secs.map(z=>z[2]))].map(byId).filter(Boolean); return ps.length ? `<p>Shop the pieces from this story: ${ps.map(pr=>`<a href="#${pr.id}">${esc(pr.name)}</a>`).join(', ')}.</p>` : ''; })()}
       </div>
     </article>
