@@ -354,10 +354,6 @@ const views = {
       <div id="sres">${searchResults(lastQuery)}</div></section>${catBig()}`;
   },
   journal(){
-    return `<section class="jlist"><h1 class="sr">Journal</h1>${POSTS.map(x=>`<article class="jpost"><a href="#${x.id}" class="ph jimg" aria-hidden="true" tabindex="-1"><img src="${I(x.img)}" alt="" loading="lazy"></a>
-      <div class="jtxt"><p class="jmeta">${esc(x.cat)}<span class="dot"></span>${esc(x.date)}</p><h2><a href="#${x.id}">${esc(x.head)}</a></h2><p class="jsub">${esc(x.title)}</p><p class="jex">${esc(x.body[0])}</p></div></article>`).join('')}</section>`;
-  },
-  'journal-alt'(){
     const cats=[...new Set(POSTS.map(x=>x.cat))];
     const d = x => { const m=x.date.match(/(\d+)\D+\s(\w+)/); const mo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m?m[2]:'')+1; return m&&mo ? `${String(m[1]).padStart(2,'0')}.${String(mo).padStart(2,'0')}.2026` : x.date; };
     return `<div class="plpbar jabar"><h1>Journal</h1>
@@ -694,7 +690,8 @@ document.addEventListener('keydown', e => {
 const titleFor = h => { const p=byId(h), c=catOf(h), po=postById(h); return po?po.title : p?p.name : c?c.name : pages[h]?pages[h][0] : ({home:'',newsletter:'',shop:'Shop',cart:'Bag',checkout:'Checkout',order:'Order confirmed',faq:'FAQ',search:'Search',journal:'Journal'})[h] ?? 'Page not found'; };
 function route(){
   const h0 = location.hash.slice(1) || 'home';
-  const h = ({'tote-bags':'accessories'})[h0] || h0;
+  if (h0==='journal-alt') history.replaceState(null,'','#journal');
+  const h = ({'tote-bags':'accessories','journal-alt':'journal'})[h0] || h0;
   if (h!=='search') lastPage = h;
   const p = byId(h), c = catOf(h), po = postById(h);
   const isView = views[h] && !['product','category','page','notfound','post'].includes(h);
@@ -704,7 +701,6 @@ function route(){
   document.body.classList.toggle('greypage', !!p);
   document.body.classList.toggle('artpage', !!po);
   document.body.classList.toggle('copage', h==='checkout');
-  document.body.classList.toggle('jpage', h==='journal');
   document.body.classList.toggle('inner', (!!p || !!c || !!po || !!pages[h] || isView || !known) && h!=='home'); top.classList.remove('away');
   const t = titleFor(h); document.title = (t ? t+' · ' : '') + 'ONOMONO';
   $$('#catnav a').forEach(a=>a.toggleAttribute('aria-current', a.getAttribute('href')==='#'+((p||c||h==='shop')?'shop':po?'journal':h)));
