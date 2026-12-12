@@ -441,7 +441,7 @@ const views = {
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','tote-mono'],['circle-tee-blue','circle-tee','circle-tee-red']];
     const tile = ([img,id,alt]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">Shop ${esc(c.name)}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(c.name)}</span><span class="price">${n} ${n===1?'style':'styles'}</span></span></span></a>`; };
-    return `<section class="editorial" aria-label="Lookbook"><div class="herohead"><h1>Circle, Square,<br>Triangle.&nbsp;Repeat.</h1></div>
+    return `<section class="editorial" aria-label="Lookbook"><div class="herohead"><h1>Circle. Square.<br>Triangle.&nbsp;Repeat.</h1></div>
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}
     </section>
     ${catBig()}
