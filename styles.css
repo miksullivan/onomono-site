@@ -1787,3 +1787,6 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 .nr .nrpull figcaption{margin-top:1em;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 @media(max-width:760px){.nr .nrpull blockquote p{font-size:30px}}
 .nr .nrpull{border-top:0;padding-top:.3em}.nr .nrpull blockquote p::before,.nr .nrpull blockquote p::after{content:none}
+.jawipe{position:fixed;left:0;right:0;z-index:200;background:#000;pointer-events:none;transition:top .45s cubic-bezier(.7,0,.2,1),height .45s cubic-bezier(.7,0,.2,1),opacity .4s ease}
+.jawipe.full{top:0!important;height:100vh!important}
+.jawipe.out{opacity:0}

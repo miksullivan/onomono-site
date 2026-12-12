@@ -1125,3 +1125,17 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 
 document.addEventListener('mouseout', e => { const l = e.target.closest && e.target.closest('.jarows'); if (!l || (e.relatedTarget && l.contains(e.relatedTarget))) return;
   document.querySelectorAll('.japrev img.on').forEach(im=>im.classList.remove('on')); });
+
+/* Journal list: the black hover row grows to fill the screen, then the article opens */
+document.addEventListener('click', e => {
+  const a = e.target.closest('.jarows a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  const r = a.getBoundingClientRect();
+  const ov = document.createElement('div'); ov.className = 'jawipe'; ov.setAttribute('aria-hidden','true');
+  ov.style.cssText = `top:${r.top}px;height:${r.height}px`;
+  document.body.appendChild(ov);
+  requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('full')));
+  setTimeout(() => { location.hash = a.getAttribute('href').slice(1); setTimeout(() => { ov.classList.add('out'); setTimeout(() => ov.remove(), 450); }, 120); }, 480);
+});
