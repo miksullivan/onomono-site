@@ -1739,3 +1739,10 @@ body.artpage.menuon .top{filter:none}
 .jaview button[aria-pressed="true"]:hover>span{background-size:100% 1px}
 .plpbar.jabar{grid-template-columns:1fr 260px}@media(max-width:760px){.plpbar.jabar{grid-template-columns:1fr auto}}
 @media(max-width:760px){.plpcell.jaview{border-left:1px solid var(--ink)}}
+/* Journal list: full page width; preview floats bottom-left over the date column */
+@media(min-width:761px){
+  .jalt{display:block;padding:0 0 var(--s5)}
+  .jaside{position:fixed;left:var(--pad);bottom:var(--pad);top:auto;height:auto;width:calc((100% - 2 * var(--pad)) / 3 - var(--pad));max-width:360px;z-index:5;pointer-events:none}
+  .jarows a{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--pad);padding-left:var(--pad);padding-right:var(--pad)}
+  .jalt[hidden] .jaside{display:none}
+}
