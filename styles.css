@@ -1583,3 +1583,7 @@ body.artpage.menuon .top{filter:none}
 .catbig a.all,.catbig a.all:hover{color:#a3a3a3}
 .catbig .cn{background:linear-gradient(currentColor,currentColor) no-repeat 0 92%/0 .07em;transition:background-size .35s cubic-bezier(.4,0,.2,1);padding-bottom:.04em}
 .catbig a:hover .cn,.catbig a:focus-visible .cn{background-size:100% .07em}
+/* Category block: 1px line, 3px below baseline; All black */
+.catbig a.all,.catbig a.all:hover{color:var(--ink)}
+.catbig .cn{padding-bottom:0;background-position:left 0 bottom calc(.184em - 4px);background-size:0 1px}
+.catbig a:hover .cn,.catbig a:focus-visible .cn{background-size:100% 1px}
