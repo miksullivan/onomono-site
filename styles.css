@@ -1786,3 +1786,4 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 .nr .nrpull blockquote p::before{content:"“"}.nr .nrpull blockquote p::after{content:"”"}
 .nr .nrpull figcaption{margin-top:1em;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 @media(max-width:760px){.nr .nrpull blockquote p{font-size:30px}}
+.nr .nrpull{border-top:0;padding-top:.3em}.nr .nrpull blockquote p::before,.nr .nrpull blockquote p::after{content:none}
