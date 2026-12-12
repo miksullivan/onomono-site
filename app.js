@@ -375,7 +375,7 @@ const fl = $('.footlogo');
 function coSplit(){
   const s=document.querySelector('#view>.two.co'); if(!s) return;
   const a=s.firstElementChild, z=s.lastElementChild; if(!a||!z||a===z) return;
-  const r=s.getBoundingClientRect(), x=window.innerWidth>1000 ? z.getBoundingClientRect().left-r.left-window.innerWidth*.02 : (a.getBoundingClientRect().right+z.getBoundingClientRect().left)/2-r.left;
+  const r=s.getBoundingClientRect(), x=window.innerWidth>1000 ? z.getBoundingClientRect().left-r.left : (a.getBoundingClientRect().right+z.getBoundingClientRect().left)/2-r.left;
   s.style.setProperty('--split', Math.round(x)+'px');
   const bc=document.querySelector('#bagbtn'); const cell=bc&&bc.closest('.cell'); if(cell) s.style.setProperty('--bagw', Math.round(cell.getBoundingClientRect().width)+'px');
 }
