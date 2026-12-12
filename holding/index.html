@@ -22,6 +22,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .photo{position:absolute;z-index:0;top:var(--pad);right:var(--pad);left:47%;bottom:calc(var(--pad) + (100vw - 2 * var(--pad)) * .0045)}
 .photo svg{display:block;width:100%;height:100%}
 #sq{fill:#000;mix-blend-mode:screen;transition:fill 1.2s ease}
+@media (min-width:641px){html,body{overflow:hidden}body{height:100vh;height:100svh;min-height:0}}
 @media (prefers-reduced-motion:reduce){#sq{transition:none}}
 @media (max-width:640px){header{flex-direction:column;gap:16px}.photo{left:var(--pad);top:auto;height:52svh;bottom:calc(var(--pad) + (100vw - 2 * var(--pad)) * .2274 + 10px)}}
 </style>
