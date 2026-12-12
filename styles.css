@@ -1682,3 +1682,14 @@ body.artpage.menuon .top{filter:none}
 }
 .jarows .jameta{display:block;text-transform:none;letter-spacing:0;color:inherit;margin:0}.jarows .jacard{display:block}.jatabs button{display:inline-block}@media(max-width:760px){.jarows .jameta{color:var(--mute)}}
 @media(max-width:760px){.jarows a{align-content:start;grid-template-rows:auto 1fr}}
+/* Journal alt v3: sticky left, sentence case, full-row black hover */
+@media(min-width:761px){
+  .jaside{height:auto;justify-content:flex-start;gap:var(--s4);top:calc(var(--hh) + var(--s3))}
+  .jatabs{padding-left:14px}
+  .jarows a{padding:var(--s1) 14px var(--s3);margin:0}
+  .jarows .jacard{border-bottom:1px solid var(--ink)}
+  .jarows a:hover,.jarows a:focus-visible{background:var(--ink);color:var(--bg)}
+}
+.jarows .jatitle{text-transform:none;letter-spacing:-.01em}
+.jarows a{transition:color .2s,background-color .2s}
+.jarows .jameta .dash{color:inherit}
