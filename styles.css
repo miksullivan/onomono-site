@@ -1774,3 +1774,4 @@ body:has(.jagridv:not([hidden])) .ticker{margin-top:0}
 #view>.two.co .summary{border:0;padding:0}
 body:has(#view>.two.co) .ticker{margin-top:0}}
 @media(min-width:761px){#view>.two.bagpage{column-gap:4vw}}
+@media(max-width:760px){.nr .nrtext{font-size:18px;line-height:1.5}}
