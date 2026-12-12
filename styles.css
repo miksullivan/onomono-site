@@ -1695,3 +1695,17 @@ body.artpage.menuon .top{filter:none}
 .jarows .jameta .dash{color:inherit}
 @media(min-width:761px){.jaside{height:calc(100vh - var(--hh) - var(--s3) - var(--s1));justify-content:space-between;gap:var(--s1)}.jalt{min-height:calc(100vh - var(--hh))}}
 .jarows a{color:var(--ink)}@media(min-width:761px){.jarows a:hover,.jarows a:focus-visible{color:var(--bg)}}.jarows .jameta{color:inherit}
+/* Journal alt: shop-style sub-nav */
+.jachips .chip{border:0;background-color:transparent;cursor:pointer;font:500 15px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
+.jachips .chip[aria-current="page"]{color:var(--ink)}
+.jabar+.jalt{padding-top:var(--s3)}
+.jabig{margin:0;font:500 clamp(64px,7vw,120px)/.9 var(--ff);letter-spacing:-.04em}
+@media(max-width:760px){.jabig{font-size:64px}}
+.jarows{border-top:1px solid var(--ink)}
+@media(max-width:760px){
+  .plpbar.jabar{display:grid;grid-template-columns:1fr auto;align-items:center}
+  .jabar h1{grid-column:1;grid-row:1}
+  .jabar .plpcell{grid-column:2;grid-row:1;border:0;padding:0 var(--pad)}
+  .plpbar.jabar .chips{display:flex!important;grid-column:1/-1;grid-row:2;justify-content:flex-start;padding:0 var(--pad) 14px;gap:4px 18px}
+  .jachips .chip{font-size:13px}
+}

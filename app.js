@@ -328,9 +328,12 @@ const views = {
   'journal-alt'(){
     const cats=[...new Set(POSTS.map(x=>x.cat))];
     const d = x => { const m=x.date.match(/(\d+)\D+\s(\w+)/); const mo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m?m[2]:'')+1; return m&&mo ? `${String(m[1]).padStart(2,'0')}.${String(mo).padStart(2,'0')}.2026` : x.date; };
-    return `<section class="jalt">
-      <div class="jaside"><h1>Journal</h1><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}"${i===0?' class="on"':''}>`).join('')}</figure></div>
-      <div class="jamain"><nav class="jatabs" aria-label="Filter stories"><button type="button" data-jf="" aria-pressed="true">All</button>${cats.map(c=>`<button type="button" data-jf="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</nav>
+    return `<div class="plpbar jabar"><h1>Journal</h1>
+      <nav class="chips jachips" aria-label="Filter stories"><button type="button" class="chip" data-jf="" aria-current="page">All</button>${cats.map(c=>`<button type="button" class="chip" data-jf="${esc(c)}">${esc(c)}</button>`).join('')}</nav>
+      <div class="plpcell"><span class="count" id="jacount">${POSTS.length} stories</span></div></div>
+    <section class="jalt">
+      <div class="jaside"><p class="jabig" aria-hidden="true">Journal</p><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}"${i===0?' class="on"':''}>`).join('')}</figure></div>
+      <div class="jamain">
       <ol class="jarows">${POSTS.map((x,i)=>`<li class="jacard" data-cat="${esc(x.cat)}"><a href="#${x.id}" data-i="${i}"><span class="jameta">${d(x)}<span class="dash">–</span>${esc(x.cat)}</span><span class="jatitle">${esc(x.title)}</span><span class="jathumb ph"><img src="${I(x.img)}" alt="" loading="lazy"></span></a></li>`).join('')}</ol></div></section>`;
   },
   post(x){
@@ -963,9 +966,10 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   try { navigator.clipboard.writeText(location.href).then(done, done); } catch (_) { done(); } });
 
 /* Journal alt: category filter */
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.jatabs [data-jf]'); if (!b) return;
-  const f = b.dataset.jf; document.querySelectorAll('.jatabs [data-jf]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
-  document.querySelectorAll('.jarows .jacard').forEach(c=>{ c.hidden = !!f && c.dataset.cat!==f; }); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.jachips [data-jf]'); if (!b) return;
+  const f = b.dataset.jf; document.querySelectorAll('.jachips [data-jf]').forEach(x=>{ if (x===b) x.setAttribute('aria-current','page'); else x.removeAttribute('aria-current'); });
+  let n=0; document.querySelectorAll('.jarows .jacard').forEach(c=>{ c.hidden = !!f && c.dataset.cat!==f; if(!c.hidden) n++; });
+  const ct=document.getElementById('jacount'); if (ct) ct.textContent = n+(n===1?' story':' stories'); });
 
 /* Journal alt: hover preview image */
 document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('.jarows a[data-i]'); if (!a) return;
