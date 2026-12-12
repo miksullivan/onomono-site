@@ -299,6 +299,7 @@ const views = {
     return `<section class="editorial" aria-label="Lookbook"><div class="herohead"><h1>Bold shapes, heavy cotton.</h1></div>
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}
     </section>
+    <nav class="catbig" aria-label="Shop by category"><a class="all" href="#shop">All<sup>${String(PRODUCTS.length).padStart(2,'0')}</sup></a>${CATEGORIES.map(c=>{const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a href="#${c.id}">${esc(c.name)}<sup>${String(n).padStart(2,'0')}</sup></a>`}).join('')}</nav>
     <div class="strip"><h2>New in</h2><span class="secr"><span class="count">6 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
     <section class="wall one">${PRODUCTS.slice(0,6).map(card).join('')}</section>
     <div class="strip featstrip"><h2>Featured</h2></div>
