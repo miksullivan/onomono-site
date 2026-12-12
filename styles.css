@@ -1801,5 +1801,3 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 /* Site-wide wipe hover: footer links and the main buy / bag buttons */
 .foot nav a{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0 100%;padding:0 .2em;margin-left:-.2em;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
 .foot nav a:hover,.foot nav a:focus-visible{background-size:100% 100%;color:var(--bg)}
-#sbbtn,.bag .btn.wide,#view>.two.co .btn.wide{background-color:var(--ink);background-image:linear-gradient(var(--bg),var(--bg));background-repeat:no-repeat;background-position:0 0;background-size:0 100%;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
-#sbbtn:hover,.bag .btn.wide:hover,#view>.two.co .btn.wide:hover,#sbbtn:focus-visible,.bag .btn.wide:focus-visible,#view>.two.co .btn.wide:focus-visible{background-size:100% 100%;color:var(--ink)}
