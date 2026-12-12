@@ -1748,3 +1748,5 @@ body.artpage.menuon .top{filter:none}
 }
 @media(min-width:761px){.jarows a{padding-left:44px}.jaside{left:44px}}
 @media(min-width:761px){.jaside{width:min(1080px,calc(100vh - var(--hh) * 2 - 44px),calc(100vw - 88px));max-width:none;bottom:22px}.japrev{width:100%}}
+@media(min-width:761px){.jaside{width:min(720px,calc(100vh - var(--hh) * 2 - 44px),calc(100vw - 88px));z-index:0}.jamain{position:relative;z-index:1}.jarows a{background-color:transparent}}
+@media(min-width:761px){.jaside{width:min(540px,calc(100vh - var(--hh) * 2 - 44px),calc(100vw - 88px))}}
