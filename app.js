@@ -325,6 +325,12 @@ const views = {
     return `<section class="jlist"><h1 class="sr">Journal</h1>${POSTS.map(x=>`<article class="jpost"><a href="#${x.id}" class="ph jimg" aria-hidden="true" tabindex="-1"><img src="${I(x.img)}" alt="" loading="lazy"></a>
       <div class="jtxt"><p class="jmeta">${esc(x.cat)}<span class="dot"></span>${esc(x.date)}</p><h2><a href="#${x.id}">${esc(x.head)}</a></h2><p class="jsub">${esc(x.title)}</p><p class="jex">${esc(x.body[0])}</p></div></article>`).join('')}</section>`;
   },
+  'journal-alt'(){
+    const cats=[...new Set(POSTS.map(x=>x.cat))];
+    return `<section class="jalt"><div class="jahead"><h1>Journal.</h1>
+      <nav class="jatabs" aria-label="Filter stories"><button type="button" data-jf="" aria-pressed="true">All<sup>${String(POSTS.length).padStart(2,'0')}</sup></button>${cats.map(c=>`<button type="button" data-jf="${esc(c)}" aria-pressed="false">${esc(c)}<sup>${String(POSTS.filter(x=>x.cat===c).length).padStart(2,'0')}</sup></button>`).join('')}</nav></div>
+      <div class="jagrid">${POSTS.map((x,i)=>`<a class="jacard${[0,3,4].includes(i)?' jafeat':''}" href="#${x.id}" data-cat="${esc(x.cat)}"><span class="ph"><img src="${I(x.img)}" alt="" loading="lazy"></span><span class="jameta"><span>${esc(x.cat)}</span><span>${esc(x.date)}</span></span><span class="jatitle">${esc(x.title)}</span>${[0,3,4].includes(i)?`<span class="jaex">${esc(x.body[0])}</span>`:''}</a>`).join('')}</div></section>`;
+  },
   post(x){
     const i = POSTS.indexOf(x), rel = [1,2,3].map(k=>POSTS[(i+k)%POSTS.length]);
     const secs = POST_SECTIONS[x.id] || [];
@@ -953,3 +959,9 @@ document.addEventListener('click', e => { const a=e.target.closest('[data-jump]'
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-copylink]'); if (!b) return;
   const done = () => { b.textContent = 'Link copied'; setTimeout(()=>{ b.textContent = 'Copy link'; }, 2000); };
   try { navigator.clipboard.writeText(location.href).then(done, done); } catch (_) { done(); } });
+
+/* Journal alt: category filter */
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.jatabs [data-jf]'); if (!b) return;
+  const f = b.dataset.jf; document.querySelectorAll('.jatabs [data-jf]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  document.querySelectorAll('.jagrid .jacard').forEach(c=>{ c.hidden = !!f && c.dataset.cat!==f; });
+  const g=document.querySelector('.jagrid'); if (g) g.classList.toggle('filtered', !!f); });
