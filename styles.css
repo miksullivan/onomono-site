@@ -1795,3 +1795,6 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 .top .cell>*{transition:color .2s .05s}
 .top .cell:hover,.top .tools .cell:hover,.top .cell:has(>:focus-visible){background-color:transparent;background-size:100% 100%}
 .top .cell>a,.top .cell>.tl{background-color:transparent!important;transition:color .2s .05s}
+/* Grid / List toggle: same black wipe hover as the header */
+.jaview button{background-color:transparent;background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 0;background-size:0 100%;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
+.jaview button:hover,.jaview button:focus-visible,.jaview button[aria-pressed="true"]:hover{background-color:transparent;background-image:linear-gradient(var(--ink),var(--ink));background-size:100% 100%;color:var(--bg)}
