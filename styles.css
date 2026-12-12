@@ -1598,3 +1598,12 @@ body.artpage.menuon .top{filter:none}
 /* END TRY */
 /* Hover bars: solid black with white text */
 @media(hover:hover) and (pointer:fine) and (min-width:761px){.fys{background:var(--ink);color:var(--bg)}}
+/* Featured tiles: image zoom + black "Shop ..." bar on hover (desktop) */
+.duo .tile{overflow:hidden}
+.duo .tile .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.duo .tile:hover .ph img,.duo .tile:focus-visible .ph img{transform:scale(1.05)}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+  .duo .go,.duo .tile.dark .go{left:0;right:0;bottom:0;z-index:3;padding:18px 16px;text-align:center;background:var(--ink);color:var(--bg);text-shadow:none;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;line-height:1;transform:translateY(101%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .duo .tile:hover .go,.duo .tile:focus-visible .go{transform:none;background-size:auto}
+}
+@media(prefers-reduced-motion:reduce){.duo .tile .ph img{transform:none!important}}
