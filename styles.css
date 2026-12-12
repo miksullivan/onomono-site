@@ -1798,3 +1798,8 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 /* Grid / List toggle: same black wipe hover as the header */
 .jaview button{background-color:transparent;background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 0;background-size:0 100%;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
 .jaview button:hover,.jaview button:focus-visible,.jaview button[aria-pressed="true"]:hover{background-color:transparent;background-image:linear-gradient(var(--ink),var(--ink));background-size:100% 100%;color:var(--bg)}
+/* Site-wide wipe hover: footer links and the main buy / bag buttons */
+.foot nav a{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0 100%;padding:0 .2em;margin-left:-.2em;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
+.foot nav a:hover,.foot nav a:focus-visible{background-size:100% 100%;color:var(--bg)}
+#addbtn:not(.off),#sbbtn,.bag .btn.wide,#view>.two.co .btn.wide{background-color:var(--ink);background-image:linear-gradient(var(--bg),var(--bg));background-repeat:no-repeat;background-position:0 0;background-size:0 100%;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
+#addbtn:not(.off):hover,#sbbtn:hover,.bag .btn.wide:hover,#view>.two.co .btn.wide:hover,#addbtn:not(.off):focus-visible,#sbbtn:focus-visible,.bag .btn.wide:focus-visible,#view>.two.co .btn.wide:focus-visible{background-size:100% 100%;color:var(--ink)}

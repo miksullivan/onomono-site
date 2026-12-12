@@ -1128,11 +1128,11 @@ document.addEventListener('mouseout', e => { const l = e.target.closest && e.tar
 
 /* Journal list: the black hover row grows to fill the screen, then the article opens */
 document.addEventListener('click', e => {
-  const a = e.target.closest('.jarows a[href^="#"], .jpost a[href^="#"]');
-  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+  const a = e.target.closest('.jarows a[href^="#"], .jpost a[href^="#"], a.card[href^="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   e.preventDefault();
-  const jp = a.closest('.jpost'), src = jp ? (jp.querySelector('.jtxt') || jp) : a; const r = src.getBoundingClientRect();
+  const jp = a.closest('.jpost'), src = jp ? (jp.querySelector('.jtxt') || jp) : a.classList.contains('card') ? (a.querySelector('.swap') || a) : a; const r = src.getBoundingClientRect();
   const ov = document.createElement('div'); ov.className = 'jawipe'; ov.setAttribute('aria-hidden','true');
   ov.style.cssText = `top:${r.top}px;height:${r.height}px;left:${r.left}px;width:${r.width}px`;
   document.body.appendChild(ov);
