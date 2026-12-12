@@ -1591,3 +1591,8 @@ body.artpage.menuon .top{filter:none}
 /* Category block hover: 3px line, 8px below baseline */
 .catbig .cn{padding-bottom:12px;background-position:left 0 bottom calc(.184em + 1px);background-size:0 3px}
 .catbig a:hover .cn,.catbig a:focus-visible .cn{background-size:100% 3px}
+/* TRY: category hover as black bar with white text (delete this block to go back to the underline) */
+.catbig .cn,.catbig a:hover .cn,.catbig a:focus-visible .cn{background:none}
+.catbig a{padding:0 .06em;margin-right:.1em;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0 100%;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
+.catbig a:hover,.catbig a:focus-visible,.catbig a.all:hover{background-size:100% 100%;color:var(--bg)}
+/* END TRY */
