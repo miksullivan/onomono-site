@@ -1765,3 +1765,4 @@ body.artpage:not(.menuon) .readbar{display:block}
 .nr .nrtext{padding-bottom:64px}
 @media(min-width:761px){.jarows a{grid-template-columns:minmax(0,1fr);row-gap:14px}.jarows .jameta,.jarows .jatitle{grid-column:1;padding-top:0}.jaside{left:auto;right:44px}}
 .line .lb{position:static;inset:auto;z-index:auto;background:none;cursor:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0}
+@media(max-width:760px){.jarows a{grid-template-columns:96px minmax(0,1fr)}.jarows .jathumb{grid-column:1}.jarows .jameta,.jarows .jatitle{grid-column:2}}
