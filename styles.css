@@ -1576,3 +1576,4 @@ body.artpage.menuon .top{filter:none}
 .catbig+.strip{padding-top:var(--s3)}@media(max-width:760px){.catbig+.strip{padding-top:var(--s1)}}
 .catbig a{display:inline-block}#view .catbig+.strip{padding-top:var(--s3)!important}@media(max-width:760px){#view .catbig+.strip{padding-top:var(--s1)!important}}
 @media(min-width:761px){#view .catbig+.strip{padding-top:var(--s4)!important}}
+.catbig{padding-top:75px}@media(max-width:760px){.catbig{padding-top:32px}}
