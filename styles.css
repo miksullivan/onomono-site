@@ -1773,3 +1773,4 @@ body:has(.jagridv:not([hidden])) .ticker{margin-top:0}
 #view>.two.co::before{content:"";position:absolute;top:0;bottom:0;left:var(--split,66%);width:1px;background:var(--ink);pointer-events:none}
 #view>.two.co .summary{border:0;padding:0}
 body:has(#view>.two.co) .ticker{margin-top:0}}
+@media(min-width:761px){#view>.two.bagpage{column-gap:4vw}}
