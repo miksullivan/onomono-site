@@ -1755,3 +1755,8 @@ body.artpage.menuon .top{filter:none}
 .jarows .jameta,.jarows .jameta *{font-weight:400}
 .readbar{display:none;position:absolute;left:0;top:100%;width:100%;height:10px;background:#fff;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 body.artpage:not(.menuon) .readbar{display:block}
+.nr .nrintro{grid-template-columns:1fr}
+.nr .nrimg{display:block;width:100%;max-width:640px;margin:.6em 0}
+.nr .nrimg .ph{display:block;aspect-ratio:1/1;overflow:hidden}
+.nr .nrimg img{width:100%;height:100%;object-fit:cover;display:block}
+.nr .nrtext{margin-top:calc(var(--pad) / 2 + var(--s4))}

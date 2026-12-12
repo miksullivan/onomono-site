@@ -153,8 +153,17 @@ bag.addEventListener('click', e => {
 const POSTS = [
   {id:'journal-print-studio', cat:'Studio', head:'The print studio', date:'27th November', img:'circle-sweat-orange', title:'Inside the print studio: how a circle gets made',
    body:['Every ONOMONO circle starts as a single screen, a bucket of ink and a lot of patience. We spent a morning with our printers to see how the Circle Sweatshirt comes together.',
-         'Each piece is pulled by hand, two passes per colour, then cured slowly so the print sits into the fleece rather than on top of it. It is slower than a machine line, and it is the reason the print still looks right after fifty washes.',
-         'The orange colourway took six test runs to get right. Too warm and it read as red, too cool and it went flat. The final mix is the one you see here.']},
+         'The studio sits at the end of a quiet yard, two rooms and a drying rack that runs the length of the back wall. By eight the lights are on, the radio is low and the first screens are already leaning against the sink, still wet from the night before.',
+         'Everything begins with the artwork. The circle is drawn once, at full size, and never redrawn. That single file has been burned onto every screen we have made since the first run, which is why the shape on a sweat from three years ago matches the one on a sweat from last week to the millimetre.',
+         'Burning a screen is the quiet part of the day. A frame of fine mesh is coated in light sensitive emulsion, the circle is laid on top, and the whole thing is exposed under a lamp. Where the light hits, the emulsion hardens. Where the circle blocks it, the emulsion washes away and leaves an open window for the ink.',
+         'Then comes the colour. The orange started as a swatch on the studio wall, pinned next to a dozen near misses. Getting it onto fleece took six test runs and a lot of squinting under daylight bulbs. Too warm and it read as red, too cool and it went flat. The final mix is the one you see here, written down to the gram so it can be made again.',
+         'Each piece is pulled by hand, two passes per colour. The first pass lays down a base and pushes ink into the fibres. The second sits on top and gives the circle its weight. Skip it and the print looks thin. Rush it and the edges bleed. Our printers can tell by the sound of the squeegee whether a pass has gone well.',
+         'Fleece is harder to print than jersey. The brushed back makes the cloth thick and soft, which is what you want to wear and the opposite of what you want to print on. Every sweat is laid flat on the platen, smoothed by hand and held in place with a light spray of adhesive so nothing shifts between passes.',
+         'After printing, each piece goes through the dryer slowly. Curing is what turns wet ink into something permanent, and it cannot be hurried. Too hot and the fleece scorches, too quick and the print cracks in the wash. We run it slower than most, so the ink sits into the fleece rather than on top of it.',
+         'Every sweat is then checked one by one, under the same daylight bulbs used to mix the colour. Anything with a pinhole, a smudge or a circle that sits a few millimetres off centre goes into a box under the bench. Those become samples, gifts and the occasional studio uniform.',
+         'Finally everything is folded by the same two people who printed it. It is a small thing, but it means the people who know each piece best are the last to touch it before it leaves.',
+         'It is slower than a machine line, and it is the reason the print still looks right after fifty washes. A run of a hundred sweats takes most of a week. We think that is about the right speed.',
+         'We could print faster, but the circle is the whole point, so we would rather print it properly.']},
   {id:'journal-tote-season', cat:'Stories', head:'Tote season', date:'6th November', img:'tote-yellow', title:'Tote season: ten days, one bag, one city',
    body:['We gave a Yellow Tote to a friend of the studio and asked them to carry nothing else for ten days. Groceries, laptops, a wet towel, one very heavy record haul.',
          'The canvas is 340gsm, which sounds like a spec sheet number until you load it with six bottles of wine and it does not complain. The handles are double-stitched for the same reason.',
@@ -394,12 +403,8 @@ const views = {
           <button type="button" class="nrcopy" data-copylink>Copy link</button></div>
       </header>
       <figure class="nrhero ph"><img src="${I(x.img)}" alt=""></figure>
-      <div class="nrintro">
-        <div class="nrgrid">${strip.map(([src,pr],n)=>`<a class="nrg nrg${n}" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span></a>`).join('')}</div>
-        ${secs.length ? `<dl class="nrfacts" aria-label="Key facts">${secs.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}
-      </div>
       <div class="nrtext">
-        ${paras.map(t=>`<p>${esc(t)}</p>`).join('')}
+        ${(()=>{ const at=strip.map((_,k)=>Math.max(1,Math.round(paras.length*(k+1)/(strip.length+1)))); return paras.map((t,n)=>`<p>${esc(t)}</p>`+strip.filter((_,k)=>at[k]===n+1).map(([src,pr])=>`<a class="nrimg" href="#${pr.id}"><span class="ph"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></span></a>`).join('')).join(''); })()}
         ${quote ? `<p>“${esc(quote.replace(/\.$/,''))},” says the ONOMONO studio.</p>` : ''}
         ${(()=>{ const ps=[...new Set(secs.map(z=>z[2]))].map(byId).filter(Boolean); return ps.length ? `<p>Shop the pieces from this story: ${ps.map(pr=>`<a href="#${pr.id}">${esc(pr.name)}</a>`).join(', ')}.</p>` : ''; })()}
       </div>
