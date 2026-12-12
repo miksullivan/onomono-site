@@ -1809,3 +1809,5 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 @media(min-width:761px){.nr .nrhead h1{text-wrap:wrap!important;text-wrap-style:auto!important}}
 .herohead h1{transition:color .3s}
 .editorial:has(.erow .look:first-child:hover) .herohead h1,.editorial:has(.erow .look:first-child:focus-visible) .herohead h1{color:#fff}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset!important;box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#000!important;caret-color:#000;transition:background-color 9999s 0s}
+.midnews input:-webkit-autofill,.midnews input:-webkit-autofill:hover,.midnews input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #000 inset!important;box-shadow:0 0 0 1000px #000 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff}
