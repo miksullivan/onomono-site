@@ -1790,3 +1790,8 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 .jawipe{position:fixed;z-index:200;background:#000;pointer-events:none;transition:top .45s cubic-bezier(.7,0,.2,1),height .45s cubic-bezier(.7,0,.2,1),left .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1),opacity .4s ease}
 .jawipe.full{top:0!important;height:100vh!important;left:0!important;width:100vw!important}
 .jawipe.out{opacity:0}
+/* Header nav: black wipe on hover, like the category links */
+.top .cell{background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 0;background-size:0 100%;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
+.top .cell>*{transition:color .2s .05s}
+.top .cell:hover,.top .tools .cell:hover,.top .cell:has(>:focus-visible){background-color:transparent;background-size:100% 100%}
+.top .cell>a,.top .cell>.tl{background-color:transparent!important;transition:color .2s .05s}
