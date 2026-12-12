@@ -1803,3 +1803,7 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 .foot nav a:hover,.foot nav a:focus-visible{background-size:100% 100%;color:var(--bg)}
 @media(min-width:761px){.nr .nrhead{display:flex;flex-direction:column;align-items:stretch;padding-left:max(var(--pad),calc((100% - 960px) / 2));padding-right:max(var(--pad),calc((100% - 960px) / 2))}.nr .nrhead h1{grid-column:auto;margin-left:0;max-width:none}.nr .nrhead .nrside{order:2;margin-top:28px;grid-column:auto;align-self:flex-start}}
 @media(min-width:761px){.nr .nrhead h1{margin-right:calc(-1 * min(200px, max(0px, (100vw - 960px) / 2 - var(--pad)))) !important}.nr .nrhead .nrside{margin-left:calc(-1 * max(0px, (100vw - 960px) / 2 - var(--pad)))}}
+@media(min-width:761px){.nr .nrhead h1{text-wrap:wrap}}
+@media(min-width:1326px){.nr .nrhead{position:relative}.nr .nrhead .nrside{position:absolute;left:var(--pad);bottom:var(--nrsb,42px);margin:0!important}}
+@media(min-width:1326px) and (max-width:1679px){.nr .nrhead .nrmeta{flex-direction:column;gap:4px}}
+@media(min-width:761px){.nr .nrhead h1{text-wrap:wrap!important;text-wrap-style:auto!important}}
