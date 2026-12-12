@@ -1596,3 +1596,5 @@ body.artpage.menuon .top{filter:none}
 .catbig a{padding:0 .06em;margin-right:.1em;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0 100%;transition:background-size .35s cubic-bezier(.4,0,.2,1),color .2s .05s}
 .catbig a:hover,.catbig a:focus-visible,.catbig a.all:hover{background-size:100% 100%;color:var(--bg)}
 /* END TRY */
+/* Hover bars: solid black with white text */
+@media(hover:hover) and (pointer:fine) and (min-width:761px){.fys{background:var(--ink);color:var(--bg)}}
