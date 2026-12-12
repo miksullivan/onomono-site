@@ -1562,3 +1562,7 @@ body.artpage.menuon .top{filter:none}
 .nr .nrtext{font-size:25.5px;line-height:1.45;max-width:960px}
 @media(max-width:760px){.nr .nrtext{font-size:24px;line-height:1.4}.nr .nrintro{padding-top:var(--s1)}}
 .nr .nrtext{padding-bottom:var(--s4)}@media(max-width:760px){.nr .nrtext{padding-bottom:var(--s1)}}
+/* Article image grid: half gaps, all equal (above + between) */
+.nr .nrintro{padding-top:calc(var(--pad) / 2);column-gap:var(--pad)}
+.nr .nrgrid{gap:calc(var(--pad) / 2)}
+@media(max-width:760px){.nr .nrintro{padding-top:8px}.nr .nrgrid{gap:8px}}
