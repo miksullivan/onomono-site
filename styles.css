@@ -1763,3 +1763,4 @@ body.artpage:not(.menuon) .readbar{display:block}
 @media(min-width:761px){.nr .nrtext{margin-left:auto;margin-right:auto;padding:0 var(--pad);box-sizing:content-box}}
 .nr .nrimg{max-width:none;margin:.8em 0}
 .nr .nrtext{padding-bottom:64px}
+@media(min-width:761px){.jarows a{grid-template-columns:minmax(0,1fr);row-gap:14px}.jarows .jameta,.jarows .jatitle{grid-column:1;padding-top:0}.jaside{left:auto;right:44px}}
