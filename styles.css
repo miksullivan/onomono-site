@@ -1779,3 +1779,4 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 @media(min-width:761px){#view>.two.bagpage .summary>.btn.wide{width:var(--bagw,130px);justify-self:end;margin-left:auto;display:flex;align-items:center;justify-content:center}}
 @media(min-width:1001px){#view>.two.co>:first-child{padding-right:0}#view>.two.co>:last-child{padding-left:28px;box-sizing:border-box}}
 @media(max-width:760px){.nr .nrtext{font-size:20px;line-height:1.45}}
+.shipprog p,.summary .sumrow:not(.total):not(:first-child) span{font-weight:400}
