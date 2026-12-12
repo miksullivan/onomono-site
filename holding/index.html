@@ -13,15 +13,18 @@
 :root{--pad:max(2.2vw,16px)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:#fff;color:#000;font:500 clamp(15px,1.45vw,26px)/1.36 "ES Allianz",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad) var(--pad) calc(var(--pad) + 1.4vw)}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+body{position:relative;background:#fff;color:#000;font:500 clamp(15px,1.45vw,26px)/1.36 "ES Allianz",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad) var(--pad) calc(var(--pad) + 1.4vw)}
+header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 p{margin:0}
 time{white-space:nowrap;font-variant-numeric:tabular-nums}
-.wm{display:block;width:100%;height:auto;color:#222;margin-top:48px}
-@media (max-width:640px){header{flex-direction:column;gap:16px}}
+.wm{position:relative;z-index:1;display:block;width:100%;height:auto;color:#222;margin-top:48px}
+.photo{position:absolute;z-index:0;top:var(--pad);right:var(--pad);left:47%;bottom:calc(var(--pad) + 1.4vw + .3%)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+@media (max-width:640px){header{flex-direction:column;gap:16px}.photo{left:var(--pad);top:auto;height:52svh;bottom:calc(var(--pad) + 1.4vw + (100vw - 2 * var(--pad)) * .2274 + 10px)}}
 </style>
 </head>
 <body>
+<div class="photo"><img src="photo.jpg" alt="White ONOMONO tee with a black square print"></div>
 <header>
   <p>The ONOMONO store is coming soon.<br>Tees, sweats and accessories. We’re putting the finishing touches on the shop.<br>Check back shortly.</p>
   <time id="now"></time>
