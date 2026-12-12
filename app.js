@@ -375,7 +375,7 @@ const fl = $('.footlogo');
 function coSplit(){
   const s=document.querySelector('#view>.two.co'); if(!s) return;
   const a=s.firstElementChild, z=s.lastElementChild; if(!a||!z||a===z) return;
-  const r=s.getBoundingClientRect(), x=(a.getBoundingClientRect().right+z.getBoundingClientRect().left)/2-r.left;
+  const r=s.getBoundingClientRect(), x=window.innerWidth>1000 ? z.getBoundingClientRect().left-r.left-window.innerWidth*.02 : (a.getBoundingClientRect().right+z.getBoundingClientRect().left)/2-r.left;
   s.style.setProperty('--split', Math.round(x)+'px');
 }
 window.addEventListener('resize', coSplit, {passive:true});

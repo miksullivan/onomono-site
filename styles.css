@@ -1775,3 +1775,4 @@ body:has(.jagridv:not([hidden])) .ticker{margin-top:0}
 body:has(#view>.two.co) .ticker{margin-top:0}}
 @media(min-width:761px){#view>.two.bagpage{column-gap:4vw}}
 @media(max-width:760px){.nr .nrtext{font-size:18px;line-height:1.5}}
+@media(min-width:1001px){#view>.two.co{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr);column-gap:28px}#view>.two.co>:first-child{grid-column:1/4;padding-right:calc(4vw - 28px);box-sizing:border-box}#view>.two.co>:last-child{grid-column:4}}
