@@ -51,7 +51,7 @@ var d=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'shor
 var t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function tick(){var n=new Date();el.dateTime=n.toISOString();el.textContent=d.format(n)+' '+t.format(n)}
 tick();setInterval(tick,1000);
-var sq=document.getElementById('sq'),cols=['#000','#1f5bd8','#d8261b','#f3c515','#f2661a'],i=0;
+var sq=document.getElementById('sq'),cols=['#000000','#1e4df5','#ea3323','#f8d849','#66c43c'],i=0;
 setInterval(function(){i=(i+1)%cols.length;sq.style.fill=cols[i]},10000)})();
 </script>
 </body>
