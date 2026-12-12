@@ -1051,7 +1051,7 @@ document.addEventListener('keydown', e => { if (e.key==='Escape' && !$('#mobilem
 /* Intro loader: once per session, skippable, off for reduced motion */
 (() => { const force=location.hash==='#intro'; if(force) history.replaceState(null,'',location.pathname+location.search); let seen=false; try{seen=!!sessionStorage.getItem('onomono-intro'); sessionStorage.setItem('onomono-intro','1')}catch(e){}
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!force && (seen || reduce || /offer/.test(location.hash))) return;
+  if (true) return; /* intro removed: the site loads straight into the page */
   const ov = document.createElement('div'); ov.className='intro'; ov.setAttribute('aria-hidden','true');
   const pics = ['logo-hoodie','circle-tee-blue','tote-yellow','triangle-tee','circle-sweat-orange','square-tee-white','spot-sweat','circle-tee-red','tee-blue-street','circle-sweat-blue','label-detail','tote-mono'];
   const cols = ['#f08a1c','#2a9fd8','#d8f000','#000','#fff'];
