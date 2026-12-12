@@ -327,9 +327,11 @@ const views = {
   },
   'journal-alt'(){
     const cats=[...new Set(POSTS.map(x=>x.cat))];
-    return `<section class="jalt"><div class="jahead"><h1>Journal.</h1>
-      <nav class="jatabs" aria-label="Filter stories"><button type="button" data-jf="" aria-pressed="true">All<sup>${String(POSTS.length).padStart(2,'0')}</sup></button>${cats.map(c=>`<button type="button" data-jf="${esc(c)}" aria-pressed="false">${esc(c)}<sup>${String(POSTS.filter(x=>x.cat===c).length).padStart(2,'0')}</sup></button>`).join('')}</nav></div>
-      <div class="jagrid">${POSTS.map((x,i)=>`<a class="jacard${[0,3,4].includes(i)?' jafeat':''}" href="#${x.id}" data-cat="${esc(x.cat)}"><span class="ph"><img src="${I(x.img)}" alt="" loading="lazy"></span><span class="jameta"><span>${esc(x.cat)}</span><span>${esc(x.date)}</span></span><span class="jatitle">${esc(x.title)}</span>${[0,3,4].includes(i)?`<span class="jaex">${esc(x.body[0])}</span>`:''}</a>`).join('')}</div></section>`;
+    const d = x => { const m=x.date.match(/(\d+)\D+\s(\w+)/); const mo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m?m[2]:'')+1; return m&&mo ? `${String(m[1]).padStart(2,'0')}.${String(mo).padStart(2,'0')}.2026` : x.date; };
+    return `<section class="jalt">
+      <div class="jaside"><h1>Journal</h1><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}"${i===0?' class="on"':''}>`).join('')}</figure></div>
+      <div class="jamain"><nav class="jatabs" aria-label="Filter stories"><button type="button" data-jf="" aria-pressed="true">All</button>${cats.map(c=>`<button type="button" data-jf="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</nav>
+      <ol class="jarows">${POSTS.map((x,i)=>`<li class="jacard" data-cat="${esc(x.cat)}"><a href="#${x.id}" data-i="${i}"><span class="jameta">${d(x)}<span class="dash">–</span>${esc(x.cat)}</span><span class="jatitle">${esc(x.title)}</span><span class="jathumb ph"><img src="${I(x.img)}" alt="" loading="lazy"></span></a></li>`).join('')}</ol></div></section>`;
   },
   post(x){
     const i = POSTS.indexOf(x), rel = [1,2,3].map(k=>POSTS[(i+k)%POSTS.length]);
@@ -963,5 +965,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 /* Journal alt: category filter */
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.jatabs [data-jf]'); if (!b) return;
   const f = b.dataset.jf; document.querySelectorAll('.jatabs [data-jf]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
-  document.querySelectorAll('.jagrid .jacard').forEach(c=>{ c.hidden = !!f && c.dataset.cat!==f; });
-  const g=document.querySelector('.jagrid'); if (g) g.classList.toggle('filtered', !!f); });
+  document.querySelectorAll('.jarows .jacard').forEach(c=>{ c.hidden = !!f && c.dataset.cat!==f; }); });
+
+/* Journal alt: hover preview image */
+document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('.jarows a[data-i]'); if (!a) return;
+  document.querySelectorAll('.japrev img').forEach(im=>im.classList.toggle('on', im.dataset.i===a.dataset.i)); });
