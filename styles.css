@@ -1762,3 +1762,4 @@ body.artpage:not(.menuon) .readbar{display:block}
 .nr .nrtext{margin-top:calc(var(--pad) / 2 + var(--s4))}
 @media(min-width:761px){.nr .nrtext{margin-left:auto;margin-right:auto;padding:0 var(--pad);box-sizing:content-box}}
 .nr .nrimg{max-width:none;margin:.8em 0}
+.nr .nrtext{padding-bottom:64px}
