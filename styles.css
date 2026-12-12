@@ -1731,3 +1731,4 @@ body.artpage.menuon .top{filter:none}
 .jabar+.jalt{padding-top:0}
 @media(min-width:761px){.jarows a{padding-top:33px;padding-bottom:32px}.jaside{top:calc(var(--hh) * 2 + var(--s1))}}
 @media(max-width:760px){.jarows a{padding-top:23px;padding-bottom:21px}.jabar+.jalt{padding-top:0}}
+.japrev{background:none}

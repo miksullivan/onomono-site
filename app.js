@@ -364,7 +364,7 @@ const views = {
       <nav class="chips jachips" aria-label="Filter stories"><button type="button" class="chip" data-jf="" aria-current="page">All</button>${cats.map(c=>`<button type="button" class="chip" data-jf="${esc(c)}">${esc(c)}</button>`).join('')}</nav>
       <div class="plpcell jaview"><button type="button" data-jv="grid" aria-pressed="false"><span>Grid</span></button><span class="jasep" aria-hidden="true"></span><button type="button" data-jv="list" aria-pressed="true"><span>List</span></button></div></div>
     <section class="jalt">
-      <div class="jaside"><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}"${i===0?' class="on"':''}>`).join('')}</figure></div>
+      <div class="jaside"><figure class="japrev ph" aria-hidden="true">${POSTS.map((x,i)=>`<img src="${I(x.img)}" alt="" data-i="${i}">`).join('')}</figure></div>
       <div class="jamain">
       <ol class="jarows">${POSTS.map((x,i)=>`<li class="jacard" data-cat="${esc(x.cat)}"><a href="#${x.id}" data-i="${i}"><span class="jameta">${d(x)}<span class="dash">–</span>${esc(x.cat)}</span><span class="jatitle">${esc(x.title)}</span><span class="jathumb ph"><img src="${I(x.img)}" alt="" loading="lazy"></span></a></li>`).join('')}</ol></div></section>
     <section class="jlist jagridv" hidden><h2 class="sr">Stories</h2>${POSTS.map(x=>`<article class="jpost" data-cat="${esc(x.cat)}"><a href="#${x.id}" class="ph jimg" aria-hidden="true" tabindex="-1"><img src="${I(x.img)}" alt="" loading="lazy"></a>
@@ -1019,3 +1019,6 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   const sc=s.closest('.cell')||s, bc=b.closest('.cell')||b, sr=sc.getBoundingClientRect(), br=bc.getBoundingClientRect();
   v.style.width=(br.right-sr.left)+'px'; g.style.flex='0 0 '+(sr.width-1)+'px'; };
   addEventListener('hashchange',()=>setTimeout(sync,50)); addEventListener('resize',sync); addEventListener('load',()=>setTimeout(sync,50)); setTimeout(sync,300); })();
+
+document.addEventListener('mouseout', e => { const l = e.target.closest && e.target.closest('.jarows'); if (!l || (e.relatedTarget && l.contains(e.relatedTarget))) return;
+  document.querySelectorAll('.japrev img.on').forEach(im=>im.classList.remove('on')); });
