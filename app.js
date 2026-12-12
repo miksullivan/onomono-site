@@ -371,6 +371,14 @@ setTh(); window.addEventListener('resize', setTh);
    Any scroll back up brings it straight back. */
 let lastY = window.scrollY;
 const fl = $('.footlogo');
+/* Checkout and bag: place the column divider halfway between the two columns */
+function coSplit(){
+  const s=document.querySelector('#view>.two.co'); if(!s) return;
+  const a=s.firstElementChild, z=s.lastElementChild; if(!a||!z||a===z) return;
+  const r=s.getBoundingClientRect(), x=(a.getBoundingClientRect().right+z.getBoundingClientRect().left)/2-r.left;
+  s.style.setProperty('--split', Math.round(x)+'px');
+}
+window.addEventListener('resize', coSplit, {passive:true});
 /* Reading progress bar under the header on article pages */
 const readbar = document.createElement('span'); readbar.className='readbar'; readbar.setAttribute('aria-hidden','true'); top.appendChild(readbar);
 function readProgress(y){
@@ -810,6 +818,7 @@ function route(){
   $('#searchbtn').toggleAttribute('aria-current', h==='search');
   if (h==='search') { const i=$('#sq'); i.focus({preventScroll:true}); i.setSelectionRange(i.value.length,i.value.length); }
   alignPlp();
+  coSplit();
   watchBuy();
   onScroll();
   reveal();
