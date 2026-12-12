@@ -293,7 +293,7 @@ const views = {
        // 6 products + 2 promos = two full rows of 4
     
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
-    const LOOK = [['logo-hoodie','logo-hoodie','label-detail'],['tee-blue-street','triangle-tee','triangle-tee'],['circle-sweat-blue','circle-sweat','circle-sweat-orange'],
+    const LOOK = [['square-tee-white','square-tee','square-tee-yellow'],['logo-hoodie','logo-hoodie','label-detail'],['circle-sweat-blue','circle-sweat','circle-sweat-orange'],
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','tote-mono'],['circle-tee-blue','circle-tee','circle-tee-red']];
     const tile = ([img,id,alt]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">Shop ${esc(c.name)}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(c.name)}</span><span class="price">${n} ${n===1?'style':'styles'}</span></span></span></a>`; };

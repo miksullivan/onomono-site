@@ -1608,3 +1608,5 @@ body.artpage.menuon .top{filter:none}
 }
 @media(prefers-reduced-motion:reduce){.duo .tile .ph img{transform:none!important}}
 @media(hover:hover) and (pointer:fine) and (min-width:761px){.duo .go,.duo .tile.dark .go{background:var(--bg);color:var(--ink)}}
+.herohead h1{color:#000}
+.herohead h1{text-shadow:none}
