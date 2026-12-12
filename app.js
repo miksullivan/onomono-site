@@ -354,7 +354,7 @@ const views = {
     </article>
     ${(()=>{ const ids=[...new Set(secs.map(z=>z[2]).filter(byId))]; const list=ids.map(byId); PRODUCTS.forEach(q=>{ if(list.length<4 && !list.includes(q)) list.push(q); });
       return `<div class="strip"><h2>Shop the story</h2><span class="secr"><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div><section class="wall one">${list.map(card).join('')}</section>`; })()}
-    <section class="nrmore"><h2>Read more</h2><div class="nrcards">${rel.map(r=>`<a class="nrcard" href="#${r.id}"><span class="ph"><img src="${I(r.img)}" alt="" loading="lazy"></span><span class="nrcat">${esc(r.cat)}</span><span class="nrct">${esc(r.title)}</span></a>`).join('')}</div></section>`;
+    <div class="strip"><h2>Read more</h2><a class="link" href="#journal">View all</a></div><section class="posts">${rel.map(postCard).join('')}</section>`;
   },
   notfound(){
     return `<section class="nf"><h1>This page is off the grid</h1><p>Whatever was here has wandered off. Probably wearing something heavyweight.</p>
