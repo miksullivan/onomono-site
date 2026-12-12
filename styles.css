@@ -1588,3 +1588,6 @@ body.artpage.menuon .top{filter:none}
 .catbig .cn{padding-bottom:0;background-position:left 0 bottom calc(.184em - 4px);background-size:0 1px}
 .catbig a:hover .cn,.catbig a:focus-visible .cn{background-size:100% 1px}
 .searchpage+.catbig{padding-top:250px;margin-bottom:-136px}@media(max-width:760px){.searchpage+.catbig{padding-top:46px;margin-bottom:-42px}}
+/* Category block hover: 3px line, 8px below baseline */
+.catbig .cn{padding-bottom:12px;background-position:left 0 bottom calc(.184em + 1px);background-size:0 3px}
+.catbig a:hover .cn,.catbig a:focus-visible .cn{background-size:100% 3px}
