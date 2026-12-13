@@ -54,7 +54,7 @@ var t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2
 function tick(){var n=new Date();el.dateTime=n.toISOString();el.textContent=d.format(n)+' '+t.format(n)}
 tick();setInterval(tick,1000);
 var sq=document.getElementById('sq'),cols=['#000000','#1e4df5','#ea3323','#f8d849','#66c43c'],i=0;
-setInterval(function(){i=(i+1)%cols.length;sq.style.fill=cols[i]},7000)})();
+setInterval(function(){i=(i+1)%cols.length;sq.style.fill=cols[i]},4000)})();
 (function(){var pop=document.querySelector('.pop'),img=pop.firstChild,cats=document.querySelectorAll('.cat'),cur=null;cats.forEach(function(c){var pre=new Image();pre.src=c.dataset.img;});function show(c){cats.forEach(function(x){x.classList.toggle('on',x===c)});if(!c){pop.classList.remove('on');cur=null;return}img.src=c.dataset.img;pop.classList.add('on');cur=c}var hov=matchMedia('(hover:hover)').matches;cats.forEach(function(c){if(hov){c.addEventListener('mouseenter',function(){show(c)});c.addEventListener('mouseleave',function(){show(null)})}c.addEventListener('focus',function(){if(hov)show(c)});c.addEventListener('blur',function(){if(hov)show(null)});c.addEventListener('click',function(e){e.stopPropagation();if(!hov){show(cur===c?null:c)}})});document.addEventListener('click',function(){if(!hov)show(null)})})();</script>
 </body>
 </html>
