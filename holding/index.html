@@ -39,7 +39,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .meta{text-align:right}#now{display:block}.s27{display:block;margin-top:calc(1.36em - 1cap);text-box:trim-both cap alphabetic}
 .fol{display:none}
 .csm{display:none}
-@media (max-width:640px){.csm{display:inline}.tag,.s27{display:none}.fol,.dt{display:none}#reg{margin-top:calc(1.36em - 1cap)}#reg #regp{text-box:trim-both cap alphabetic}}
+@media (max-width:640px){.csm{display:inline}.tag,.s27{display:none}.fol,.dt{display:none}#reg{margin-top:calc(1.36em - 1cap)}header .intro{display:contents}header .intro>p{order:0}#reg.on{display:contents}#reg #regp{order:0;margin-top:calc(1.36em - 1cap)}.regb{order:1;margin-top:auto;padding-top:24px}body:has(#reg.on) .meta{margin-top:0;padding-top:1.1em}#reg #regp{text-box:trim-both cap alphabetic}}
 .reg{display:none;margin-top:1.36em;max-width:30em}
 .reg.on{display:block}
 .reg p{text-box:none;margin:0}
@@ -63,12 +63,14 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="pop" aria-hidden="true"><img alt="" src="cat-tees.jpg"></div><header>
   <div class="intro"><p><span class="csm">The ONOMONO store is coming soon.<br></span><span class="cats"><i class="sh sh-c" aria-hidden="true"></i><button type="button" class="cat" data-img="cat-tees.jpg">T-Shirts</button> <i class="sh sh-s" aria-hidden="true"></i><button type="button" class="cat" data-img="cat-sweats.jpg">Sweats</button> <i class="sh sh-t" aria-hidden="true"></i><button type="button" class="cat" data-img="cat-accessories.jpg">Accessories</button></span>. <i class="sh sh-p" aria-hidden="true"></i><button type="button" class="lnk" id="regopen" aria-haspopup="dialog" aria-controls="reg" aria-expanded="false">Notify me</button><br>We’re putting the finishing touches on the shop.</p><div class="reg" id="reg" aria-hidden="true">
   <p id="regp">The store opens in summer 2027. Don’t miss out.</p>
+  <div class="regb">
   <form id="regform" novalidate>
     <label class="fld"><input id="regemail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required></label>
     <input class="hp" id="regweb" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="go lnk">Register</button>
   </form>
   <p class="msg" id="regmsg" role="status" aria-live="polite"></p>
+  </div>
 </div></div>
   <div class="meta"><time id="now"></time><span class="s27">Summer 2027</span><span class="bym">Follow <a class="lnk" href="https://www.instagram.com/onomono.co.uk/" target="_blank" rel="noopener">ONOMONO</a> by <a class="lnk" href="https://mister.studio" target="_blank" rel="noopener">Mister</a></span></div>
 </header>
