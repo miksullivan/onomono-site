@@ -38,14 +38,15 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .reg{display:none;margin-top:1.36em;max-width:30em}
 .reg.on{display:block}
 .reg p{text-box:none;margin:0}
-.reg form{display:flex;gap:.4em;margin-top:.6em}
-.reg input{flex:1;min-width:0;font:inherit;height:2.1em;padding:0 .5em;border:1px solid #000;border-radius:0;background:#fff;color:#000;-webkit-appearance:none;appearance:none}
-.reg input::placeholder{color:#8a8a8a}
-.reg input:focus{outline:0;box-shadow:inset 0 0 0 1px #000}
+.reg form{display:flex;align-items:flex-end;gap:1.2em;margin-top:.9em}
+.reg .fld{flex:1;min-width:0;display:block}
+.reg .lab{display:block;font-size:.72em;text-decoration:underline 1px;text-underline-offset:.14em}
+.reg input{display:block;width:100%;font:inherit;height:1.7em;padding:0;border:0;border-bottom:1px solid #000;border-radius:0;background:transparent;color:#000;-webkit-appearance:none;appearance:none}
+.reg input:focus{outline:0;border-bottom-width:2px}
 .reg input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:#000}
-.reg .go{font:inherit;height:2.1em;padding:0 .8em;border:1px solid #000;background:#000;color:#fff;cursor:pointer}
-.reg .go:hover,.reg .go:focus-visible{background:#fff;color:#000;outline:0}
-.reg .go:disabled{background:#a3a3a3;border-color:#a3a3a3;color:#fff;cursor:wait}
+.reg .go{font:inherit;font-weight:700;padding:0;border:0;background:none;color:#000;cursor:pointer;line-height:1.2}
+.reg .go:hover,.reg .go:focus-visible{text-decoration:underline 1px;text-underline-offset:.14em;outline:0}
+.reg .go:disabled{color:#a3a3a3;cursor:wait}
 .reg .msg{margin-top:.6em}.reg .msg:empty{display:none}
 .reg .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -57,8 +58,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="intro"><p>The ONOMONO store is coming soon.<br><span class="cats"><i class="sh sh-c" aria-hidden="true"></i><button type="button" class="cat" data-img="cat-tees.jpg">T-Shirts</button> <i class="sh sh-s" aria-hidden="true"></i><button type="button" class="cat" data-img="cat-sweats.jpg">Sweats</button> <i class="sh sh-t" aria-hidden="true"></i><button type="button" class="cat" data-img="cat-accessories.jpg">Accessories</button></span>. <i class="sh sh-p" aria-hidden="true"></i><button type="button" class="lnk" id="regopen" aria-haspopup="dialog" aria-controls="reg" aria-expanded="false">Notify me</button><br>We’re putting the finishing touches on the shop.<br>Follow <a class="lnk" href="https://www.instagram.com/onomono.co.uk/" target="_blank" rel="noopener">Onomono</a><span class="byd"> By <a class="lnk" href="https://mister.studio" target="_blank" rel="noopener">Mister</a></span></p><div class="reg" id="reg" aria-hidden="true">
   <p id="regp">The store opens in summer 2027. Leave your email and we’ll let you know the moment it’s live.</p>
   <form id="regform" novalidate>
-    <label class="sr" for="regemail">Email address</label>
-    <input id="regemail" type="email" placeholder="Email address" autocomplete="email" required>
+    <label class="fld"><span class="lab">Email address</span><input id="regemail" type="email" autocomplete="email" required></label>
     <input class="hp" id="regweb" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="go">Register</button>
   </form>
