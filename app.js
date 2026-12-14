@@ -891,7 +891,7 @@ view.addEventListener('submit', e => {
     const t = totals(shipId);
     const d = {email:val('email'),first:val('first'),last:val('last'),addr1:val('addr1'),addr2:val('addr2'),city:val('city'),postcode:val('postcode'),country:$('#country').value,phone:val('phone'),optin:$('#optin').checked};
     store.set('details', d);
-    if (d.optin) subscribe(d.email);
+    if (d.optin) signup(d.email, 'checkout');
     const btn = $('#paybtn'); btn.disabled = true; btn.textContent = 'Processing…';
     // TODO: replace with Stripe (Payment Element or Checkout Session) once the ONOMONO Stripe account is set up.
     setTimeout(() => {
@@ -911,13 +911,25 @@ const toast = msg => { const t=$('#toast'); t.textContent=msg; t.classList.add('
 
 /* ================= Newsletter ================= */
 const subscribe = email => { const list = store.get('subscribers',[]); if (!list.includes(email)) { list.push(email); store.set('subscribers',list); } };
-$('#newsform').addEventListener('submit', e => {
+/* Sends a signup to /api/subscribe (Resend). Resolves true on success, false on any failure. */
+const NL_ERR = 'Something went wrong. Please try again.';
+const signup = async (email, source) => {
+  try {
+    const r = await fetch('/api/subscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, source})});
+    if (!r.ok) return false;
+    subscribe(email); return true;
+  } catch { return false; }
+};
+/* Disables a form's button while a signup is in flight, so it can't be sent twice */
+const busy = (form, on) => { const b = form.querySelector('button[type=submit]'); if (b) { b.disabled = on; b.setAttribute('aria-busy', String(on)); } form.querySelector('input[type=email]').readOnly = on; };
+$('#newsform').addEventListener('submit', async e => {
   e.preventDefault();
   const inp = $('#newsemail'), msg = $('#newsmsg'), v = inp.value.trim();
   if (rules.email(v)!==true) { msg.textContent = 'Enter a valid email address.'; inp.focus(); return; }
-  // TODO: send to the email platform (Klaviyo, Mailchimp etc.) once chosen.
-  subscribe(v); inp.value = '';
-  msg.textContent = "You're on the list. Thanks for signing up.";
+  busy(e.target, true); msg.textContent = '';
+  const ok = await signup(v, 'footer'); busy(e.target, false);
+  if (!ok) { msg.textContent = NL_ERR; return; }
+  inp.value = ''; msg.textContent = "You're on the list. Thanks for signing up.";
 });
 
 /* Newsletter popup: small, once per visitor, after 20s or half-way down the page.
@@ -940,25 +952,29 @@ $('#newsform').addEventListener('submit', e => {
   addEventListener('hashchange', () => { if (shown && !pop.hidden && blocked()) hide(); });
   $('#nlx').addEventListener('click', () => { store.set('nl-snooze', Date.now() + 30*DAY); hide(); });
   addEventListener('keydown', e => { if (e.key==='Escape' && !pop.hidden) $('#nlx').click(); });
-  $('#nlform').addEventListener('submit', e => {
+  $('#nlform').addEventListener('submit', async e => {
     e.preventDefault();
     const inp = $('#nlemail'), msg = $('#nlmsg'), v = inp.value.trim();
     if (rules.email(v)!==true) { msg.textContent = 'Enter a valid email address.'; inp.focus(); return; }
-    // TODO: send to the email platform (Klaviyo, Mailchimp etc.) once chosen.
-    subscribe(v); store.set('nl-done', true);
+    busy(e.target, true); msg.textContent = '';
+    const ok = await signup(v, 'popup'); busy(e.target, false);
+    if (!ok) { msg.textContent = NL_ERR; return; }
+    store.set('nl-done', true);
     $('#nlform').hidden = true; msg.textContent = "You're on the list. Thanks for signing up.";
     setTimeout(hide, 2500);
   });
 })();
 
 /* "Coming soon" signup on empty categories */
-document.addEventListener('submit', e => {
+document.addEventListener('submit', async e => {
   if (e.target.id!=='csform') return;
   e.preventDefault();
   const inp = $('#csemail'), msg = $('#csmsg'), v = inp.value.trim();
   if (rules.email(v)!==true) { msg.textContent = 'Enter a valid email address.'; inp.focus(); return; }
-  // TODO: send to the email platform with a "coming soon" tag once chosen.
-  subscribe(v); store.set('nl-done', true);
+  busy(e.target, true); msg.textContent = '';
+  const ok = await signup(v, 'coming-soon'); busy(e.target, false);
+  if (!ok) { msg.textContent = NL_ERR; return; }
+  store.set('nl-done', true);
   e.target.hidden = true; msg.textContent = "You're on the list. We'll email you when they land.";
 });
 
@@ -1019,9 +1035,12 @@ document.addEventListener('click', e => {
     else { const m=pb.parentElement.nextElementSibling; if (m) m.textContent='That code is not valid.'; } }
 });
 /* Mid-page newsletter */
-document.addEventListener('submit', e => { if (e.target.id!=='midform') return; e.preventDefault(); const inp=$('#midemail'), m=$('#midmsg'), v=inp.value.trim();
+document.addEventListener('submit', async e => { if (e.target.id!=='midform') return; e.preventDefault(); const inp=$('#midemail'), m=$('#midmsg'), v=inp.value.trim();
   if (rules.email(v)!==true) { m.textContent='Enter a valid email address.'; inp.focus(); return; }
-  subscribe(v); store.set('popdone',true); inp.value=''; m.innerHTML='You\'re on the list. Use <b>WELCOME10</b> at checkout for 10% off.'; });
+  busy(e.target, true); m.textContent='';
+  const ok = await signup(v, 'take-10'); busy(e.target, false);
+  if (!ok) { m.textContent = NL_ERR; return; }
+  store.set('popdone',true); inp.value=''; m.innerHTML='You\'re on the list. Use <b>WELCOME10</b> at checkout for 10% off.'; });
 /* Discount pop-up: once per visit, not on checkout, not for subscribers */
 const popHtml = `<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="poph"><button type="button" class="popx" id="popx" aria-label="Close"></button>
   <img class="poplogo" src="logo.svg" alt="ONOMONO"><h2 id="poph">Take 10% off your first order</h2><p class="popsub">Join the list. New drops, restocks, zero spam.</p>
@@ -1035,9 +1054,12 @@ const maybePop = force => {
 setTimeout(maybePop, 3000);
 document.addEventListener('click', e => { if (e.target.closest('#popx')) closePop(); });
 document.addEventListener('keydown', e => { if (e.key==='Escape' && $('#pop')) closePop(); });
-document.addEventListener('submit', e => { if (e.target.id!=='popform') return; e.preventDefault(); const inp=$('#popemail'), v=inp.value.trim();
+document.addEventListener('submit', async e => { if (e.target.id!=='popform') return; e.preventDefault(); const inp=$('#popemail'), v=inp.value.trim();
   if (rules.email(v)!==true) { $('#popmsg').textContent='Enter a valid email address.'; inp.focus(); return; }
-  subscribe(v); store.set('popdone',true); e.target.hidden=true; $('#popmsg').textContent='You\'re in. Your code works on your first order.'; $('#popcode').hidden=false; });
+  busy(e.target, true); $('#popmsg').textContent='';
+  const ok = await signup(v, 'discount-popup'); busy(e.target, false);
+  if (!ok) { $('#popmsg').textContent = NL_ERR; return; }
+  store.set('popdone',true); e.target.hidden=true; $('#popmsg').textContent='You\'re in. Your code works on your first order.'; $('#popcode').hidden=false; });
 /* Mobile menu: focus first link on open, Escape closes */
 $('#menubtn').addEventListener('click', () => { if (!$('#mobilemenu').hidden) { const a=$('#mobilemenu a'); if (a) a.focus(); } });
 document.addEventListener('keydown', e => { if (e.key==='Escape' && !$('#mobilemenu').hidden) { setMenu(false); $('#menubtn').focus(); } });
