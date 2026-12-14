@@ -39,7 +39,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .meta{text-align:right}.s27{display:block;margin-top:.36em;text-box:trim-both cap alphabetic}
 .fol{display:none}
 .csm{display:none}
-@media (max-width:640px){.csm{display:inline}.tag,.s27{display:none}.fol{display:block;position:relative;z-index:1;order:0;margin-top:calc(1.36em - 1cap)}}
+@media (max-width:640px){.csm{display:inline}.tag,.s27{display:none}.fol,.dt{display:none}}
 .reg{display:none;margin-top:1.36em;max-width:30em}
 .reg.on{display:block}
 .reg p{text-box:none;margin:0}
@@ -70,7 +70,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
   </form>
   <p class="msg" id="regmsg" role="status" aria-live="polite"></p>
 </div></div>
-  <div class="meta"><time id="now"></time><span class="s27">Summer 2027</span><span class="bym">by <a class="lnk" href="https://mister.studio" target="_blank" rel="noopener">Mister</a></span></div>
+  <div class="meta"><time id="now"></time><span class="s27">Summer 2027</span><span class="bym">Follow <a class="lnk" href="https://www.instagram.com/onomono.co.uk/" target="_blank" rel="noopener">Onomono</a> by <a class="lnk" href="https://mister.studio" target="_blank" rel="noopener">Mister</a></span></div>
 </header>
 <p class="fol">Follow <a class="lnk" href="https://www.instagram.com/onomono.co.uk/" target="_blank" rel="noopener">Onomono</a><span class="byd"> by <a class="lnk" href="https://mister.studio" target="_blank" rel="noopener">Mister</a></span></p>
 <svg class="wm" viewBox="0 0 1130 257" fill="currentColor" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ONOMONO">
@@ -89,7 +89,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 (function(){var el=document.getElementById('now');
 var d=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 var t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-function tick(){var n=new Date();el.dateTime=n.toISOString();el.textContent=d.format(n)+' '+t.format(n)}
+function tick(){var n=new Date();el.dateTime=n.toISOString();el.innerHTML='<span class="dt">'+d.format(n)+' </span>'+t.format(n)}
 tick();setInterval(tick,1000);
 var sq=document.getElementById('sq'),cols=['#000000','#1e4df5','#ea3323','#f8d849','#66c43c'],i=0;
 setInterval(function(){i=(i+1)%cols.length;sq.style.fill=cols[i]},4000)})();
