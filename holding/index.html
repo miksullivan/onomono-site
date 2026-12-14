@@ -40,13 +40,12 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .reg p{text-box:none;margin:0}
 .reg form{display:flex;align-items:flex-end;gap:1.2em;margin-top:.9em}
 .reg .fld{flex:1;min-width:0;display:block}
-.reg .lab{display:block;font-size:.72em;text-decoration:underline 1px;text-underline-offset:.14em}
-.reg input{display:block;width:100%;font:inherit;height:1.7em;padding:0;border:0;border-bottom:1px solid #000;border-radius:0;background:transparent;color:#000;-webkit-appearance:none;appearance:none}
+.reg .lab{display:block;font-size:.72em;line-height:1.2}
+.reg input{display:block;width:100%;font:inherit;height:1.25em;line-height:1.25;padding:0;border:0;border-bottom:1px solid #000;border-radius:0;background:transparent;color:#000;-webkit-appearance:none;appearance:none}
 .reg input:focus{outline:0;border-bottom-width:2px}
 .reg input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:#000}
-.reg .go{font:inherit;font-weight:700;padding:0;border:0;background:none;color:#000;cursor:pointer;line-height:1.2}
-.reg .go:hover,.reg .go:focus-visible{text-decoration:underline 1px;text-underline-offset:.14em;outline:0}
-.reg .go:disabled{color:#a3a3a3;cursor:wait}
+.reg .go{line-height:1.25}
+.reg .go:disabled{color:#a3a3a3;background-size:0 100%;cursor:wait}
 .reg .msg{margin-top:.6em}.reg .msg:empty{display:none}
 .reg .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -60,7 +59,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
   <form id="regform" novalidate>
     <label class="fld"><span class="lab">Email address</span><input id="regemail" type="email" autocomplete="email" required></label>
     <input class="hp" id="regweb" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" class="go">Register</button>
+    <button type="submit" class="go lnk">Register</button>
   </form>
   <p class="msg" id="regmsg" role="status" aria-live="polite"></p>
 </div></div>
