@@ -52,6 +52,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .reg .go:disabled{color:#a3a3a3;background-size:0 100%;cursor:wait}
 .reg .msg{margin-top:.6em}.reg .msg:empty{display:none}
 .reg [hidden]{display:none!important}
+.reg .x{font:inherit;display:inline-block;margin-left:.45em;padding:0;border:0;background:none;color:#000;cursor:pointer;width:.7em;height:.7em;vertical-align:baseline;position:relative;top:.02em}.reg .x svg{display:block;width:100%;height:100%;stroke:currentColor;stroke-width:2.2;stroke-linecap:butt;overflow:visible}.reg .x:hover{color:#ea3323}
 .reg .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -95,6 +96,7 @@ setInterval(function(){i=(i+1)%cols.length;sq.style.fill=cols[i]},4000)})();
 (function(){var box=document.getElementById('reg'),form=document.getElementById('regform'),inp=document.getElementById('regemail'),msg=document.getElementById('regmsg'),btn=form.querySelector('.go'),opener=document.getElementById('regopen'),K='onomono-reg',DAY=864e5;
 function get(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}function set(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 function open(focus){box.classList.add('on');box.setAttribute('aria-hidden','false');opener.setAttribute('aria-expanded','true');if(focus&&!get().done)setTimeout(function(){inp.focus({preventScroll:true})},300)}
+msg.addEventListener('click',function(e){if(e.target.closest('.x'))close()});
 function close(){box.classList.remove('on');box.setAttribute('aria-hidden','true');opener.setAttribute('aria-expanded','false');}
 opener.addEventListener('click',function(e){e.stopPropagation();box.classList.contains('on')?close():open(true)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
@@ -102,7 +104,7 @@ form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.tr
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.textContent='Enter a valid email address.';inp.focus();return}
   btn.disabled=true;inp.readOnly=true;msg.textContent='';
   fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,source:'holding',website:document.getElementById('regweb').value})})
-  .then(function(r){if(!r.ok)throw 0;set({done:true});form.hidden=true;document.getElementById('regp').hidden=true;msg.textContent='You’re on the list. We’ll email you when the store opens.';0})
+  .then(function(r){if(!r.ok)throw 0;set({done:true});form.hidden=true;document.getElementById('regp').hidden=true;msg.innerHTML='You’re on the list. We’ll email you when the store opens.<button type="button" class="x" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8"/></svg></button>';0})
   .catch(function(){msg.textContent='Something went wrong. Please try again.'})
   .then(function(){btn.disabled=false;inp.readOnly=false})});
 })();</script>
