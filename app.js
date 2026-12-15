@@ -357,7 +357,7 @@ const catLinks = CATEGORIES.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join
 $('#catnav').innerHTML = `<span class="cell"><a href="#shop">Shop</a></span><span class="cell"><a href="#journal">Journal</a></span>`;
 $('#footcats').innerHTML = `<a href="#shop">Shop all</a><a href="#journal">Journal</a>`;
 $('#mobilemenu').innerHTML = `<a href="#shop">Shop</a><a href="#journal">Journal</a>` +
-  `<a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><img class="mlogo" src="logo.svg" alt="" aria-hidden="true">`;
+  `<a href="#shipping">Shipping &amp; Returns</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><img class="mlogo" src="logo.svg" alt="" aria-hidden="true">`;
 const setMenu = open => { $('#mobilemenu').hidden=!open; $('#menubtn').setAttribute('aria-expanded',String(open)); $('#menubtn').textContent = open?'Close':'Menu'; $('#hambtn').setAttribute('aria-expanded',String(open)); document.body.classList.toggle('menuon',open); };
 $('#hambtn').addEventListener('click', () => setMenu($('#mobilemenu').hidden));
 $('#menubtn').addEventListener('click', () => setMenu($('#mobilemenu').hidden));
@@ -699,8 +699,7 @@ const sizeTable = `<div class="scroll"><table class="sz"><thead><tr><th>Size</th
 const shipText = `<p>Standard delivery takes 3 to 5 working days and costs ${fmt(4.95)}, free on orders over ${fmt(FREE_SHIP_OVER)}. Express delivery arrives the next working day for ${fmt(9.95)}.</p><p>Returns are free within 30 days of delivery, unworn and with tags attached. Payments are processed securely by Stripe.</p>`;
 const pages = {
   about:['About ONOMONO','<p>Placeholder for the brand story.</p>'],
-  shipping:['Shipping', shipText],
-  returns:['Returns','<p>Returns are free within 30 days of delivery. Items must be unworn with tags attached. Refunds go back to the original payment method within 5 to 10 working days of us receiving the return.</p>'],
+  shipping:['Shipping &amp; Returns', `<h2>Shipping</h2><p>Standard delivery takes 3 to 5 working days and costs ${fmt(4.95)}, free on orders over ${fmt(FREE_SHIP_OVER)}. Express delivery arrives the next working day for ${fmt(9.95)}.</p><h2 id="returns">Returns</h2><p>Returns are free within 30 days of delivery. Items must be unworn with tags attached. Refunds go back to the original payment method within 5 to 10 working days of us receiving the return.</p><p>Payments are processed securely by Stripe.</p>`],
   sizes:['Size guide', sizeTable],
   contact:['Contact','<p>Placeholder for the contact email address and social links.</p>'],
   terms:['Privacy and terms','<p>Placeholder for terms and conditions.</p>'],
@@ -794,11 +793,12 @@ document.addEventListener('keydown', e => {
 });
 
 /* ================= Router ================= */
-const titleFor = h => { const p=byId(h), c=catOf(h), po=postById(h); return po?po.title : p?p.name : c?c.name : pages[h]?pages[h][0] : ({home:'',newsletter:'',shop:'Shop',cart:'Bag',checkout:'Checkout',order:'Order confirmed',faq:'FAQ',search:'Search',journal:'Journal'})[h] ?? 'Page not found'; };
+const titleFor = h => { const p=byId(h), c=catOf(h), po=postById(h); return po?po.title : p?p.name : c?c.name : pages[h]?pages[h][0].replace('&amp;','&') : ({home:'',newsletter:'',shop:'Shop',cart:'Bag',checkout:'Checkout',order:'Order confirmed',faq:'FAQ',search:'Search',journal:'Journal'})[h] ?? 'Page not found'; };
 function route(){
   const h0 = location.hash.slice(1) || 'home';
   if (h0==='journal-alt') history.replaceState(null,'','#journal');
-  const h = ({'tote-bags':'accessories','journal-alt':'journal'})[h0] || h0;
+  if (h0==='returns') history.replaceState(null,'','#shipping');
+  const h = ({'tote-bags':'accessories','journal-alt':'journal',returns:'shipping'})[h0] || h0;
   if (h!=='search') lastPage = h;
   const p = byId(h), c = catOf(h), po = postById(h);
   const isView = views[h] && !['product','category','page','notfound','post'].includes(h);
