@@ -270,6 +270,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:2
 .newsform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
 .footnews .msg{min-height:1.5em;margin:8px 0 0;font-weight:500}
 .footlogo{width:calc(100% - 2 * var(--pad));height:auto;margin:12px var(--pad) 0}
+@media(min-width:1001px){.footlogo{margin-top:59px}} /* doubles the gap from the last footer link to the wordmark (47px to 94px); narrower layouts stack the newsletter above the logo, so they keep the original spacing */
 .footbase{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 16px;padding:16px var(--pad) 20px;font-size:15px;color:var(--mute)}
 
 .toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,160px);background:var(--ink);color:var(--bg);padding:12px 18px;font-size:15px;z-index:60;transition:transform .3s}
