@@ -1331,6 +1331,8 @@ body.inner #view>details.pbsec+.strip.pbrel{padding-top:40px}@media(max-width:76
 .arr:hover::before{opacity:.5}
 .arr[data-scroll="1"]{margin-right:-8px}
 @media(max-width:760px){.arr::before{width:11px;height:11px;border-width:0 0 1.5px 1.5px}.arr[data-scroll="1"]{margin-right:-9px}}
+/* Desktop: chevrons 40% smaller (15px to 9px); button hit area unchanged */
+@media(min-width:761px){.arr::before,.pbrel .arr::before{width:9px;height:9px;border-width:0 0 1.5px 1.5px}}
 /* PDP image + button and fullscreen view */
 .pbimgs .ph{position:relative}
 .zbtn{position:absolute;right:16px;bottom:16px;width:44px;height:44px;padding:0;border:0;background:var(--bg);color:var(--ink);clip-path:circle(50%);cursor:pointer;transition:background-color .2s,color .2s}
