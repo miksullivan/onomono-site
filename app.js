@@ -43,6 +43,9 @@ const PRODUCTS = [
   {id:'circle-beanie',  name:'Circle Beanie',     cat:'accessories', price:30, tag:'',           colour:'Orange',           tone:'#f08a1c', shape:'circle',  sizes:['One size'], images:[I('circle-sweat-orange'),I('label-detail'),I('logo-hoodie'),I('spot-sweat')]},
   {id:'logo-socks',     name:'Logo Socks',        cat:'accessories', price:15, tag:'',           colour:'White / Black',    tone:'#eeeeee', shape:'square',  sizes:['One size'], images:[I('tote-mono'),I('label-detail'),I('square-tee-white'),I('circle-tee-red')]}
 ].map(p=>({...p, ...COPY[p.id]}));
+/* Homepage "New in" row: the four studio tees (first image is the studio shot, second is the existing lifestyle shot on hover) */
+const NEW_IN = [['square-tee','studio-square-white'],['circle-tee','studio-circle-grey'],['triangle-tee','studio-triangle-yellow'],['circle-tee','studio-circle-blue']]
+  .map(([id,img]) => { const p = PRODUCTS.find(x=>x.id===id); return {...p, images:[I(img), p.images[0]]}; });
 /* Colourways (swatches switch the main image and colour label) */
 const COLOURS = {
   'circle-tee':  [['Charcoal / Blue','circle-tee-blue'],['Charcoal / Red','circle-tee-red']],
@@ -445,8 +448,8 @@ const views = {
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}
     </section>
     ${catBig()}
-    <div class="strip"><h2>New in</h2><span class="secr"><span class="count">6 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
-    <section class="wall one">${PRODUCTS.slice(0,6).map(card).join('')}</section>
+    <div class="strip"><h2>New in</h2><span class="secr"><span class="count">4 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
+    <section class="wall one">${NEW_IN.map(card).join('')}</section>
     <div class="strip featstrip"><h2>Featured</h2></div>
     <section class="duo">
       ${CATEGORIES.map((c,i)=>{const src=[I('square-tee-white'),I('circle-sweat-orange'),I('tote-yellow')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
