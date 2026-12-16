@@ -207,7 +207,7 @@ const POSTS = [
          'Finally everything is folded by the same two people who printed it. It is a small thing, but it means the people who know each piece best are the last to touch it before it leaves.',
          'It is slower than a machine line, and it is the reason the print still looks right after fifty washes. A run of a hundred sweats takes most of a week. We think that is about the right speed.',
          'We could print faster, but the circle is the whole point, so we would rather print it properly.']},
-  {id:'journal-tote-season', cat:'Stories', head:'Tote season', date:'6th November', img:'tote-yellow', title:'Tote season: ten days, one bag, one city',
+  {id:'journal-tote-season', cat:'Stories', head:'Tote season', date:'6th November', img:'tote-grey-circle-front', title:'Tote season: ten days, one bag, one city',
    body:['We gave a Yellow Tote to a friend of the studio and asked them to carry nothing else for ten days. Groceries, laptops, a wet towel, one very heavy record haul.',
          'The rules were simple. No backpack, no carrier bags, no handing things to someone else to hold. If it needed carrying, it went in the tote.',
          'Day one was easy: a laptop, a charger, a paperback and lunch. The bag barely noticed. By day two it had picked up a gym kit, and by day three a pair of trainers that were not going to fit anywhere else.',
@@ -480,7 +480,7 @@ const views = {
        // 6 products + 2 promos = two full rows of 4
     
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
-    const LOOK = [['square-tee-white','square-tee','triangle-tee'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
+    const LOOK = [['square-tee-white','square-tee','tee-white-square-front'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','tote-mono'],['circle-tee-blue','circle-tee','circle-tee-red']];
     const tile = ([img,id,alt,asProduct]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${asProduct?p.id:c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${asProduct?'Shop now':'Shop '+esc(c.name)}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(asProduct?p.name:c.name)}</span><span class="price">${asProduct?fmt(p.price):n+' '+(n===1?'style':'styles')}</span></span></span></a>`; };
