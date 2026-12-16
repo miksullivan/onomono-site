@@ -480,7 +480,7 @@ const views = {
        // 6 products + 2 promos = two full rows of 4
     
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
-    const LOOK = [['square-tee-white','square-tee','triangle-tee'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
+    const LOOK = [['square-tee-white','square-tee','tee-white-square-front'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','tote-mono'],['circle-tee-blue','circle-tee','circle-tee-red']];
     const tile = ([img,id,alt,asProduct]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${asProduct?p.id:c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${asProduct?'Shop now':'Shop '+esc(c.name)}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(asProduct?p.name:c.name)}</span><span class="price">${asProduct?fmt(p.price):n+' '+(n===1?'style':'styles')}</span></span></span></a>`; };
