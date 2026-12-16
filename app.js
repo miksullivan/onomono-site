@@ -456,7 +456,7 @@ const views = {
     </section>
     ${catBig()}
     <div class="strip"><h2>New in</h2><span class="secr"><span class="count">4 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
-    <section class="wall one">${PRODUCTS.slice(0,4).map(card).join('')}</section>
+    <section class="wall one studio">${PRODUCTS.slice(0,4).map(card).join('')}</section>
     <div class="strip featstrip"><h2>Featured</h2></div>
     <section class="duo">
       ${CATEGORIES.map((c,i)=>{const src=[I('square-tee-white'),I('circle-sweat-orange'),I('tote-yellow')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
