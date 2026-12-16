@@ -447,10 +447,10 @@ const views = {
        // 6 products + 2 promos = two full rows of 4
     
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
-    const LOOK = [['square-tee-white','square-tee','triangle-tee'],['logo-hoodie','logo-hoodie','label-detail'],['circle-sweat-blue','circle-sweat','circle-sweat-orange'],
+    const LOOK = [['square-tee-white','square-tee','triangle-tee'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['circle-sweat-blue','circle-sweat','circle-sweat-orange'],
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','tote-mono'],['circle-tee-blue','circle-tee','circle-tee-red']];
-    const tile = ([img,id,alt]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">Shop ${esc(c.name)}</span></div>
-      <span class="lookinfo"><span><span class="nm">${esc(c.name)}</span><span class="price">${n} ${n===1?'style':'styles'}</span></span></span></a>`; };
+    const tile = ([img,id,alt,asProduct]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${asProduct?p.id:c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${asProduct?'Shop now':'Shop '+esc(c.name)}</span></div>
+      <span class="lookinfo"><span><span class="nm">${esc(asProduct?p.name:c.name)}</span><span class="price">${asProduct?fmt(p.price):n+' '+(n===1?'style':'styles')}</span></span></span></a>`; };
     return `<section class="editorial" aria-label="Lookbook"><div class="herohead"><h1>Circle. Square.<br>Triangle.&nbsp;Repeat.</h1></div>
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}
     </section>
