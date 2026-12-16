@@ -1829,3 +1829,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .nrhero img[src*="tote-grey-circle-front"]{object-position:50% 68%}
 /* Featured category tiles: labels sit on light studio backgrounds, so black with no shadow */
 .duo .tile.dark .cap{color:#000;text-shadow:none}
+/* Hero: right-hand tile shows "View" on hover, same type as the headline on the left */
+.erow .look:nth-child(2)::after{content:"View.\A T-Shirts";white-space:pre;position:absolute;z-index:4;left:max(var(--pad),20px);top:max(var(--pad),20px);color:#000;font-size:clamp(36px,4.6vw,72px);font-weight:500;line-height:1;letter-spacing:-.01em;pointer-events:none;opacity:0;transition:opacity .3s}
+.erow .look:nth-child(2):hover::after,.erow .look:nth-child(2):focus-visible::after{opacity:1}
+@media (hover:none){.erow .look:nth-child(2)::after{opacity:1}}
+@media(max-width:760px){.erow .look:nth-child(2)::after{left:var(--pad);top:20px;font-size:calc(26px - 1px);line-height:1.08}}
