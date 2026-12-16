@@ -32,17 +32,26 @@ const COPY = {
                    material:'100% cotton canvas, 340gsm', madeIn:'Portugal',
                    fit:'One size. 38cm wide, 42cm tall, 10cm gusset. Handles have a 30cm drop.'}
 };
+const HOODIE = {material:'100% organic cotton, 480gsm brushed-back fleece', madeIn:'Portugal', fit:'Boxy, oversized fit with dropped shoulders. True to size, size down for a regular fit. Model is 5ft 9in and wears size M.'};
 Object.assign(COPY, {
+  'square-hoodie-white': {...HOODIE, desc:'A clean white hoodie with a crisp black Square printed large across the chest. Heavyweight brushed-back fleece with a double-layered hood, kangaroo pocket and flat drawcords.'},
+  'circle-hoodie-grey': {...HOODIE, desc:'A grey marl hoodie carrying one bold red Circle, screen printed by hand in thick, flat ink. Heavyweight brushed-back fleece with a double-layered hood, kangaroo pocket and flat drawcords.'},
+  'triangle-hoodie-yellow': {...HOODIE, desc:'A warm yellow hoodie with a sharp navy Triangle, printed in flat, opaque ink. Heavyweight brushed-back fleece with a double-layered hood, kangaroo pocket and flat drawcords.'},
+  'circle-hoodie-blue': {...HOODIE, desc:'A saturated blue hoodie with a big white Circle printed across the chest. Heavyweight brushed-back fleece with a double-layered hood, kangaroo pocket and flat drawcords.'},
   'square-tee-white': COPY['square-tee'],
   'circle-tee-grey': COPY['circle-tee'],
   'triangle-tee-yellow': COPY['triangle-tee'],
   'circle-tee-blue': COPY['circle-tee'],
 });
-const PRODUCTS = [
+const ALL_PRODUCTS = [
   {id:'square-tee-white', name:'Square Tee White', cat:'t-shirts', price:45, tag:'New', colour:'White / Black', tone:'#f2f2f2', shape:'square', sizes:CLOTHING, images:[I('tee-white-square-front'),I('tee-white-square-side-left'),I('tee-white-square-side-right'),I('tee-white-square-back')]},
   {id:'circle-tee-grey', name:'Circle Tee Grey', cat:'t-shirts', price:45, tag:'New', colour:'Grey / Red', tone:'#9a9a9a', shape:'circle', sizes:CLOTHING, images:[I('tee-grey-circle-front'),I('tee-grey-circle-side-left'),I('tee-grey-circle-side-right'),I('tee-grey-circle-back')]},
   {id:'triangle-tee-yellow', name:'Triangle Tee Yellow', cat:'t-shirts', price:45, tag:'New', colour:'Yellow / Navy', tone:'#f0b82a', shape:'tri', sizes:CLOTHING, images:[I('tee-yellow-triangle-front'),I('tee-yellow-triangle-side-left'),I('tee-yellow-triangle-side-right'),I('tee-yellow-triangle-back')]},
   {id:'circle-tee-blue', name:'Circle Tee Blue', cat:'t-shirts', price:45, tag:'New', colour:'Blue / White', tone:'#1f3fc4', shape:'circle', sizes:CLOTHING, images:[I('tee-blue-circle-front'),I('tee-blue-circle-side-left'),I('tee-blue-circle-side-right'),I('tee-blue-circle-back')]},
+  {id:'square-hoodie-white', name:'Square Hoodie White', cat:'sweats', price:110, tag:'New', colour:'White / Black', tone:'#f2f2f2', shape:'square', sizes:CLOTHING, images:[I('hoodie-white-square-front'),I('hoodie-white-square-side-left'),I('hoodie-white-square-side-right'),I('hoodie-white-square-back')]},
+  {id:'circle-hoodie-grey', name:'Circle Hoodie Grey', cat:'sweats', price:110, tag:'New', colour:'Grey / Red', tone:'#9a9a9a', shape:'circle', sizes:CLOTHING, images:[I('hoodie-grey-circle-front'),I('hoodie-grey-circle-side-left'),I('hoodie-grey-circle-side-right'),I('hoodie-grey-circle-back')]},
+  {id:'triangle-hoodie-yellow', name:'Triangle Hoodie Yellow', cat:'sweats', price:110, tag:'New', colour:'Yellow / Navy', tone:'#f0b82a', shape:'tri', sizes:CLOTHING, images:[I('hoodie-yellow-triangle-front'),I('hoodie-yellow-triangle-side-left'),I('hoodie-yellow-triangle-side-right'),I('hoodie-yellow-triangle-back')]},
+  {id:'circle-hoodie-blue', name:'Circle Hoodie Blue', cat:'sweats', price:110, tag:'New', colour:'Blue / White', tone:'#1f3fc4', shape:'circle', sizes:CLOTHING, images:[I('hoodie-blue-circle-front'),I('hoodie-blue-circle-side-left'),I('hoodie-blue-circle-side-right'),I('hoodie-blue-circle-back')]},
   {id:'circle-tee',     name:'Circle Tee',        cat:'t-shirts',   price:45,  tag:'New',        colour:'Charcoal / Blue',  tone:'#5a5a5a', shape:'circle',  sizes:CLOTHING,     images:[I('circle-tee-blue'),I('circle-tee-red'),I('label-detail'),I('tee-blue-street')]},
   {id:'square-tee',     name:'Square Tee',        cat:'t-shirts',   price:45,  tag:'',           colour:'Charcoal / Yellow',tone:'#5a5a5a', shape:'square',  sizes:CLOTHING,     images:[I('square-tee-white'),I('label-detail'),I('tee-blue-street'),I('circle-tee-blue')]},
   {id:'circle-sweat',   name:'Circle Sweatshirt', cat:'sweats',   price:95,  tag:'Bestseller', colour:'Sky Blue',         tone:'#2a9fd8', shape:'circle',  sizes:CLOTHING,     images:[I('circle-sweat-blue'),I('circle-sweat-orange'),I('spot-sweat'),I('label-detail')]},
@@ -53,6 +62,9 @@ const PRODUCTS = [
   {id:'circle-beanie',  name:'Circle Beanie',     cat:'accessories', price:30, tag:'',           colour:'Orange',           tone:'#f08a1c', shape:'circle',  sizes:['One size'], images:[I('circle-sweat-orange'),I('label-detail'),I('logo-hoodie'),I('spot-sweat')]},
   {id:'logo-socks',     name:'Logo Socks',        cat:'accessories', price:15, tag:'',           colour:'White / Black',    tone:'#eeeeee', shape:'square',  sizes:['One size'], images:[I('tote-mono'),I('label-detail'),I('square-tee-white'),I('circle-tee-red')]}
 ].map(p=>({...p, ...COPY[p.id]}));
+/* Older placeholder products replaced by the studio tees and hoodies. They stay routable (journal articles link to them) but are hidden from every listing. */
+const ARCHIVED = new Set(['circle-tee','square-tee','triangle-tee','circle-sweat','logo-hoodie']);
+const PRODUCTS = ALL_PRODUCTS.filter(p=>!ARCHIVED.has(p.id));
 /* Colourways (swatches switch the main image and colour label) */
 const COLOURS = {
   'circle-tee':  [['Charcoal / Blue','circle-tee-blue'],['Charcoal / Red','circle-tee-red']],
@@ -61,7 +73,7 @@ const COLOURS = {
 };
 /* Extra gallery shots so each product shows more than its first four images */
 const EXTRA = ['label-detail','tee-blue-street','spot-sweat','triangle-tee','circle-sweat-orange','tote-mono'];
-PRODUCTS.forEach(p=>{ if(!p.images) return; if(/^(square|circle|triangle)-tee-(white|grey|yellow|blue)$/.test(p.id)) return; const have=new Set(p.images); EXTRA.forEach(n=>{ if(p.images.length<6 && !have.has(I(n))) { p.images.push(I(n)); have.add(I(n)); } }); });
+ALL_PRODUCTS.forEach(p=>{ if(!p.images) return; if(/^(square|circle|triangle)-(tee|hoodie)-(white|grey|yellow|blue)$/.test(p.id)) return; const have=new Set(p.images); EXTRA.forEach(n=>{ if(p.images.length<6 && !have.has(I(n))) { p.images.push(I(n)); have.add(I(n)); } }); });
 /* Stock per size (placeholder): 0 = sold out, 1 to 3 = low stock */
 const STOCK = {'circle-tee':{XS:0,L:2},'triangle-tee':{XL:0,S:3},'circle-sweat':{XS:0,M:1},'logo-hoodie':{S:2},'square-tee':{XL:1}};
 const stockOf = (id,size) => (STOCK[id] && size in STOCK[id]) ? STOCK[id][size] : 20;
@@ -80,7 +92,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const view = $('#view');
 const fmt = n => new Intl.NumberFormat('en-GB',{style:'currency',currency:CURRENCY}).format(n);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const byId = id => PRODUCTS.find(p=>p.id===id);
+const byId = id => ALL_PRODUCTS.find(p=>p.id===id);
 const catOf = id => CATEGORIES.find(c=>c.id===id);
 const store = {
   get(k,d){try{const v=localStorage.getItem('onomono-'+k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -447,7 +459,7 @@ const views = {
        // 6 products + 2 promos = two full rows of 4
     
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
-    const LOOK = [['square-tee-white','square-tee','triangle-tee'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['circle-sweat-blue','circle-sweat','circle-sweat-orange'],
+    const LOOK = [['square-tee-white','square-tee','triangle-tee'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','tote-mono'],['circle-tee-blue','circle-tee','circle-tee-red']];
     const tile = ([img,id,alt,asProduct]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${asProduct?p.id:c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${asProduct?'Shop now':'Shop '+esc(c.name)}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(asProduct?p.name:c.name)}</span><span class="price">${asProduct?fmt(p.price):n+' '+(n===1?'style':'styles')}</span></span></span></a>`; };
@@ -455,11 +467,11 @@ const views = {
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}
     </section>
     ${catBig()}
-    <div class="strip"><h2>New in</h2><span class="secr"><span class="count">4 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
-    <section class="wall one studio">${PRODUCTS.slice(0,4).map(card).join('')}</section>
+    <div class="strip"><h2>New in</h2><span class="secr"><span class="count">${Math.min(8,PRODUCTS.length)} items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
+    <section class="wall one studio">${PRODUCTS.slice(0,8).map(card).join('')}</section>
     <div class="strip featstrip"><h2>Featured</h2></div>
     <section class="duo">
-      ${CATEGORIES.map((c,i)=>{const src=[I('square-tee-white'),I('circle-sweat-orange'),I('tote-yellow')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
+      ${CATEGORIES.map((c,i)=>{const src=[I('square-tee-white'),I('hoodie-yellow-triangle-front'),I('tote-yellow')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
     </section>
     <section class="midnews"><div class="midl"><p class="lbl">Newsletter</p><h2>Take 10% off your first order.</h2></div>
       <div class="midr"><p class="midsub">Join the list for new drops, restocks and stories from the studio.</p>
