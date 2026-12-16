@@ -1815,3 +1815,14 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset!important;box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#000!important;caret-color:#000;transition:background-color 9999s 0s}
 .midnews input:-webkit-autofill,.midnews input:-webkit-autofill:hover,.midnews input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #000 inset!important;box-shadow:0 0 0 1000px #000 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff}
 @media(min-width:761px){.pbimgs .ph+.ph{margin-top:-1px}}
+
+/* Studio shots have near-white, slightly different backdrops: a small gap stops them reading as one seamed strip */
+.wall.one.studio,.wall.one.alsolike{gap:0 8px}
+.wall.one.studio>.card .swap{background:#f6f6f6}
+
+/* Product walls: fade in place. The staggered rise (translateY with a per-card delay) made cards in one row sit at different heights while scrolling in. */
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.wall>.rv.in{animation:fadein .45s ease both;animation-delay:0ms}
+
+/* Hover image: the side view fully covers the front shot (same crop), plain opacity crossfade, no per-card compositing layers */
+.card .swap .ph img{transform:none!important}
