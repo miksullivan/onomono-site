@@ -1819,3 +1819,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 /* Studio shots have near-white, slightly different backdrops: a small gap stops them reading as one seamed strip */
 .wall.one.studio,.wall.one.alsolike{gap:0 8px}
 .wall.one.studio>.card .swap{background:#f6f6f6}
+
+/* Product walls: fade in place. The staggered rise (translateY with a per-card delay) made cards in one row sit at different heights while scrolling in. */
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.wall>.rv.in{animation:fadein .45s ease both;animation-delay:0ms}
