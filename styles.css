@@ -1815,7 +1815,9 @@ body:has(#view>.two.co) .ticker{margin-top:0}}
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset!important;box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#000!important;caret-color:#000;transition:background-color 9999s 0s}
 .midnews input:-webkit-autofill,.midnews input:-webkit-autofill:hover,.midnews input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #000 inset!important;box-shadow:0 0 0 1000px #000 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff}
 @media(min-width:761px){.pbimgs .ph+.ph{margin-top:-1px}}
-/* Sticky header: frosted translucent blue (brand blue #1e4df5, lightened so black nav text stays legible over any image) */
-:root{--topbg:light-dark(rgb(140 168 255 / .6),rgb(30 77 245 / .45))}
-.top:not(.over){background:var(--topbg);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
-body.artpage .top:not(.over){background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Sticky header: solid at the top of the page, frosted translucent once scrolled */
+:root{--topbg:var(--bg);--topfrost:light-dark(rgb(255 255 255 / .62),rgb(11 11 11 / .62))}
+.top:not(.over){-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1);transition:transform .45s cubic-bezier(.4,0,.2,1),background-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease,color .25s}
+.top.scrolled:not(.over){background:var(--topfrost);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+/* Article pages invert the whole header, so pre-invert the backdrop to keep photos natural behind it */
+body.artpage .top.scrolled:not(.over){-webkit-backdrop-filter:blur(16px) saturate(1.6) invert(1);backdrop-filter:blur(16px) saturate(1.6) invert(1)}
