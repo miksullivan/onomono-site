@@ -74,6 +74,9 @@ const ALL_PRODUCTS = [
 /* Older placeholder products replaced by the studio tees and hoodies. They stay routable (journal articles link to them) but are hidden from every listing. */
 const ARCHIVED = new Set(['circle-tee','square-tee','triangle-tee','circle-sweat','logo-hoodie','logo-tote']);
 const PRODUCTS = ALL_PRODUCTS.filter(p=>!ARCHIVED.has(p.id));
+/* The main Shop page shows only the studio range; the older accessories stay on the Accessories page. */
+const OLDER_ACC = new Set(['logo-cap','circle-beanie','logo-socks']);
+const SHOP_PRODUCTS = PRODUCTS.filter(p=>!OLDER_ACC.has(p.id));
 /* Colourways (swatches switch the main image and colour label) */
 const COLOURS = {
   'circle-tee':  [['Charcoal / Blue','circle-tee-blue'],['Charcoal / Red','circle-tee-red']],
@@ -360,7 +363,7 @@ const POST_FAQ = [
   ['Where are the clothes made?','Everything is cut, sewn and printed by small partner workshops we visit in person.'],
   ['Do you restock sold-out items?','Most core pieces come back. Sign up to the newsletter to hear first.'],
 ];
-const catBig = () => `<nav class="catbig" aria-label="Shop by category"><a class="all" href="#shop"><span class="cn">All</span><sup>${String(PRODUCTS.length).padStart(2,'0')}</sup></a>${CATEGORIES.map(c=>{const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a href="#${c.id}"><span class="cn">${esc(c.name)}</span><sup>${String(n).padStart(2,'0')}</sup></a>`}).join('')}</nav>`;
+const catBig = () => `<nav class="catbig" aria-label="Shop by category"><a class="all" href="#shop"><span class="cn">All</span><sup>${String(SHOP_PRODUCTS.length).padStart(2,'0')}</sup></a>${CATEGORIES.map(c=>{const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a href="#${c.id}"><span class="cn">${esc(c.name)}</span><sup>${String(n).padStart(2,'0')}</sup></a>`}).join('')}</nav>`;
 const postById = id => POSTS.find(x=>x.id===id);
 const postCard = x => `<a class="post" href="#${x.id}"><div class="ph"><img src="${I(x.img)}" alt="" loading="lazy"></div><span class="pd">${esc(x.date)}</span><span class="pt"><span>${esc(x.title)}</span></span></a>`;
 const latestPosts = () => `<div class="strip"><h2>Journal</h2><a class="link" href="#journal">View all</a></div>
@@ -489,7 +492,7 @@ const views = {
     <section class="statement"><span class="lbl">About</span><p>Designed in the UK. Made to last. <img class="inlogo" src="logo.svg" alt="ONOMONO"><span class="inlogotxt">ONOMONO</span> makes bold, graphic garments from high-quality materials, built to be worn hard and kept for years. Every graphic is screen printed by hand in small runs, so no two batches are quite the same. We make fewer things, better, and stand behind every one of them.</p></section>
     ${latestPosts()}`;
   },
-  shop(){ return listing('Shop', PRODUCTS); },
+  shop(){ return listing('Shop', SHOP_PRODUCTS); },
   category(c){ return listing('Shop', PRODUCTS.filter(p=>p.cat===c.id), c.id); },
   search(){
     return `<section class="sec searchpage"><div class="sechead"><h1>Search</h1></div>
