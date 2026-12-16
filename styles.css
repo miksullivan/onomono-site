@@ -1826,3 +1826,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 
 /* Hover image: the side view fully covers the front shot (same crop), plain opacity crossfade, no per-card compositing layers */
 .card .swap .ph img{transform:none!important}
+/* Journal "Tote season": worn tote shot is portrait-ish, keep the bag in frame in wide crops */
+.nrhero img[src*="tote-grey-circle-front"]{object-position:50% 68%}
+/* Featured category tiles: labels sit on light studio backgrounds, so black with no shadow */
+.duo .tile.dark .cap{color:#000;text-shadow:none}

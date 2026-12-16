@@ -207,7 +207,7 @@ const POSTS = [
          'Finally everything is folded by the same two people who printed it. It is a small thing, but it means the people who know each piece best are the last to touch it before it leaves.',
          'It is slower than a machine line, and it is the reason the print still looks right after fifty washes. A run of a hundred sweats takes most of a week. We think that is about the right speed.',
          'We could print faster, but the circle is the whole point, so we would rather print it properly.']},
-  {id:'journal-tote-season', cat:'Stories', head:'Tote season', date:'6th November', img:'tote-yellow', title:'Tote season: ten days, one bag, one city',
+  {id:'journal-tote-season', cat:'Stories', head:'Tote season', date:'6th November', img:'tote-grey-circle-front', title:'Tote season: ten days, one bag, one city',
    body:['We gave a Yellow Tote to a friend of the studio and asked them to carry nothing else for ten days. Groceries, laptops, a wet towel, one very heavy record haul.',
          'The rules were simple. No backpack, no carrier bags, no handing things to someone else to hold. If it needed carrying, it went in the tote.',
          'Day one was easy: a laptop, a charger, a paperback and lunch. The bag barely noticed. By day two it had picked up a gym kit, and by day three a pair of trainers that were not going to fit anywhere else.',
