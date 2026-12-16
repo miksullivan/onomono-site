@@ -1027,7 +1027,7 @@ body.inner .pdp{padding-top:0;column-gap:0;align-items:stretch}
 .faqlinks .link{padding:0 0 2px;background-position:0 100%;background-size:100% 1px;text-transform:none;letter-spacing:0;font-weight:400;font-size:16px}
 .faqlinks .link:hover{background-size:0 1px}
 @media(max-width:760px){.faqsec{grid-template-columns:1fr;margin-top:var(--s3);padding-top:var(--s3)}.faqacc summary{font-size:16px}}
-@media(max-width:760px){.footgrid>nav:nth-of-type(3){margin-top:54px}}
+@media(max-width:760px){.footgrid>nav:nth-of-type(3){margin-top:70px}}
 
 .herohead{top:max(var(--pad),20px);transform:none}
 @media(max-width:760px){.herohead{top:20px;transform:none}.herohead h1{font-size:calc(40px - 1px);line-height:.95}
