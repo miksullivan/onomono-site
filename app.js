@@ -858,7 +858,8 @@ window.addEventListener('hashchange', () => {
    Hero photos settle from a slight zoom; product cards fade up one after another as they come into view. */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -5% 0px'}) : null;
 function reveal(){
-  const groups = [...view.querySelectorAll('.erow, .grid, .wall, .related, .duo, .slides, .posts')];
+  // Product walls (.wall) are deliberately not revealed: any per-card entrance animation leaves cards in a row at different heights mid-scroll.
+  const groups = [...view.querySelectorAll('.erow, .grid, .related, .duo, .slides, .posts')];
   groups.forEach(g => [...g.children].forEach((el,i) => {
     el.classList.add('rv'); el.style.setProperty('--d', (i*80)+'ms');
     if (io) io.observe(el); else el.classList.add('in');

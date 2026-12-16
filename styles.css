@@ -1823,3 +1823,6 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 /* Product walls: fade in place. The staggered rise (translateY with a per-card delay) made cards in one row sit at different heights while scrolling in. */
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .wall>.rv.in{animation:fadein .45s ease both;animation-delay:0ms}
+
+/* Hover image: the side view fully covers the front shot (same crop), plain opacity crossfade, no per-card compositing layers */
+.card .swap .ph img{transform:none!important}
