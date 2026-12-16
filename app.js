@@ -33,6 +33,7 @@ const COPY = {
                    fit:'One size. 38cm wide, 42cm tall, 10cm gusset. Handles have a 30cm drop.'}
 };
 const TOTE = {material:'100% cotton canvas, 340gsm', madeIn:'Portugal', fit:'One size. 38cm wide, 42cm tall, 10cm gusset. Handles have a 30cm drop.'};
+const CAP = {material:'100% organic cotton twill', madeIn:'Portugal', fit:'One size. Six-panel, unstructured crown with a curved peak and an adjustable strap at the back.'};
 const HOODIE = {material:'100% organic cotton, 480gsm brushed-back fleece', madeIn:'Portugal', fit:'Boxy, oversized fit with dropped shoulders. True to size, size down for a regular fit. Model is 5ft 9in and wears size M.'};
 Object.assign(COPY, {
   'square-tote-white': {...TOTE, desc:'A white canvas tote with a crisp black Square screen printed on the front. Heavy cotton canvas with long handles that sit comfortably on the shoulder and a flat base that takes a laptop with room to spare.'},
@@ -41,6 +42,10 @@ Object.assign(COPY, {
   'circle-tote-blue': {...TOTE, desc:'A saturated blue canvas tote with a big white Circle printed on the front. Heavy cotton canvas with long handles that sit comfortably on the shoulder and a flat base that takes a laptop with room to spare.'},
   'square-hoodie-white': {...HOODIE, desc:'A clean white hoodie with a crisp black Square printed large across the chest. Heavyweight brushed-back fleece with a double-layered hood, kangaroo pocket and flat drawcords.'},
   'circle-hoodie-grey': {...HOODIE, desc:'A grey marl hoodie carrying one bold red Circle, screen printed by hand in thick, flat ink. Heavyweight brushed-back fleece with a double-layered hood, kangaroo pocket and flat drawcords.'},
+  'square-cap-white': {...CAP, desc:'A six-panel white cap with a black Square printed in flat, opaque ink on the front. Soft organic cotton twill, unstructured crown, curved peak and an adjustable strap at the back.'},
+  'circle-cap-grey': {...CAP, desc:'A six-panel grey cap with a red Circle printed in flat, opaque ink on the front. Soft organic cotton twill, unstructured crown, curved peak and an adjustable strap at the back.'},
+  'triangle-cap-yellow': {...CAP, desc:'A six-panel yellow cap with a navy Triangle printed in flat, opaque ink on the front. Soft organic cotton twill, unstructured crown, curved peak and an adjustable strap at the back.'},
+  'circle-cap-blue': {...CAP, desc:'A six-panel blue cap with a white Circle printed in flat, opaque ink on the front. Soft organic cotton twill, unstructured crown, curved peak and an adjustable strap at the back.'},
   'triangle-hoodie-yellow': {...HOODIE, desc:'A warm yellow hoodie with a sharp navy Triangle, printed in flat, opaque ink. Heavyweight brushed-back fleece with a double-layered hood, kangaroo pocket and flat drawcords.'},
   'circle-hoodie-blue': {...HOODIE, desc:'A saturated blue hoodie with a big white Circle printed across the chest. Heavyweight brushed-back fleece with a double-layered hood, kangaroo pocket and flat drawcords.'},
   'square-tee-white': COPY['square-tee'],
@@ -61,6 +66,10 @@ const ALL_PRODUCTS = [
   {id:'circle-tote-grey', name:'Circle Tote Grey', cat:'accessories', price:30, tag:'New', colour:'Grey / Red', tone:'#9a9a9a', shape:'circle', sizes:['One size'], images:[I('tote-grey-circle-front'),I('tote-grey-circle-flat'),I('tote-grey-circle-detail'),I('tote-grey-circle-opposite'),I('tote-grey-circle-back')]},
   {id:'triangle-tote-yellow', name:'Triangle Tote Yellow', cat:'accessories', price:30, tag:'New', colour:'Yellow / Navy', tone:'#f0b82a', shape:'tri', sizes:['One size'], images:[I('tote-yellow-triangle-front'),I('tote-yellow-triangle-flat'),I('tote-yellow-triangle-detail'),I('tote-yellow-triangle-opposite'),I('tote-yellow-triangle-back')]},
   {id:'circle-tote-blue', name:'Circle Tote Blue', cat:'accessories', price:30, tag:'New', colour:'Blue / White', tone:'#1f3fc4', shape:'circle', sizes:['One size'], images:[I('tote-blue-circle-front'),I('tote-blue-circle-flat'),I('tote-blue-circle-detail'),I('tote-blue-circle-opposite'),I('tote-blue-circle-back')]},
+  {id:'square-cap-white', name:'Square Cap White', cat:'accessories', price:35, tag:'New', colour:'White / Black', tone:'#f2f2f2', shape:'square', sizes:['One size'], images:[I('cap-white-square-threeq'),I('cap-white-square-closeup'),I('cap-white-square-front'),I('cap-white-square-alt')]},
+  {id:'circle-cap-grey', name:'Circle Cap Grey', cat:'accessories', price:35, tag:'New', colour:'Grey / Red', tone:'#9a9a9a', shape:'circle', sizes:['One size'], images:[I('cap-grey-circle-threeq'),I('cap-grey-circle-closeup'),I('cap-grey-circle-front'),I('cap-grey-circle-alt')]},
+  {id:'triangle-cap-yellow', name:'Triangle Cap Yellow', cat:'accessories', price:35, tag:'New', colour:'Yellow / Navy', tone:'#f0b82a', shape:'tri', sizes:['One size'], images:[I('cap-yellow-triangle-threeq'),I('cap-yellow-triangle-closeup'),I('cap-yellow-triangle-front'),I('cap-yellow-triangle-alt')]},
+  {id:'circle-cap-blue', name:'Circle Cap Blue', cat:'accessories', price:35, tag:'New', colour:'Blue / White', tone:'#1f3fc4', shape:'circle', sizes:['One size'], images:[I('cap-blue-circle-threeq'),I('cap-blue-circle-closeup'),I('cap-blue-circle-front'),I('cap-blue-circle-alt')]},
   {id:'circle-tee',     name:'Circle Tee',        cat:'t-shirts',   price:45,  tag:'New',        colour:'Charcoal / Blue',  tone:'#5a5a5a', shape:'circle',  sizes:CLOTHING,     images:[I('circle-tee-blue'),I('circle-tee-red'),I('label-detail'),I('tee-blue-street')]},
   {id:'square-tee',     name:'Square Tee',        cat:'t-shirts',   price:45,  tag:'',           colour:'Charcoal / Yellow',tone:'#5a5a5a', shape:'square',  sizes:CLOTHING,     images:[I('square-tee-white'),I('label-detail'),I('tee-blue-street'),I('circle-tee-blue')]},
   {id:'circle-sweat',   name:'Circle Sweatshirt', cat:'sweats',   price:95,  tag:'Bestseller', colour:'Sky Blue',         tone:'#2a9fd8', shape:'circle',  sizes:CLOTHING,     images:[I('circle-sweat-blue'),I('circle-sweat-orange'),I('spot-sweat'),I('label-detail')]},
@@ -72,10 +81,10 @@ const ALL_PRODUCTS = [
   {id:'logo-socks',     name:'Logo Socks',        cat:'accessories', price:15, tag:'',           colour:'White / Black',    tone:'#eeeeee', shape:'square',  sizes:['One size'], images:[I('tote-mono'),I('label-detail'),I('square-tee-white'),I('circle-tee-red')]}
 ].map(p=>({...p, ...COPY[p.id]}));
 /* Older placeholder products replaced by the studio tees and hoodies. They stay routable (journal articles link to them) but are hidden from every listing. */
-const ARCHIVED = new Set(['circle-tee','square-tee','triangle-tee','circle-sweat','logo-hoodie','logo-tote']);
+const ARCHIVED = new Set(['circle-tee','square-tee','triangle-tee','circle-sweat','logo-hoodie','logo-tote','logo-cap']);
 const PRODUCTS = ALL_PRODUCTS.filter(p=>!ARCHIVED.has(p.id));
 /* The main Shop page shows only the studio range; the older accessories stay on the Accessories page. */
-const OLDER_ACC = new Set(['logo-cap','circle-beanie','logo-socks']);
+const OLDER_ACC = new Set(['circle-beanie','logo-socks']);
 const SHOP_PRODUCTS = PRODUCTS.filter(p=>!OLDER_ACC.has(p.id));
 /* Colourways (swatches switch the main image and colour label) */
 const COLOURS = {
@@ -85,7 +94,7 @@ const COLOURS = {
 };
 /* Extra gallery shots so each product shows more than its first four images */
 const EXTRA = ['label-detail','tee-blue-street','spot-sweat','triangle-tee','circle-sweat-orange','tote-mono'];
-ALL_PRODUCTS.forEach(p=>{ if(!p.images) return; if(/^(square|circle|triangle)-(tee|hoodie|tote)-(white|grey|yellow|blue)$/.test(p.id)) return; const have=new Set(p.images); EXTRA.forEach(n=>{ if(p.images.length<6 && !have.has(I(n))) { p.images.push(I(n)); have.add(I(n)); } }); });
+ALL_PRODUCTS.forEach(p=>{ if(!p.images) return; if(/^(square|circle|triangle)-(tee|hoodie|tote|cap)-(white|grey|yellow|blue)$/.test(p.id)) return; const have=new Set(p.images); EXTRA.forEach(n=>{ if(p.images.length<6 && !have.has(I(n))) { p.images.push(I(n)); have.add(I(n)); } }); });
 /* Stock per size (placeholder): 0 = sold out, 1 to 3 = low stock */
 const STOCK = {'circle-tee':{XS:0,L:2},'triangle-tee':{XL:0,S:3},'circle-sweat':{XS:0,M:1},'logo-hoodie':{S:2},'square-tee':{XL:1}};
 const stockOf = (id,size) => (STOCK[id] && size in STOCK[id]) ? STOCK[id][size] : 20;
@@ -479,8 +488,8 @@ const views = {
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}
     </section>
     ${catBig()}
-    <div class="strip"><h2>New in</h2><span class="secr"><span class="count">${Math.min(12,PRODUCTS.length)} items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
-    <section class="wall one studio">${PRODUCTS.slice(0,12).map(card).join('')}</section>
+    <div class="strip"><h2>New in</h2><span class="secr"><span class="count">13 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
+    <section class="wall one studio">${[...PRODUCTS.slice(0,12), byId('circle-cap-grey')].map(card).join('')}</section>
     <div class="strip featstrip"><h2>Featured</h2></div>
     <section class="duo">
       ${CATEGORIES.map((c,i)=>{const src=[I('square-tee-white'),I('hoodie-yellow-triangle-front'),I('tote-grey-circle-front')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
