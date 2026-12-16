@@ -429,10 +429,12 @@ const onScroll = () => {
   const atFoot = fl.getBoundingClientRect().top < window.innerHeight - fl.offsetHeight * .25 && y > 200;
   if (!atFoot || y < lastY - 2) top.classList.remove('away');
   else if (y > lastY) top.classList.add('away');
+  top.classList.toggle('scrolled', y > 8);
   lastY = y;
   readProgress(y);
 };
 window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
 
 /* ================= Views ================= */
 const SHAPE_SVG = {circle:'<circle cx="12" cy="12" r="10"/>', square:'<rect x="2" y="2" width="20" height="20"/>', tri:'<path d="M12 2 22 21H2Z"/>', pill:'<rect x="1" y="7" width="22" height="10" rx="5"/>'};

@@ -1826,3 +1826,9 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 
 /* Hover image: the side view fully covers the front shot (same crop), plain opacity crossfade, no per-card compositing layers */
 .card .swap .ph img{transform:none!important}
+/* Sticky header: solid at the top of the page, frosted translucent once scrolled */
+:root{--topbg:var(--bg);--topfrost:light-dark(rgb(255 255 255 / .62),rgb(11 11 11 / .62))}
+.top:not(.over){-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1);transition:transform .45s cubic-bezier(.4,0,.2,1),background-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease,color .25s}
+.top.scrolled:not(.over){background:var(--topfrost);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+/* Article pages invert the whole header, so pre-invert the backdrop to keep photos natural behind it */
+body.artpage .top.scrolled:not(.over){-webkit-backdrop-filter:blur(16px) saturate(1.6) invert(1);backdrop-filter:blur(16px) saturate(1.6) invert(1)}
