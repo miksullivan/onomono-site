@@ -74,11 +74,11 @@ const ALL_PRODUCTS = [
   {id:'square-tee',     name:'Square Tee',        cat:'t-shirts',   price:45,  tag:'',           colour:'Charcoal / Yellow',tone:'#5a5a5a', shape:'square',  sizes:CLOTHING,     images:[I('square-tee-white'),I('label-detail'),I('tee-blue-street'),I('circle-tee-blue')]},
   {id:'circle-sweat',   name:'Circle Sweatshirt', cat:'sweats',   price:95,  tag:'Bestseller', colour:'Sky Blue',         tone:'#2a9fd8', shape:'circle',  sizes:CLOTHING,     images:[I('circle-sweat-blue'),I('circle-sweat-orange'),I('spot-sweat'),I('label-detail')]},
   {id:'logo-hoodie',    name:'Logo Hoodie',       cat:'sweats',   price:110, tag:'',            colour:'Orange',           tone:'#f08a1c', shape:'pill',    sizes:CLOTHING,     images:[I('logo-hoodie'),I('label-detail'),I('spot-sweat'),I('circle-sweat-orange')]},
-  {id:'logo-tote',      name:'Logo Tote',         cat:'accessories', price:30,  tag:'',           colour:'Acid Yellow',      tone:'#d8f000', shape:'square',  sizes:['One size'], images:[I('tote-yellow'),I('tote-mono'),I('circle-tee-blue'),I('label-detail')]},
+  {id:'logo-tote',      name:'Logo Tote',         cat:'accessories', price:30,  tag:'',           colour:'Acid Yellow',      tone:'#d8f000', shape:'square',  sizes:['One size'], images:[I('tote-yellow'),I('circle-tee-blue'),I('label-detail')]},
   {id:'triangle-tee',   name:'Triangle Tee',      cat:'t-shirts',  price:45,  tag:'New',        colour:'Charcoal / Green', tone:'#5a5a5a', shape:'tri',     sizes:CLOTHING,     images:[I('triangle-tee'),I('tee-blue-street'),I('label-detail'),I('circle-tee-blue')]},
-  {id:'logo-cap',       name:'Logo Cap',          cat:'accessories', price:35, tag:'New',        colour:'Black',            tone:'#111111', shape:'circle',  sizes:['One size'], images:[I('label-detail'),I('tote-mono'),I('spot-sweat'),I('tee-blue-street')]},
+  {id:'logo-cap',       name:'Logo Cap',          cat:'accessories', price:35, tag:'New',        colour:'Black',            tone:'#111111', shape:'circle',  sizes:['One size'], images:[I('label-detail'),I('spot-sweat'),I('tee-blue-street')]},
   {id:'circle-beanie',  name:'Circle Beanie',     cat:'accessories', price:30, tag:'',           colour:'Orange',           tone:'#f08a1c', shape:'circle',  sizes:['One size'], images:[I('circle-sweat-orange'),I('label-detail'),I('logo-hoodie'),I('spot-sweat')]},
-  {id:'logo-socks',     name:'Logo Socks',        cat:'accessories', price:15, tag:'',           colour:'White / Black',    tone:'#eeeeee', shape:'square',  sizes:['One size'], images:[I('tote-mono'),I('label-detail'),I('square-tee-white'),I('circle-tee-red')]}
+  {id:'logo-socks',     name:'Logo Socks',        cat:'accessories', price:15, tag:'',           colour:'White / Black',    tone:'#eeeeee', shape:'square',  sizes:['One size'], images:[I('label-detail'),I('square-tee-white'),I('circle-tee-red')]}
 ].map(p=>({...p, ...COPY[p.id]}));
 /* Older placeholder products replaced by the studio tees and hoodies. They stay routable (journal articles link to them) but are hidden from every listing. */
 const ARCHIVED = new Set(['circle-tee','square-tee','triangle-tee','circle-sweat','logo-hoodie','logo-tote','logo-cap']);
@@ -89,11 +89,10 @@ const SHOP_PRODUCTS = PRODUCTS.filter(p=>!OLDER_ACC.has(p.id));
 /* Colourways (swatches switch the main image and colour label) */
 const COLOURS = {
   'circle-tee':  [['Charcoal / Blue','circle-tee-blue'],['Charcoal / Red','circle-tee-red']],
-  'circle-sweat':[['Sky Blue','circle-sweat-blue'],['Orange','circle-sweat-orange']],
-  'logo-tote':   [['Acid Yellow','tote-yellow'],['Mono','tote-mono']]
+  'circle-sweat':[['Sky Blue','circle-sweat-blue'],['Orange','circle-sweat-orange']]
 };
 /* Extra gallery shots so each product shows more than its first four images */
-const EXTRA = ['label-detail','tee-blue-street','spot-sweat','triangle-tee','circle-sweat-orange','tote-mono'];
+const EXTRA = ['label-detail','tee-blue-street','spot-sweat','triangle-tee','circle-sweat-orange'];
 ALL_PRODUCTS.forEach(p=>{ if(!p.images) return; if(/^(square|circle|triangle)-(tee|hoodie|tote|cap)-(white|grey|yellow|blue)$/.test(p.id)) return; const have=new Set(p.images); EXTRA.forEach(n=>{ if(p.images.length<6 && !have.has(I(n))) { p.images.push(I(n)); have.add(I(n)); } }); });
 /* Stock per size (placeholder): 0 = sold out, 1 to 3 = low stock */
 const STOCK = {'circle-tee':{XS:0,L:2},'triangle-tee':{XL:0,S:3},'circle-sweat':{XS:0,M:1},'logo-hoodie':{S:2},'square-tee':{XL:1}};
@@ -481,7 +480,7 @@ const views = {
     
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
     const LOOK = [['square-tee-white','square-tee','tee-white-square-front'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
-                  ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','tote-mono'],['circle-tee-blue','circle-tee','circle-tee-red']];
+                  ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','label-detail'],['circle-tee-blue','circle-tee','circle-tee-red']];
     const tile = ([img,id,alt,asProduct]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${asProduct?p.id:c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${asProduct?'Shop now':'Shop '+esc(c.name)}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(asProduct?p.name:c.name)}</span><span class="price">${asProduct?fmt(p.price):n+' '+(n===1?'style':'styles')}</span></span></span></a>`; };
     return `<section class="editorial" aria-label="Lookbook"><div class="herohead"><h1>Circle. Square.<br>Triangle.&nbsp;Repeat.</h1></div>
@@ -1119,7 +1118,7 @@ document.addEventListener('keydown', e => { if (e.key==='Escape' && !$('#mobilem
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (true) return; /* intro removed: the site loads straight into the page */
   const ov = document.createElement('div'); ov.className='intro'; ov.setAttribute('aria-hidden','true');
-  const pics = ['logo-hoodie','circle-tee-blue','tote-yellow','triangle-tee','circle-sweat-orange','square-tee-white','spot-sweat','circle-tee-red','tee-blue-street','circle-sweat-blue','label-detail','tote-mono'];
+  const pics = ['logo-hoodie','circle-tee-blue','tote-yellow','triangle-tee','circle-sweat-orange','square-tee-white','spot-sweat','circle-tee-red','tee-blue-street','circle-sweat-blue','label-detail'];
   const cols = ['#f08a1c','#2a9fd8','#d8f000','#000','#fff'];
   ov.innerHTML = `<div class="introstage">${pics.map(n=>`<img src="${I(n)}" alt="">`).join('')}</div><img class="introlog" src="logo.svg" alt="">`;
   document.body.appendChild(ov);
