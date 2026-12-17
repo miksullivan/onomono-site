@@ -1834,3 +1834,10 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .erow .look:nth-child(2):hover::after,.erow .look:nth-child(2):focus-visible::after{opacity:1}
 @media (hover:none){.erow .look:nth-child(2)::after{opacity:1}}
 @media(max-width:760px){.erow .look:nth-child(2)::after{left:var(--pad);top:20px;font-size:calc(26px - 1px);line-height:1.08}}
+/* About intro: large type matching .catbig, ONOMONO as plain text */
+.statement .inlogotxt{display:inline!important}
+.statement p{font:500 clamp(32px,4.4vw,76px)/1.04 var(--ff);letter-spacing:-.03em;text-wrap:pretty;text-transform:none}
+@media(max-width:760px){.statement p{font-size:32px;line-height:1.08}}
+.statement{display:block}
+.statement p{grid-column:auto;max-width:none;width:100%;font-size:clamp(32px,5.2vw,92px)}
+@media(max-width:760px){.statement p{font-size:32px}}
