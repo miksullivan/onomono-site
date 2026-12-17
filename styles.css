@@ -1836,7 +1836,3 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 @media(max-width:760px){.erow .look:nth-child(2)::after{left:var(--pad);top:20px;font-size:calc(26px - 1px);line-height:1.08}}
 /* Hero tiles: no hover zoom, so the gap above the model's hair stays identical in both photos */
 .erow .look:hover img,.erow .look:focus-visible img{transform:none}
-/* Hero headline + "View. T-Shirts" hover: same large type as the About intro */
-.herohead h1,.erow .look:nth-child(2)::after{font-size:clamp(32px,5.2vw,92px);font-weight:500;line-height:1.04;letter-spacing:-.03em}
-.herohead h1{max-width:none}
-@media(max-width:760px){.herohead h1,.erow .look:nth-child(2)::after{font-size:32px;line-height:1.08}}
