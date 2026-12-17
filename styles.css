@@ -70,7 +70,7 @@ select.sort:focus{outline:none;box-shadow:inset 0 0 0 1px var(--ink)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .swap{position:relative}
 .swap .ph+.ph{position:absolute;inset:0;opacity:0;transition:opacity .35s}
-.card:hover .swap .ph+.ph,.card:focus-visible .swap .ph+.ph,.look:hover .swap .ph+.ph,.look:focus-visible .swap .ph+.ph{opacity:1}
+@media(hover:hover) and (pointer:fine){.card:hover .swap .ph+.ph,.card:focus-visible .swap .ph+.ph,.look:hover .swap .ph+.ph,.look:focus-visible .swap .ph+.ph{opacity:1}}
 
 /* product wall (By Parra style: edge to edge, no gutters) */
 .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -135,13 +135,13 @@ select.sort:focus{outline:none;box-shadow:inset 0 0 0 1px var(--ink)}
 .erow .ph{aspect-ratio:1/1.04}
 .look{position:relative;display:block;overflow:hidden}
 .look img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.look:hover img{transform:scale(1.03)}
+@media(hover:hover) and (pointer:fine){.look:hover img{transform:scale(1.03)}}
 .lookinfo{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:16px;padding:var(--s4) var(--pad) 20px;color:#fff;background:linear-gradient(transparent,rgb(0 0 0 / .45));opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .lookinfo>span:first-child{display:grid;gap:2px;font-size:17px}
 .lookinfo .nm{font-size:18px}
 .lookinfo .nm{font-weight:500}
 .view{background:#fff;color:#000;font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;padding:12px 20px;border-radius:999px;white-space:nowrap}
-.look:hover .lookinfo,.look:focus-visible .lookinfo{opacity:1;transform:none}
+@media(hover:hover) and (pointer:fine){.look:hover .lookinfo,.look:focus-visible .lookinfo{opacity:1;transform:none}}
 @media (hover:none){.lookinfo{opacity:1;transform:none}}
 
 /* product page (after Patta: grey page, rounded image grid, white buy card) */
@@ -279,7 +279,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:2
 /* buttons: whole button fades to black on hover */
 .btn.ghost,.view{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
 .btn.ghost:hover,.btn.ghost:focus-visible{background-color:var(--ink);color:var(--bg)}
-.look:hover .view{background-color:#000;color:#fff}
+@media(hover:hover) and (pointer:fine){.look:hover .view{background-color:#000;color:#fff}}
 
 /* animated hover underline: draws in from the left */
 .cats a,.tl,.chip,.footgrid nav a,.crumb a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-size:0 1px;background-position:0 calc(100% - var(--ulb,11px));transition:background-size .3s cubic-bezier(.4,0,.2,1),color .2s}
@@ -335,7 +335,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:2
 
 /* Card name underline draws on hover of the card (image or name) */
 .card .meta .nm{justify-self:start;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-size:0 1px;background-position:0 100%;padding-bottom:2px;transition:background-size .3s cubic-bezier(.4,0,.2,1)}
-.card:hover .meta .nm,.card:focus-visible .meta .nm{background-size:100% 1px}
+@media(hover:hover) and (pointer:fine){.card:hover .meta .nm,.card:focus-visible .meta .nm{background-size:100% 1px}}
 .footbase>:last-child{text-align:right}
 @media (max-width:700px){.footbase{grid-template-columns:1fr;text-align:center}.footbase>:first-child{display:none}.footbase>:last-child{text-align:center}}
 /* Animated underlines for text buttons and tile labels */
@@ -506,14 +506,14 @@ body.inner .pdp{padding-top:var(--s1)}
 body.jpage .foot{margin-top:0}
 .post .pt{margin-top:12px;font-size:16px;font-weight:500;line-height:1.35;text-transform:none}
 .post .pt>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;text-decoration-color:transparent;transition:text-decoration-color .3s ease}
-.post:hover .pt>span,.post:focus-visible .pt>span{text-decoration-color:currentColor}
+@media(hover:hover) and (pointer:fine){.post:hover .pt>span,.post:focus-visible .pt>span{text-decoration-color:currentColor}}
 .post .pd{margin-top:4px}
 @media(min-width:1001px){.duo{grid-template-columns:repeat(3,minmax(0,1fr))}.duo .ph{aspect-ratio:3/4}}
 .jpost{position:relative;padding-bottom:0}
 .jpost .jtxt{padding-bottom:var(--s4);transition:background-color .3s ease,color .3s ease}
 .jmeta .dot{background:currentColor}
 .jtxt h2 a::after{content:"";position:absolute;inset:0}
-.jpost:hover .jtxt,.jpost:focus-within .jtxt{background:#000;color:#fff}
+@media(hover:hover) and (pointer:fine){.jpost:hover .jtxt,.jpost:focus-within .jtxt{background:#000;color:#fff}}
 .jpost{display:flex;flex-direction:column}.jpost .jtxt{flex:1}.jpost .jimg{flex:none}
 /* Header: boxed nav cells with full-height dividers */
 @media(min-width:761px){
@@ -570,7 +570,7 @@ body.copage .cobk{align-self:center;margin-left:var(--pad)}
 /* Slimmer header */
 :root{--hh:60px}
 @media(min-width:761px){.logo img{height:30px}}
-.pill{transition:background-color .25s ease,color .25s ease}.card:hover .pill,.card:focus-visible .pill{background:#000;color:#fff}
+.pill{transition:background-color .25s ease,color .25s ease}@media(hover:hover) and (pointer:fine){.card:hover .pill,.card:focus-visible .pill{background:#000;color:#fff}}
 /* Shop title bar: boxed like the header */
 .plpbar{display:grid;grid-template-columns:auto 1fr 260px;align-items:stretch;border-bottom:1px solid var(--ink);min-height:96px}
 .plpbar h1{align-self:center;padding:0 var(--pad);margin:0}
@@ -839,7 +839,7 @@ body.copage .sumwrap{display:none}
 @media(max-width:760px){body:not(.inner) .wall.one+.featstrip{padding-top:96px}.strip:has(.secr .link){align-items:last baseline}.secr{align-items:baseline}}
 /* Journal images grow on hover */
 .post .ph img,.jpost .jimg img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.post:hover .ph img,.post:focus-visible .ph img,.jpost:hover .jimg img{transform:scale(1.05)}
+@media(hover:hover) and (pointer:fine){.post:hover .ph img,.post:focus-visible .ph img,.jpost:hover .jimg img{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.post .ph img,.jpost .jimg img{transform:none!important}}
 .strip .link{padding:0 0 3px;background-position:0 100%}
 /* Mobile header: boxed cells like desktop */
@@ -1090,7 +1090,7 @@ body.jpage .ticker{margin-top:0}
 /* Card shape: pops in and turns on hover */
 .card .swap{position:relative}
 .card .shp{position:absolute;right:12px;top:12px;width:18px;height:18px;fill:#fff;z-index:2;opacity:0;transform:scale(.4) rotate(-90deg);transition:opacity .3s ease,transform .5s cubic-bezier(.2,.7,.2,1);pointer-events:none;filter:drop-shadow(0 1px 6px rgb(0 0 0 / .25))}
-.card:hover .shp,.card:focus-visible .shp{opacity:1;transform:none}
+@media(hover:hover) and (pointer:fine){.card:hover .shp,.card:focus-visible .shp{opacity:1;transform:none}}
 /* Intro */
 .intro{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;align-content:center;gap:28px;cursor:pointer;transition:opacity .45s ease}
 .intro.out{opacity:0;pointer-events:none}
@@ -1458,7 +1458,7 @@ html.lbon,html.lbon body{overflow:hidden}
 .nr .nrm+.nrm{border-left:1px solid var(--ink)}
 .nr .nrm .ph{aspect-ratio:1;overflow:hidden}
 .nr .nrm img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
-.nr .nrm:hover img{transform:scale(1.03)}
+@media(hover:hover) and (pointer:fine){.nr .nrm:hover img{transform:scale(1.03)}}
 .nr .nrcap{padding:12px var(--pad);font:500 14px/1.2 var(--ff);text-transform:uppercase;letter-spacing:.03em;border-top:1px solid var(--ink)}
 .nr .nrfacts,.nr .nrbody,.nr .nrtopics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--pad);padding:var(--s3) var(--pad);border-top:1px solid var(--ink)}
 .nr .nrlabel{margin:0;font:500 14px/1.2 var(--ff);text-transform:uppercase;letter-spacing:.03em}
@@ -1524,7 +1524,7 @@ body.artpage.menuon .top{filter:none}
 .nr .nrg{display:grid;gap:var(--s3);color:inherit}
 .nr .nrg .ph{overflow:hidden;display:block}
 .nr .nrg img:not(.nrlogo){width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
-.nr .nrg:hover img:not(.nrlogo){transform:scale(1.03)}
+@media(hover:hover) and (pointer:fine){.nr .nrg:hover img:not(.nrlogo){transform:scale(1.03)}}
 .nr .nrg0 .ph{aspect-ratio:4/3}
 .nr .nrg1 .ph{aspect-ratio:3/4}
 .nr .nrg2 .ph{aspect-ratio:3/4.4}
@@ -1545,7 +1545,7 @@ body.artpage.menuon .top{filter:none}
 .nrcard{display:grid;gap:8px;color:inherit;text-decoration:none}
 .nrcard .ph{aspect-ratio:4/3;overflow:hidden;display:block;margin-bottom:6px}
 .nrcard img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
-.nrcard:hover img{transform:scale(1.03)}
+@media(hover:hover) and (pointer:fine){.nrcard:hover img{transform:scale(1.03)}}
 .nrcat{font-size:13px;color:var(--mute)}
 .nrct{font:500 clamp(17px,1.4vw,22px)/1.2 var(--ff)}
 #view>.article.nr+.strip{padding-top:var(--s4)}
@@ -1604,7 +1604,7 @@ body.artpage.menuon .top{filter:none}
 /* Featured tiles: image zoom + black "Shop ..." bar on hover (desktop) */
 .duo .tile{overflow:hidden}
 .duo .tile .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.duo .tile:hover .ph img,.duo .tile:focus-visible .ph img{transform:scale(1.05)}
+@media(hover:hover) and (pointer:fine){.duo .tile:hover .ph img,.duo .tile:focus-visible .ph img{transform:scale(1.05)}}
 @media(hover:hover) and (pointer:fine) and (min-width:761px){
   .duo .go,.duo .tile.dark .go{left:0;right:0;bottom:0;z-index:3;padding:18px 16px;text-align:center;background:var(--ink);color:var(--bg);text-shadow:none;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;line-height:1;transform:translateY(101%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
   .duo .tile:hover .go,.duo .tile:focus-visible .go{transform:none;background-size:auto}
@@ -1626,11 +1626,11 @@ body.artpage.menuon .top{filter:none}
 .jacard[hidden]{display:none}
 .jacard .ph{display:block;aspect-ratio:4/5;overflow:hidden}
 .jacard img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.jacard:hover img,.jacard:focus-visible img{transform:scale(1.05)}
+@media(hover:hover) and (pointer:fine){.jacard:hover img,.jacard:focus-visible img{transform:scale(1.05)}}
 .jameta{display:flex;justify-content:space-between;gap:12px;font:500 13px/1 var(--ff);text-transform:uppercase;letter-spacing:.03em;color:var(--mute);margin-top:4px}
 .jameta span:first-child{color:var(--ink)}
 .jatitle{font:500 clamp(20px,1.7vw,26px)/1.15 var(--ff);max-width:26ch;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;text-decoration-color:transparent;transition:text-decoration-color .3s ease;justify-self:start}
-.jacard:hover .jatitle{text-decoration-color:currentColor}
+@media(hover:hover) and (pointer:fine){.jacard:hover .jatitle{text-decoration-color:currentColor}}
 .jaex{font-size:16px;line-height:1.5;color:#555;max-width:60ch}
 .jagrid:not(.filtered) .jafeat{grid-column:span 2}
 .jagrid:not(.filtered) .jafeat .ph{aspect-ratio:auto;height:auto}
