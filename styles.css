@@ -1829,6 +1829,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .nrhero img[src*="tote-grey-circle-front"]{object-position:50% 68%}
 /* Journal "Print studio": portrait photo, keep the squeegee and red circle in frame in wide (16:9) and square crops */
 img[src*="print-studio-red-circle"]{object-position:50% 63%}
+/* Journal "Heavyweight tees": portrait stack on a shelf, keep the black square and red circle layers in frame in wide (16:9) crops */
+img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 /* Featured category tiles: labels sit on light studio backgrounds, so black with no shadow */
 .duo .tile.dark .cap{color:#000;text-shadow:none}
 /* Hero: right-hand tile shows "View" on hover, same type as the headline on the left */

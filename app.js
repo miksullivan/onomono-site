@@ -217,7 +217,7 @@ const POSTS = [
          'By day nine it had been on two buses, a train, a bike handlebar and the floor of a busy bar. The only damage was a small coffee mark that came out with cold water.',
          'Ten days later it is a little softer, a little grubbier and exactly as square as when it left us. That is the whole test, really.',
          'A bag should get better the more you use it.']},
-  {id:'journal-heavyweight', cat:'Making', head:'Heavyweight', date:'1st October', img:'tee-white-square-front', title:'Why we only make heavyweight tees',
+  {id:'journal-heavyweight', cat:'Making', head:'Heavyweight', date:'1st October', img:'heavyweight-tee-stack', title:'Why we only make heavyweight tees',
    body:['A good T-shirt should hold its shape on the hanger and on you. That is why every ONOMONO tee is cut from 220gsm organic cotton jersey.',
          'Most everyday tees sit somewhere around 150gsm. They feel soft in the shop and tired after a dozen washes, twisting at the seams and thinning at the collar.',
          'Heavier fabric drapes better, takes a print more cleanly and lasts longer between replacements. It costs more to make, and we think it is the most honest way to make a basic.',
