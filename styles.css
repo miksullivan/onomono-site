@@ -1838,3 +1838,6 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .statement .inlogotxt{display:inline!important}
 .statement p{font:500 clamp(32px,4.4vw,76px)/1.04 var(--ff);letter-spacing:-.03em;text-wrap:pretty;text-transform:none}
 @media(max-width:760px){.statement p{font-size:32px;line-height:1.08}}
+.statement{display:block}
+.statement p{grid-column:auto;max-width:none;width:100%;font-size:clamp(32px,5.2vw,92px)}
+@media(max-width:760px){.statement p{font-size:32px}}
