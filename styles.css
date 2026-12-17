@@ -1863,7 +1863,7 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 /* Journal "Tote season": street cover is portrait, keep the bag and circle in the wide crop */
 .nrhero img[src*="tote-season-street"]{object-position:50% 56%}
 
-/* Journal card titles: full card width, ~30% bigger (25px -> 32px mobile, 35px -> 46px at 1440) */
-.posts .post .pt{max-width:none;width:100%;padding-left:8px;padding-right:8px;font-size:32px;line-height:1.1}
+/* Journal card titles: full card width, ~30% bigger (desktop 35px -> 46px at 1440; mobile stays 25px) */
+.posts .post .pt{max-width:none;width:100%;padding-left:8px;padding-right:8px;font-size:25px;line-height:1.15}
 @media(min-width:761px){.posts .post .pt{font-size:clamp(31px,3.2vw,46px);line-height:1.08}}
 @media(max-width:760px){section.posts:not(.all) .post .pt{max-width:none}}
