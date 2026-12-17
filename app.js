@@ -575,13 +575,13 @@ const views = {
         <p class="pbdesc">${esc(p.desc)}</p>
         <div class="pbopt"><p class="pblbl">Colour: <span id="colname">${esc(cws?cws[0][0]:p.colour)}</span></p>
           ${cws ? `<div class="swatches" role="radiogroup" aria-label="Colour">${cws.map(([nm,img],k)=>`<button type="button" class="swatch" role="radio" aria-checked="${k===0}" aria-label="${esc(nm)}" data-cw="${k}"><span class="ph"><img src="${I(img)}" alt=""></span></button>`).join('')}</div>` :(p.images ? `<div class="swatches" aria-label="Colour"><span class="swatch" aria-checked="true"><span class="ph"><img src="${p.images[0]}" alt=""></span></span></div>` : '')}</div>
-        <fieldset class="sizes"><legend>Size${one?'':': select'}</legend>${one?'':'<a class="link pbsg pbsgm" href="#sizes">Size guide</a>'}
+        <fieldset class="sizes"><legend>Size${one?'':': select'}</legend>${one?'':'<a class="link pbsg pbsgm" href="#sizes" aria-controls="szfit">Size guide</a>'}
           ${p.sizes.map((z,i)=>{ const so=stockOf(p.id,z)===0; return `<input type="radio" name="size" id="sz${i}" value="${esc(z)}" ${one&&!so?'checked':''} ${so?'disabled':''}><label for="sz${i}" class="${so?'so':''}">${esc(z)}${so?'<span class="sr"> (sold out)</span>':''}</label>`; }).join('')}
         </fieldset>
         <p class="stockmsg" id="stockmsg" aria-live="polite"></p>
         ${soldOut.length ? `<div class="notify"><button type="button" class="link" id="notifybtn" aria-expanded="false" aria-controls="notifybox">Size sold out? Notify me</button>
           <div class="notifybox" id="notifybox" hidden><label class="sr" for="notifyemail">Email address</label><input id="notifyemail" type="email" placeholder="Email address" autocomplete="email"><select id="notifysize" aria-label="Size">${soldOut.map(z=>`<option>${esc(z)}</option>`).join('')}</select><button type="button" class="btn" id="notifygo">Notify me</button><p class="mute" id="notifymsg" role="status"></p></div></div>` : ''}
-        ${one?'':'<a class="link pbsg" href="#sizes">Size guide</a>'}
+        ${one?'':'<a class="link pbsg" href="#sizes" aria-controls="szfit">Size guide</a>'}
         <button class="btn wide ${one?'':'off'}" type="submit" id="addbtn">${one?'Add to bag':'Select a size'}</button>
         <p class="pbnote">In stock. Ships in 1 to 2 working days. Free returns within 30 days.</p>
       </form>
@@ -615,7 +615,7 @@ const views = {
       <div class="acc">
         <details open><summary>Shipping and returns</summary><div class="in">${shipText}</div></details>
         <details><summary>Details</summary><div class="in">${tabContent(p,'details')}</div></details>
-        <details><summary>Size and fit</summary><div class="in"><p>${esc(p.fit)}</p>${sizeTable}</div></details>
+        <details id="szfit"><summary>Size and fit</summary><div class="in"><p>${esc(p.fit)}</p>${sizeTable}</div></details>
       </div>
     </div>
       </div>
@@ -631,7 +631,7 @@ const views = {
           <div class="notifybox" id="notifybox" hidden><label class="sr" for="notifyemail">Email address</label><input id="notifyemail" type="email" placeholder="Email address" autocomplete="email"><select id="notifysize" aria-label="Size">${soldOut.map(z=>`<option>${esc(z)}</option>`).join('')}</select><button type="button" class="btn" id="notifygo">Notify me</button><p class="mute" id="notifymsg" role="status"></p></div></div>` : ''}
         <p class="fit">${esc(p.fit)}</p>
         <div class="buy"><button class="btn wide ${one?'':'off'}" type="submit" id="addbtn">${one?'Add to bag':'Select a size'}</button>
-          <a class="btn ghost wide" href="#sizes">Size guide</a></div>
+          <a class="btn ghost wide" href="#sizes" aria-controls="szfit">Size guide</a></div>
         <ul class="perks">
           <li>${tick}Free UK shipping on orders over ${fmt(FREE_SHIP_OVER)}</li>
           <li>${tick}Free returns within 30 days</li>
@@ -1019,16 +1019,17 @@ document.addEventListener('submit', async e => {
   e.target.hidden = true; msg.textContent = "You're on the list. We'll email you when they land.";
 });
 
-/* Size guide opens in a small pop-up on product pages so shoppers stay put */
-const sg = $('#sizeguide');
+/* On product pages the Size guide link scrolls to the Size and fit section and opens it (standalone page stays in the footer) */
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href="#sizes"]');
-  if (a && a.closest('.pdp') && sg && sg.showModal) { e.preventDefault(); $('#sgbody').innerHTML = sizeTable; sg.showModal(); }
+  const d = a && a.closest('.pdp, .pdpb') && $('#szfit');
+  if (!d) return;
+  e.preventDefault();
+  d.open = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  const sum = d.querySelector('summary'); if (sum) sum.focus({ preventScroll: true });
 });
-if (sg) {
-  $('#sgclose').addEventListener('click', () => sg.close());
-  sg.addEventListener('click', e => { if (e.target===sg) sg.close(); });
-}
 
 /* New in row arrows */
 document.addEventListener('click', e => {
