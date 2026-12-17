@@ -1827,6 +1827,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .card .swap .ph img{transform:none!important}
 /* Journal "Tote season": worn tote shot is portrait-ish, keep the bag in frame in wide crops */
 .nrhero img[src*="tote-grey-circle-front"]{object-position:50% 68%}
+/* Journal "Print studio": portrait photo, keep the squeegee and red circle in frame in wide (16:9) and square crops */
+img[src*="print-studio-red-circle"]{object-position:50% 63%}
 /* Featured category tiles: labels sit on light studio backgrounds, so black with no shadow */
 .duo .tile.dark .cap{color:#000;text-shadow:none}
 /* Hero: right-hand tile shows "View" on hover, same type as the headline on the left */

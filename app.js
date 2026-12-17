@@ -191,7 +191,7 @@ bag.addEventListener('click', e => {
 
 /* ================= Journal ================= */
 const POSTS = [
-  {id:'journal-print-studio', cat:'Studio', head:'The print studio', date:'27th November', img:'hoodie-grey-circle-front', title:'Inside the print studio: how a circle gets made',
+  {id:'journal-print-studio', cat:'Studio', head:'The print studio', date:'27th November', img:'print-studio-red-circle', title:'Inside the print studio: how a circle gets made',
    body:['Every ONOMONO circle starts as a single screen, a bucket of ink and a lot of patience. We spent a morning with our printers to see how the Circle Hoodie comes together.',
          'The studio sits at the end of a quiet yard, two rooms and a drying rack that runs the length of the back wall. By eight the lights are on, the radio is low and the first screens are already leaning against the sink, still wet from the night before.',
          'Everything begins with the artwork. The circle is drawn once, at full size, and never redrawn. That single file has been burned onto every screen we have made since the first run, which is why the shape on a sweat from three years ago matches the one on a sweat from last week to the millimetre.',
