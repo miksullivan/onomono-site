@@ -1868,3 +1868,14 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 @media(min-width:761px){.posts .post .pt{font-size:clamp(31px,3.2vw,46px);line-height:1.08}}
 @media(max-width:760px){section.posts:not(.all) .post .pt{max-width:none}}
 #szfit.pbsec{scroll-margin-top:0}
+/* Size guide link: even 1px underline sitting just under the text (was striking through it on hover) */
+.pdpb .sizes .pbsgm{padding:0 0 3px;line-height:1;background-position:0 100%;background-size:100% 1px}
+.pdpb .sizes .pbsgm:hover,.pdpb .sizes .pbsgm:focus-visible{background-size:0 1px}
+/* Order confirmation: long emails/numbers wrap instead of widening the page */
+.done,.mailbody{overflow-wrap:anywhere;min-width:0}
+/* Narrow phones: header tools were wider than the viewport (Bag button spilled off-screen, causing sideways scroll) */
+@media(max-width:400px){
+  .top .tools .cell>.tl{min-width:0;padding:0 11px}
+  body.greypage .top .tools .hamcell>.tl,.top .tools .hamcell>.tl{padding:0 12px}
+}
+@media(max-width:340px){.top .logo{max-width:104px}.top .logo img{width:100%;height:auto}.top .tools .cell>.tl{padding:0 8px}}
