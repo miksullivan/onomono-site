@@ -937,7 +937,9 @@ body.inner .pdp{padding-top:0;column-gap:0;align-items:stretch}
 /* Order email mock */
 .mailwrap{padding:0 var(--pad) var(--s4);max-width:640px}
 .mailwrap .lbl{margin:0 0 12px}
-.mail{border:var(--rule);background:#fafafa}
+.mail{color-scheme:light;color:#000;border:var(--rule);background:#fafafa}
+.mail .mute{color:#595959}
+.mail .maillogo{filter:none!important}
 .mailhead{display:grid;gap:2px;padding:12px 16px;border-bottom:var(--rule);font-size:13px}
 .mailbody{background:#fff;margin:var(--s1);padding:28px;display:grid;gap:16px}
 .maillogo{width:140px;height:auto}
