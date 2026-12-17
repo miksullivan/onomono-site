@@ -1852,3 +1852,6 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 }
 .midsub .mob{display:none}
 @media(max-width:760px){.midsub .dsk{display:none}.midsub .mob{display:inline}}
+/* Header cells: the black wipe (hover / tap / focus) always flips the label to white, incl. touch where hover isn't "hover:hover" */
+.top .cell:hover>*,.top .cell:has(>:focus-visible)>*,.top .tools .cell:active>*{color:var(--bg)!important}
+.top.over .cell:hover>*,.top.over .cell:has(>:focus-visible)>*{color:var(--bg)!important}
