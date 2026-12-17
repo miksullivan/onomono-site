@@ -1843,3 +1843,12 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .statement{display:block}
 .statement p{grid-column:auto;max-width:none;width:100%;font-size:clamp(32px,5.2vw,92px)}
 @media(max-width:760px){.statement p{font-size:32px}}
+/* Mobile: About text matches the big category row (40px), tile labels black, tighter newsletter block */
+@media(max-width:760px){
+.statement p{font-size:40px;line-height:1.05}
+.duo .tile.dark .cap,.duo .tile.dark .go{color:#000;text-shadow:none}
+.midnews{padding-top:20px;padding-bottom:21px}
+.midnews .lbl{margin-bottom:8px}
+}
+.midsub .mob{display:none}
+@media(max-width:760px){.midsub .dsk{display:none}.midsub .mob{display:inline}}
