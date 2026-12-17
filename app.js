@@ -204,7 +204,7 @@ const POSTS = [
          'Finally everything is folded by the same two people who printed it. It is a small thing, but it means the people who know each piece best are the last to touch it before it leaves.',
          'It is slower than a machine line, and it is the reason the print still looks right after fifty washes. A run of a hundred sweats takes most of a week. We think that is about the right speed.',
          'We could print faster, but the circle is the whole point, so we would rather print it properly.']},
-  {id:'journal-tote-season', cat:'Stories', head:'Tote season', date:'6th November', img:'tote-blue-circle-front', title:'Tote season: ten days, one bag, one city',
+  {id:'journal-tote-season', cat:'Stories', head:'Tote season', date:'6th November', img:'tote-season-street', inline:['tote-season-cafe','tote-season-bike'], title:'Tote season: ten days, one bag, one city',
    body:['We gave a Yellow Tote to a friend of the studio and asked them to carry nothing else for ten days. Groceries, laptops, a wet towel, one very heavy record haul.',
          'The rules were simple. No backpack, no carrier bags, no handing things to someone else to hold. If it needed carrying, it went in the tote.',
          'Day one was easy: a laptop, a charger, a paperback and lunch. The bag barely noticed. By day two it had picked up a gym kit, and by day three a pair of trainers that were not going to fit anywhere else.',
@@ -524,7 +524,7 @@ const views = {
     const pics = pid => { const pr = byId(pid); if (!pr || !pr.images) return ''; const im = [];
       [...pr.images, ...pool].forEach(src=>{ if (im.length<2 && !used.has(src)) { im.push(src); used.add(src); } });
       return `<div class="artpics n${im.length}">${im.map(src=>`<a class="ph" href="#${pr.id}"><img src="${esc(src)}" alt="${esc(pr.name)}" loading="lazy"></a>`).join('')}</div>`; };
-    const strip = (() => { const out=[]; secs.forEach(([h,,pid])=>{ const pr=byId(pid); if(!pr||!pr.images) return; const src=[...pr.images,...pool].find(z=>!used.has(z)); if(src && out.length<3){ used.add(src); out.push([src, (pr.images||[]).includes(src) ? pr : (PRODUCTS.find(q=>(q.images||[]).includes(src))||pr)]); } }); return out; })();
+    const strip = x.inline ? x.inline.map(n=>[I(n), byId('circle-tote-blue')]) : (() => { const out=[]; secs.forEach(([h,,pid])=>{ const pr=byId(pid); if(!pr||!pr.images) return; const src=[...pr.images,...pool].find(z=>!used.has(z)); if(src && out.length<3){ used.add(src); out.push([src, (pr.images||[]).includes(src) ? pr : (PRODUCTS.find(q=>(q.images||[]).includes(src))||pr)]); } }); return out; })();
     const quote = x.body.length>2 ? x.body[x.body.length-1] : '';
     const paras = x.body.slice(0, quote ? -1 : undefined);
     const topics = [[x.cat,'#journal'], ...[...new Set(secs.map(z=>z[2]))].map(byId).filter(Boolean).map(pr=>[pr.name,'#'+pr.id])];

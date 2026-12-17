@@ -1855,3 +1855,6 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 /* Header cells: the black wipe (hover / tap / focus) always flips the label to white, incl. touch where hover isn't "hover:hover" */
 .top .cell:hover>*,.top .cell:has(>:focus-visible)>*,.top .tools .cell:active>*{color:var(--bg)!important}
 .top.over .cell:hover>*,.top.over .cell:has(>:focus-visible)>*{color:var(--bg)!important}
+
+/* Journal "Tote season": street cover is portrait, keep the bag and circle in the wide crop */
+.nrhero img[src*="tote-season-street"]{object-position:50% 56%}
