@@ -486,10 +486,10 @@ const views = {
     </section>
     ${catBig()}
     <div class="strip"><h2>New in</h2><span class="secr"><span class="count">13 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
-    <section class="wall one studio">${[...PRODUCTS.slice(0,12), byId('circle-cap-grey')].map(card).join('')}</section>
+    <section class="wall one studio">${['square-tee-white','circle-hoodie-grey','circle-tote-blue','triangle-tee-yellow','square-hoodie-white','circle-tote-grey','circle-tee-blue','triangle-hoodie-yellow','square-tote-white','circle-tee-grey','circle-hoodie-blue','triangle-tote-yellow','circle-cap-grey'].map(byId).map(card).join('')}</section>
     <div class="strip featstrip"><h2>Featured</h2></div>
     <section class="duo">
-      ${CATEGORIES.map((c,i)=>{const src=[I('square-tee-white'),I('hoodie-yellow-triangle-front'),I('tote-grey-circle-front')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
+      ${CATEGORIES.map((c,i)=>{const src=[I('tee-blue-circle-front'),I('hoodie-yellow-triangle-front'),I('tote-grey-circle-front')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
     </section>
     <section class="midnews"><div class="midl"><p class="lbl">Newsletter</p><h2>Take 10% off your first order.</h2></div>
       <div class="midr"><p class="midsub">Join the list for new drops, restocks and stories from the studio.</p>
