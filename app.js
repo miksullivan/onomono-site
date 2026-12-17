@@ -492,7 +492,7 @@ const views = {
       ${CATEGORIES.map((c,i)=>{const src=[I('tee-blue-circle-front'),I('hoodie-yellow-triangle-front'),I('tote-grey-circle-front')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
     </section>
     <section class="midnews"><div class="midl"><p class="lbl">Newsletter</p><h2>Take 10% off your first order.</h2></div>
-      <div class="midr"><p class="midsub">Join the list for new drops, restocks and stories from the studio.</p>
+      <div class="midr"><p class="midsub"><span class="dsk">Join the list for new drops, restocks and stories from the studio.</span><span class="mob">Join the list for new drops and stories from the brand.</span></p>
       <form class="newsform" id="midform" novalidate><label class="sr" for="midemail">Email address</label><input id="midemail" type="email" placeholder="Email address" autocomplete="email" required><button type="submit" class="btn">Sign up</button></form>
       <p class="midmsg" id="midmsg" role="status"></p></div></section>
     <section class="statement"><p>Designed in the UK. Made to last. We make bold, graphic garments built to be worn hard.</p></section>

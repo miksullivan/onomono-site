@@ -1850,3 +1850,5 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .midnews{padding-top:20px;padding-bottom:21px}
 .midnews .lbl{margin-bottom:8px}
 }
+.midsub .mob{display:none}
+@media(max-width:760px){.midsub .dsk{display:none}.midsub .mob{display:inline}}
