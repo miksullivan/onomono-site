@@ -1834,3 +1834,5 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .erow .look:nth-child(2):hover::after,.erow .look:nth-child(2):focus-visible::after{opacity:1}
 @media (hover:none){.erow .look:nth-child(2)::after{opacity:1}}
 @media(max-width:760px){.erow .look:nth-child(2)::after{left:var(--pad);top:20px;font-size:calc(26px - 1px);line-height:1.08}}
+/* Hero tiles: no hover zoom, so the gap above the model's hair stays identical in both photos */
+.erow .look:hover img,.erow .look:focus-visible img{transform:none}
