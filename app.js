@@ -81,11 +81,9 @@ const ALL_PRODUCTS = [
   {id:'logo-socks',     name:'Logo Socks',        cat:'accessories', price:15, tag:'',           colour:'White / Black',    tone:'#eeeeee', shape:'square',  sizes:['One size'], images:[I('label-detail'),I('square-tee-white'),I('circle-tee-red')]}
 ].map(p=>({...p, ...COPY[p.id]}));
 /* Older placeholder products replaced by the studio tees and hoodies. They stay routable (journal articles link to them) but are hidden from every listing. */
-const ARCHIVED = new Set(['circle-tee','square-tee','triangle-tee','circle-sweat','logo-hoodie','logo-tote','logo-cap']);
+const ARCHIVED = new Set(['circle-tee','square-tee','triangle-tee','circle-sweat','logo-hoodie','logo-tote','logo-cap','circle-beanie','logo-socks']);
 const PRODUCTS = ALL_PRODUCTS.filter(p=>!ARCHIVED.has(p.id));
-/* The main Shop page shows only the studio range; the older accessories stay on the Accessories page. */
-const OLDER_ACC = new Set(['circle-beanie','logo-socks']);
-const SHOP_PRODUCTS = PRODUCTS.filter(p=>!OLDER_ACC.has(p.id));
+const SHOP_PRODUCTS = PRODUCTS;
 /* Colourways (swatches switch the main image and colour label) */
 const COLOURS = {
   'circle-tee':  [['Charcoal / Blue','circle-tee-blue'],['Charcoal / Red','circle-tee-red']],
