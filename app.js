@@ -35,6 +35,13 @@ const COPY = {
 const TOTE = {material:'100% cotton canvas, 340gsm', madeIn:'Portugal', fit:'One size. 38cm wide, 42cm tall, 10cm gusset. Handles have a 30cm drop.'};
 const CAP = {material:'100% organic cotton twill', madeIn:'Portugal', fit:'One size. Six-panel, unstructured crown with a curved peak and an adjustable strap at the back.'};
 const HOODIE = {material:'100% organic cotton, 480gsm brushed-back fleece', madeIn:'Portugal', fit:'Boxy, oversized fit with dropped shoulders. True to size, size down for a regular fit. Model is 5ft 9in and wears size M.'};
+const SWEAT = {material:'100% organic cotton, 400gsm brushed-back fleece', madeIn:'Portugal', fit:'Relaxed, slightly boxy fit with dropped shoulders and ribbed cuffs and hem. True to size, size down for a closer fit. Model is 5ft 9in and wears size M.'};
+Object.assign(COPY, {
+  'square-sweatshirt-white': {...SWEAT, desc:'A clean white crewneck with a crisp black Square printed large across the chest. Heavyweight brushed-back fleece with ribbed cuffs and hem that keep their shape wash after wash.'},
+  'circle-sweatshirt-grey': {...SWEAT, desc:'A grey marl crewneck carrying one bold red Circle, screen printed by hand in thick, flat ink. Heavyweight brushed-back fleece with ribbed cuffs and hem that keep their shape wash after wash.'},
+  'triangle-sweatshirt-yellow': {...SWEAT, desc:'A warm yellow crewneck with a sharp navy Triangle, printed in flat, opaque ink. Heavyweight brushed-back fleece with ribbed cuffs and hem that keep their shape wash after wash.'},
+  'circle-sweatshirt-blue': {...SWEAT, desc:'A saturated blue crewneck with a big white Circle printed across the chest. Heavyweight brushed-back fleece with ribbed cuffs and hem that keep their shape wash after wash.'}
+});
 Object.assign(COPY, {
   'square-tote-white': {...TOTE, desc:'A white canvas tote with a crisp black Square screen printed on the front. Heavy cotton canvas with long handles that sit comfortably on the shoulder and a flat base that takes a laptop with room to spare.'},
   'circle-tote-grey': {...TOTE, desc:'A grey canvas tote carrying one bold red Circle, screen printed by hand in thick, flat ink. Heavy cotton canvas with long handles that sit comfortably on the shoulder and a flat base that takes a laptop with room to spare.'},
@@ -59,9 +66,13 @@ const ALL_PRODUCTS = [
   {id:'triangle-tee-yellow', name:'Triangle Tee Yellow', cat:'t-shirts', price:45, tag:'New', colour:'Yellow / Navy', tone:'#f0b82a', shape:'tri', sizes:CLOTHING, images:[I('tee-yellow-triangle-front'),I('tee-yellow-triangle-side-left'),I('tee-yellow-triangle-side-right'),I('tee-yellow-triangle-back')]},
   {id:'circle-tee-blue', name:'Circle Tee Blue', cat:'t-shirts', price:45, tag:'New', colour:'Blue / White', tone:'#1f3fc4', shape:'circle', sizes:CLOTHING, images:[I('tee-blue-circle-front'),I('tee-blue-circle-side-left'),I('tee-blue-circle-side-right'),I('tee-blue-circle-back')]},
   {id:'square-hoodie-white', name:'Square Hoodie White', cat:'sweats', price:110, tag:'New', colour:'White / Black', tone:'#f2f2f2', shape:'square', sizes:CLOTHING, images:[I('hoodie-white-square-front'),I('hoodie-white-square-side-left'),I('hoodie-white-square-side-right'),I('hoodie-white-square-back')]},
-  {id:'circle-hoodie-grey', name:'Circle Hoodie Grey', cat:'sweats', price:110, tag:'New', colour:'Grey / Red', tone:'#9a9a9a', shape:'circle', sizes:CLOTHING, images:[I('hoodie-grey-circle-front'),I('hoodie-grey-circle-side-left'),I('hoodie-grey-circle-side-right'),I('hoodie-grey-circle-back')]},
+  {id:'circle-sweatshirt-grey', name:'Circle Sweatshirt Grey', cat:'sweats', price:95, tag:'New', colour:'Grey / Red', tone:'#9a9a9a', shape:'circle', sizes:CLOTHING, images:[I('sweat-grey-circle-front'),I('sweat-grey-circle-threeq'),I('sweat-grey-circle-side'),I('sweat-grey-circle-back')]},
   {id:'triangle-hoodie-yellow', name:'Triangle Hoodie Yellow', cat:'sweats', price:110, tag:'New', colour:'Yellow / Navy', tone:'#f0b82a', shape:'tri', sizes:CLOTHING, images:[I('hoodie-yellow-triangle-front'),I('hoodie-yellow-triangle-side-left'),I('hoodie-yellow-triangle-side-right'),I('hoodie-yellow-triangle-back')]},
+  {id:'circle-sweatshirt-blue', name:'Circle Sweatshirt Blue', cat:'sweats', price:95, tag:'New', colour:'Blue / White', tone:'#1f3fc4', shape:'circle', sizes:CLOTHING, images:[I('sweat-blue-circle-front'),I('sweat-blue-circle-threeq'),I('sweat-blue-circle-side'),I('sweat-blue-circle-back')]},
+  {id:'circle-hoodie-grey', name:'Circle Hoodie Grey', cat:'sweats', price:110, tag:'New', colour:'Grey / Red', tone:'#9a9a9a', shape:'circle', sizes:CLOTHING, images:[I('hoodie-grey-circle-front'),I('hoodie-grey-circle-side-left'),I('hoodie-grey-circle-side-right'),I('hoodie-grey-circle-back')]},
+  {id:'triangle-sweatshirt-yellow', name:'Triangle Sweatshirt Yellow', cat:'sweats', price:95, tag:'New', colour:'Yellow / Navy', tone:'#f0b82a', shape:'tri', sizes:CLOTHING, images:[I('sweat-yellow-triangle-front'),I('sweat-yellow-triangle-threeq'),I('sweat-yellow-triangle-side'),I('sweat-yellow-triangle-back')]},
   {id:'circle-hoodie-blue', name:'Circle Hoodie Blue', cat:'sweats', price:110, tag:'New', colour:'Blue / White', tone:'#1f3fc4', shape:'circle', sizes:CLOTHING, images:[I('hoodie-blue-circle-front'),I('hoodie-blue-circle-side-left'),I('hoodie-blue-circle-side-right'),I('hoodie-blue-circle-back')]},
+  {id:'square-sweatshirt-white', name:'Square Sweatshirt White', cat:'sweats', price:95, tag:'New', colour:'White / Black', tone:'#f2f2f2', shape:'square', sizes:CLOTHING, images:[I('sweat-white-square-front'),I('sweat-white-square-threeq'),I('sweat-white-square-side'),I('sweat-white-square-back')]},
   {id:'square-tote-white', name:'Square Tote White', cat:'accessories', price:30, tag:'New', colour:'White / Black', tone:'#f2f2f2', shape:'square', sizes:['One size'], images:[I('tote-white-square-front'),I('tote-white-square-flat'),I('tote-white-square-detail'),I('tote-white-square-opposite'),I('tote-white-square-back')]},
   {id:'circle-tote-grey', name:'Circle Tote Grey', cat:'accessories', price:30, tag:'New', colour:'Grey / Red', tone:'#9a9a9a', shape:'circle', sizes:['One size'], images:[I('tote-grey-circle-front'),I('tote-grey-circle-flat'),I('tote-grey-circle-detail'),I('tote-grey-circle-opposite'),I('tote-grey-circle-back')]},
   {id:'triangle-tote-yellow', name:'Triangle Tote Yellow', cat:'accessories', price:30, tag:'New', colour:'Yellow / Navy', tone:'#f0b82a', shape:'tri', sizes:['One size'], images:[I('tote-yellow-triangle-front'),I('tote-yellow-triangle-flat'),I('tote-yellow-triangle-detail'),I('tote-yellow-triangle-opposite'),I('tote-yellow-triangle-back')]},
@@ -91,7 +102,7 @@ const COLOURS = {
 };
 /* Extra gallery shots so each product shows more than its first four images */
 const EXTRA = ['label-detail','tee-blue-street','spot-sweat','triangle-tee','circle-sweat-orange'];
-ALL_PRODUCTS.forEach(p=>{ if(!p.images) return; if(/^(square|circle|triangle)-(tee|hoodie|tote|cap)-(white|grey|yellow|blue)$/.test(p.id)) return; const have=new Set(p.images); EXTRA.forEach(n=>{ if(p.images.length<6 && !have.has(I(n))) { p.images.push(I(n)); have.add(I(n)); } }); });
+ALL_PRODUCTS.forEach(p=>{ if(!p.images) return; if(/^(square|circle|triangle)-(tee|hoodie|sweatshirt|tote|cap)-(white|grey|yellow|blue)$/.test(p.id)) return; const have=new Set(p.images); EXTRA.forEach(n=>{ if(p.images.length<6 && !have.has(I(n))) { p.images.push(I(n)); have.add(I(n)); } }); });
 /* Stock per size (placeholder): 0 = sold out, 1 to 3 = low stock */
 const STOCK = {'circle-tee':{XS:0,L:2},'triangle-tee':{XL:0,S:3},'circle-sweat':{XS:0,M:1},'logo-hoodie':{S:2},'square-tee':{XL:1}};
 const stockOf = (id,size) => (STOCK[id] && size in STOCK[id]) ? STOCK[id][size] : 20;
@@ -477,7 +488,7 @@ const views = {
        // 6 products + 2 promos = two full rows of 4
     
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
-    const LOOK = [['square-tee-white','square-tee','tee-white-square-front'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
+    const LOOK = [['sweat-blue-circle-front','circle-sweatshirt-blue','sweat-blue-circle-threeq',true],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','label-detail'],['circle-tee-blue','circle-tee','circle-tee-red']];
     const tile = ([img,id,alt,asProduct]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${asProduct?p.id:c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${asProduct?'Shop now':'Shop '+esc(c.name)}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(asProduct?p.name:c.name)}</span><span class="price">${asProduct?fmt(p.price):n+' '+(n===1?'style':'styles')}</span></span></span></a>`; };
@@ -485,8 +496,8 @@ const views = {
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}
     </section>
     ${catBig()}
-    <div class="strip"><h2>New in</h2><span class="secr"><span class="count">13 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
-    <section class="wall one studio">${['square-tee-white','circle-hoodie-grey','circle-tote-blue','triangle-tee-yellow','square-hoodie-white','circle-tote-grey','circle-tee-blue','triangle-hoodie-yellow','square-tote-white','circle-tee-grey','circle-hoodie-blue','triangle-tote-yellow','circle-cap-grey'].map(byId).map(card).join('')}</section>
+    <div class="strip"><h2>New in</h2><span class="secr"><span class="count">15 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
+    <section class="wall one studio">${['square-tee-white','circle-hoodie-grey','circle-tote-blue','circle-sweatshirt-grey','triangle-tee-yellow','square-hoodie-white','circle-tote-grey','triangle-sweatshirt-yellow','circle-tee-blue','triangle-hoodie-yellow','square-tote-white','circle-tee-grey','circle-hoodie-blue','triangle-tote-yellow','circle-cap-grey'].map(byId).map(card).join('')}</section>
     <div class="strip featstrip"><h2>Featured</h2></div>
     <section class="duo">
       ${CATEGORIES.map((c,i)=>{const src=[I('tee-blue-circle-front'),I('hoodie-yellow-triangle-front'),I('tote-grey-circle-front')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
