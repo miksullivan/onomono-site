@@ -689,7 +689,7 @@ const views = {
           <fieldset><legend>Shipping method</legend><div class="ship">
             ${SHIPPING.map((s,i)=>`<label><span class="l"><input type="radio" name="ship" value="${s.id}" ${i===0?'checked':''}><span>${s.label}<br><span class="mute">${s.note}</span></span></span><span class="price" data-shipprice="${s.id}"></span></label>`).join('')}
           </div></fieldset>
-          <fieldset><legend>Payment</legend>
+          <fieldset id="payfs"><legend>Payment</legend>
             <p class="testpay"><b>Test mode.</b> No card is charged. Use card number 4242 4242 4242 4242, any future expiry date (for example 08/29) and any 3-digit security code.</p>
             ${f('card','Card number','text','cc-number',true,'inputmode="numeric" placeholder="1234 1234 1234 1234"')}
             <div class="cols">${f('exp','Expiry (MM/YY)','text','cc-exp',true,'inputmode="numeric" placeholder="MM/YY"')}${f('cvc','Security code','text','cc-csc',true,'inputmode="numeric" placeholder="CVC"')}</div>
@@ -863,7 +863,7 @@ function route(){
   const t = titleFor(h); document.title = (t ? t+' · ' : '') + 'ONOMONO';
   $$('#catnav a').forEach(a=>a.toggleAttribute('aria-current', a.getAttribute('href')==='#'+((p||c||h==='shop')?'shop':po?'journal':h)));
   setMenu(false);
-  if (h==='checkout') renderSummary();
+  if (h==='checkout') { renderSummary(); stripeCheck(); }
   if (h==='newsletter') { reveal(); $('#newsletter').scrollIntoView(); return; }
   window.scrollTo(0,0);
   $('#searchbtn').toggleAttribute('aria-current', h==='search');
@@ -925,6 +925,35 @@ view.addEventListener('input', e => {
   if (t.id==='exp') { const n=t.value.replace(/\D/g,'').slice(0,4); t.value = n.length>2 ? n.slice(0,2)+'/'+n.slice(2) : n; }
   if (t.id==='cvc') t.value = t.value.replace(/\D/g,'').slice(0,4);
 });
+/* ================= Stripe Checkout (test mode demo) =================
+   /api/checkout says whether a Stripe test key is configured. If it is, "Pay" sends the visitor to Stripe's hosted
+   checkout and they come back to #order. If not (or if Stripe is unreachable), the original simulated checkout runs. */
+let stripeOn = false;
+const stripeCheck = () => fetch('/api/checkout').then(r => r.ok ? r.json() : {}).then(j => {
+  stripeOn = !!j.enabled; const fs = $('#payfs');
+  if (stripeOn && fs) fs.innerHTML = '<legend>Payment</legend><p class="testpay"><b>Test mode.</b> You will pay on Stripe\'s secure page. No card is charged. Use card number 4242 4242 4242 4242, any future expiry date (for example 08/29) and any 3-digit security code.</p>';
+}).catch(() => {});
+const startStripe = async (order, shipId, d, btn, t) => {
+  try {
+    const items = order.lines.map(l => { const p = byId(l.id); return {name:p.name, desc:`${l.colour||p.colour} · ${l.size}`, price:p.price, qty:l.qty}; });
+    const r = await fetch('/api/checkout', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({items, email:d.email, shipping:shipId, promo:t.code, order:order.no})});
+    const j = r.ok ? await r.json() : null;
+    if (!j || !j.url) return false;
+    store.set('pendingorder', order);
+    location.href = j.url; return true;
+  } catch { return false; }
+};
+/* Back from Stripe: confirm the payment, then show the order page */
+const stripeReturn = async () => {
+  const id = new URLSearchParams(location.search).get('session_id'); if (!id) return;
+  history.replaceState(null, '', location.pathname + '#order');
+  const o = store.get('pendingorder', null);
+  try {
+    const j = await (await fetch('/api/session?id=' + encodeURIComponent(id))).json();
+    if (j.paid && o && o.no === j.order) { store.set('promo',''); store.set('lastorder', o); store.set('pendingorder', null); cart = []; saveCart(); }
+  } catch {}
+  route();
+};
 view.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
@@ -945,15 +974,13 @@ view.addEventListener('submit', e => {
     store.set('details', d);
     if (d.optin) signup(d.email, 'checkout');
     const btn = $('#paybtn'); btn.disabled = true; btn.textContent = 'Processing…';
-    // TODO: replace with Stripe (Payment Element or Checkout Session) once the ONOMONO Stripe account is set up.
-    setTimeout(() => {
-      const no = 'ONO-' + Date.now().toString(36).toUpperCase().slice(-6);
-      store.set('promo','');
-      store.set('lastorder', {no, email:d.email, first:d.first, lines:cart.slice(), sub:t.sub, disc:t.disc, code:t.code, ship:t.ship, total:t.total,
-        shipLabel:SHIPPING.find(s=>s.id===shipId).label,
-        address:[`${d.first} ${d.last}`, d.addr1, d.addr2, `${d.city} ${d.postcode}`, d.country].filter(Boolean).join(', '), addrLines:[`${d.first} ${d.last}`, d.addr1, d.addr2, `${d.city} ${d.postcode}`, d.country].filter(Boolean)});
-      cart = []; saveCart(); location.hash = 'order';
-    }, 900);
+    const no = 'ONO-' + Date.now().toString(36).toUpperCase().slice(-6);
+    const order = {no, email:d.email, first:d.first, lines:cart.slice(), sub:t.sub, disc:t.disc, code:t.code, ship:t.ship, total:t.total,
+      shipLabel:SHIPPING.find(s=>s.id===shipId).label,
+      address:[`${d.first} ${d.last}`, d.addr1, d.addr2, `${d.city} ${d.postcode}`, d.country].filter(Boolean).join(', '), addrLines:[`${d.first} ${d.last}`, d.addr1, d.addr2, `${d.city} ${d.postcode}`, d.country].filter(Boolean)};
+    const finish = () => { store.set('promo',''); store.set('lastorder', order); cart = []; saveCart(); location.hash = 'order'; };
+    if (stripeOn) { startStripe(order, shipId, d, btn, t).then(ok => { if (!ok) { stripeOn = false; setTimeout(finish, 900); } }); return; }
+    setTimeout(finish, 900);
   }
 });
 document.addEventListener('keydown', e => { if (e.key==='Escape') { if (bag.classList.contains('on')) closeBag(); } });
@@ -1143,7 +1170,7 @@ document.addEventListener('keydown', e => { if (e.key==='Escape' && !$('#mobilem
 $('#yr').textContent = new Date().getFullYear();
 saveCart();
 const offerOnLoad = location.hash==='#offer'; if (offerOnLoad) history.replaceState(null,'',location.pathname+location.search);
-route(); if (offerOnLoad) maybePop(true);
+route(); stripeReturn(); if (offerOnLoad) maybePop(true);
 }
 document.addEventListener('click', e => { const a=e.target.closest('[data-jump]'); if(!a) return; e.preventDefault(); const t=document.getElementById(a.dataset.jump); if(t&&t.tagName==='DETAILS') t.open=true; if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
 
