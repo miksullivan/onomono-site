@@ -241,7 +241,7 @@ const POSTS = [
          'Each tee is washed before it leaves the factory to take out most of the shrinkage. Wash it cold, dry it flat and it should stay the size you bought for years.',
          'A heavyweight tee is not a fashion statement. It is just a better version of the thing you already wear most.',
          'Buy fewer, wear them more.']},
-  {id:'journal-the-label', cat:'Making', head:'The label', date:'12th September', img:'tee-grey-circle-back', title:'The label: small details, made to last',
+  {id:'journal-the-label', cat:'Making', head:'The label', date:'12th September', img:'journal-label', title:'The label: small details, made to last',
    body:['Nobody buys a garment for the label, but everyone notices a bad one. Ours is woven, not printed, and stitched on all four sides so it never curls.',
          'We spent longer on that small rectangle than most people would think reasonable. It went through five rounds of samples before we were happy.',
          'The first versions were printed satin. They looked sharp on day one and frayed by the tenth wash. The edges scratched, and the ink faded unevenly.',
