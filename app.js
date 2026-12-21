@@ -715,14 +715,7 @@ const views = {
       </div>
       <p><span class="lbl mute" style="display:block;margin-bottom:20px">Delivering to</span>${(o.addrLines||o.address.split(', ')).map(esc).join('<br>')}</p>
       <div><a class="btn" href="#shop">Continue shopping</a></div>
-    </section>
-    <section class="mailwrap" aria-label="Confirmation email preview"><p class="lbl mute">Email preview</p>
-      <div class="mail"><div class="mailhead"><span class="mute">From: ONOMONO</span><span class="mute">Subject: Your order ${esc(o.no)} is confirmed</span></div>
-        <div class="mailbody"><img class="maillogo" src="logo.svg" alt="ONOMONO"><h2>Thanks, ${esc(o.first)}.</h2><p>We've got your order and we're getting it ready. You'll get another email with tracking as soon as it ships.</p>
-          <div class="maillines">${o.lines.map(l=>lineHtml(l,0,false)).join('')}</div>
-          <div class="sumrow total"><span>Total paid</span><span class="price">${fmt(o.total)}</span></div>
-          <a class="btn wide" href="#shop">Shop new in</a>
-          <p class="mute mailfoot">ONOMONO · Designed in the UK · Free returns within 30 days</p></div></div></section>`;
+    </section>`;
   },
   faq(){
     const S = [
