@@ -1881,3 +1881,7 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
   body.greypage .top .tools .hamcell>.tl,.top .tools .hamcell>.tl{padding:0 12px}
 }
 @media(max-width:340px){.top .logo{max-width:104px}.top .logo img{width:100%;height:auto}.top .tools .cell>.tl{padding:0 8px}}
+/* Touch: no hover, so the second product image fades in on its own (tap goes straight to the product) */
+@keyframes swapfade{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media(hover:none),(pointer:coarse){.card:not(.filler) .swap .ph+.ph,.look .swap .ph+.ph{animation:swapfade 5s ease-in-out infinite}.card:nth-child(even) .swap .ph+.ph{animation-delay:-2.5s}}
+@media(prefers-reduced-motion:reduce){.swap .ph+.ph{animation:none!important}}
