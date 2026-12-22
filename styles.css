@@ -359,14 +359,22 @@ body.copage .cobk{display:inline-block;grid-column:1;grid-row:1;justify-self:sta
 body.copage .sumwrap{top:25px}
 .editorial+.strip{padding-top:var(--s6)}
 /* Newsletter popup */
-.nlpop{position:fixed;left:var(--pad);bottom:var(--pad);z-index:45;width:max-content;max-width:calc(100% - 2 * var(--pad));background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:20px;display:grid;gap:10px;opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
-.nlpop.on{opacity:1;transform:none}
+.nlpop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:var(--pad);background:rgb(0 0 0 / .5);opacity:0;transition:opacity .35s ease}
+.nlpop[hidden]{display:none}
+.nlpop.on{opacity:1}
+.nlbox{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(880px,100%);max-height:100%;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:8px;overflow:hidden;transform:translateY(16px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nlpop.on .nlbox{transform:none}
+.nlimg{display:block;width:100%;height:100%;min-height:440px;object-fit:cover;background:var(--soft)}
+.nlbody{position:relative;display:grid;align-content:center;gap:10px;padding:56px 28px 28px}
 .nlh{font-size:22px;font-weight:500;letter-spacing:0;margin:0;padding-right:28px}
-.nlp{margin:0;font-size:15px;color:var(--mute);white-space:nowrap}
+.nlp{margin:0;font-size:15px;color:var(--mute)}
 .nlmsg{margin:0;font-size:15px;font-weight:500}
 .nlmsg:empty{display:none}
 .nlx{position:absolute;top:10px;right:12px;width:28px;height:28px;border:0;background:none;color:inherit;font:300 26px/1 var(--ff);cursor:pointer}
-@media(max-width:700px){.nlpop{left:0;right:0;bottom:0;width:100%;max-width:none;border-radius:8px 8px 0 0;border-width:1px 0 0;padding:20px var(--pad) calc(20px + env(safe-area-inset-bottom))}.nlpop .newsform{grid-template-columns:1fr}.nlp{white-space:normal}}
+.nlpop .newsform{grid-template-columns:1fr;gap:8px}
+html.nlon,html.nlon body{overflow:hidden}
+@media(max-width:700px){.nlbox{grid-template-columns:1fr;width:min(420px,100%);overflow-y:auto}.nlimg{height:min(34vh,260px);min-height:0;object-position:50% 25%}.nlbody{position:static;padding:20px 20px 24px}.nlx{top:8px;right:8px;background:var(--bg);border-radius:50%}}
+@media(prefers-reduced-motion:reduce){.nlpop,.nlbox{transition:none}}
 /* Shop and category pages: same flush wall as the homepage */
 .wall.shopwall{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 calc(-1 * var(--pad))}
 /* Coming soon state */
@@ -1312,7 +1320,6 @@ details.pbsec>summary h2>span:first-child{display:inline-block;min-width:1.6em}
   .pdpb .sizes .pbsgm{display:block;position:absolute;right:0;top:-26px;margin:0;padding:0}
   .pdpb .pbsg:not(.pbsgm){display:none}
 }
-@media(max-width:760px){body.sbon .nlpop{bottom:67px;border-radius:0;border-width:1px 0;padding-bottom:20px}}
 .pdpb .pbinfo h1{margin-bottom:27px}@media(max-width:760px){.pdpb .pbinfo h1{font-size:40px}}
 @media(max-width:760px){.pdpb #addbtn{margin-top:12px}}
 /* 05 Related: sits in the panel rhythm */

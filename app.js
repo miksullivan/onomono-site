@@ -1004,26 +1004,40 @@ $('#newsform').addEventListener('submit', async e => {
   inp.value = ''; msg.textContent = "You're on the list. Thanks for signing up.";
 });
 
-/* Newsletter popup: small, once per visitor, after 20s or half-way down the page.
-   Closing snoozes it for 30 days. Never on bag/checkout, never for subscribers. */
+/* Newsletter popup: centred modal with an image, once per visitor, after 20s or half-way down the page.
+   Closing (button, Escape or backdrop click) snoozes it for 30 days. Locks page scroll while open.
+   Never on bag/checkout, never for subscribers. */
 (() => {
   const pop = $('#nlpop'), DAY = 864e5;
   const blocked = () => ['cart','checkout','order'].includes(location.hash.slice(1)) || $('#bag').getAttribute('aria-hidden')!=='true';
   const eligible = () => !store.get('nl-done',false) && store.get('subscribers',[]).length===0 && Date.now() > store.get('nl-snooze',0);
   if (!eligible()) return;
-  let shown = false, timer;
+  let shown = false, timer, prev;
   const show = () => {
     if (shown || !eligible() || blocked()) return;
     shown = true; clearTimeout(timer); removeEventListener('scroll', onSc);
-    pop.hidden = false; requestAnimationFrame(()=>pop.classList.add('on'));
+    prev = document.activeElement; document.documentElement.classList.add('nlon');
+    pop.hidden = false; requestAnimationFrame(()=>{ pop.classList.add('on'); $('#nlemail').focus({preventScroll:true}); });
   };
-  const hide = () => { pop.classList.remove('on'); setTimeout(()=>{pop.hidden=true}, 350); };
+  const hide = () => { pop.classList.remove('on'); document.documentElement.classList.remove('nlon');
+    setTimeout(()=>{pop.hidden=true}, 350); if (prev && prev.isConnected) prev.focus({preventScroll:true}); };
   const onSc = () => { const max = document.documentElement.scrollHeight - innerHeight; if (max>0 && scrollY/max >= .5) show(); };
   timer = setTimeout(show, 20000);
   addEventListener('scroll', onSc, {passive:true});
   addEventListener('hashchange', () => { if (shown && !pop.hidden && blocked()) hide(); });
   $('#nlx').addEventListener('click', () => { store.set('nl-snooze', Date.now() + 30*DAY); hide(); });
-  addEventListener('keydown', e => { if (e.key==='Escape' && !pop.hidden) $('#nlx').click(); });
+  pop.addEventListener('click', e => { if (e.target===pop) $('#nlx').click(); });
+  addEventListener('keydown', e => {
+    if (pop.hidden) return;
+    if (e.key==='Escape') { $('#nlx').click(); return; }
+    if (e.key==='Tab') { /* keep focus inside the dialog */
+      const f = [...pop.querySelectorAll('button,input')].filter(x=>!x.disabled && x.offsetParent);
+      if (!f.length) return; const first=f[0], last=f[f.length-1];
+      if (e.shiftKey && document.activeElement===first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement===last) { e.preventDefault(); first.focus(); }
+      else if (!pop.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  });
   $('#nlform').addEventListener('submit', async e => {
     e.preventDefault();
     const inp = $('#nlemail'), msg = $('#nlmsg'), v = inp.value.trim();
