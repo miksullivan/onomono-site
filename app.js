@@ -25,8 +25,9 @@ const PROMO = {
   on: true,
   label: 'Winter Sale',
   title: 'Circle. Square.\nTriangle. Repeat.',  // \n = line break
-  desktop: 'img/tote-season-street.jpg',
-  mobile: 'img/tote-season-street.jpg',
+  desktop: 'img/promo-desktop.jpg',
+  mobile: 'img/promo-desktop.jpg',   // no mobile crop yet: reuses the desktop image
+  mobileFocus: '20%',                // horizontal focus point when the image is cropped on phones (0% left, 100% right)
   alt: '',
   link: '#shop'
 };
@@ -570,7 +571,7 @@ const views = {
     ${catBig()}
     <div class="strip"><h2>New in</h2><span class="secr"><span class="count">15 items</span><a class="link" href="#shop">View all</a><span class="arrows"><button type="button" class="arr" data-scroll="-1" aria-label="Previous"></button><button type="button" class="arr" data-scroll="1" aria-label="Next"></button></span></span></div>
     <section class="wall one studio">${['square-tee-white','circle-hoodie-grey','circle-tote-blue','circle-sweatshirt-grey','triangle-tee-yellow','square-hoodie-white','circle-tote-grey','triangle-sweatshirt-yellow','circle-tee-blue','triangle-hoodie-yellow','square-tote-white','circle-tee-grey','circle-hoodie-blue','triangle-tote-yellow','circle-cap-grey'].map(byId).map(card).join('')}</section>
-    ${PROMO.on?`<a class="promoban" href="${esc(PROMO.link)}"><picture><source media="(max-width:760px)" srcset="${esc(PROMO.mobile)}"><img src="${esc(PROMO.desktop)}" alt="${esc(PROMO.alt||'')}" loading="lazy"></picture><span class="pb-txt">${PROMO.label?`<span class="pb-lbl">${esc(PROMO.label)}</span>`:''}<b>${esc(PROMO.title).replace(/\n/g,'<br>')}</b></span></a>`:''}
+    ${PROMO.on?`<a class="promoban" href="${esc(PROMO.link)}" style="--pbfx:${esc(PROMO.mobileFocus||'50%')}"><picture><source media="(max-width:760px)" srcset="${esc(PROMO.mobile)}"><img src="${esc(PROMO.desktop)}" alt="${esc(PROMO.alt||'')}" loading="lazy"></picture><span class="pb-txt">${PROMO.label?`<span class="pb-lbl">${esc(PROMO.label)}</span>`:''}<b>${esc(PROMO.title).replace(/\n/g,'<br>')}</b></span></a>`:''}
     <div class="strip featstrip"><h2>Featured</h2></div>
     <section class="duo">
       ${CATEGORIES.map((c,i)=>{const src=[I('tee-blue-circle-front'),I('hoodie-yellow-triangle-front'),I('tote-grey-circle-front')][i];const dark=i!==0;const n=PRODUCTS.filter(x=>x.cat===c.id).length;return `<a class="tile ${dark?'dark':''}" href="#${c.id}">${pic(src)}<span class="cap">${esc(c.name)}</span><span class="go">${n?`Shop ${esc(c.name)}`:'Coming soon'}</span></a>`}).join('')}
