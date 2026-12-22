@@ -9,6 +9,13 @@ const ANNOUNCEMENT = {
   highlight: 'Extra 10% Off',
   after: 'New In'
 };
+/* Thin bar ABOVE the nav (half the nav's height). Same on/off idea: on:true / on:false.
+   "text" repeats across the bar, split by "sep". */
+const TOPBAR = {
+  on: true,
+  text: 'Winter Sale is live | Extra 10% Off',
+  sep: '+info'
+};
 
 /* ================= Catalogue (placeholder content: swap for real products) =================
    Categories: rename freely; ids are used in links (#t-shirts etc).
@@ -426,6 +433,16 @@ $('#menubtn').addEventListener('click', () => setMenu($('#mobilemenu').hidden));
 
 
 const top = $('#top');
+if (TOPBAR.on) {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const g = `<span class="tb-g"><u>${esc(TOPBAR.text)}</u><i>${esc(TOPBAR.sep)}</i></span>`;
+  const tb = document.createElement('div');
+  tb.className = 'topbar'; tb.id = 'topbar';
+  tb.setAttribute('role', 'region'); tb.setAttribute('aria-label', 'Announcement');
+  tb.innerHTML = `<div class="tb-t">${g.repeat(4)}<span aria-hidden="true">${g.repeat(4)}</span></div>`;
+  top.before(tb);
+  document.body.classList.add('hastb');
+}
 /* Announcement bar: its own strip straight after the header (the header itself is untouched) */
 if (ANNOUNCEMENT.on) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -1900,3 +1900,14 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 @media(prefers-reduced-motion:reduce){.ann-t{animation:none;width:100%;justify-content:center}.ann-t>span[aria-hidden]{display:none}}
 body.copage .ann{display:none}
 @media(max-width:760px){.ann{font-size:14px}}
+
+/* Thin bar above the nav: half the nav height (toggle in app.js: TOPBAR.on) */
+.topbar{height:calc(var(--hh) / 2);background:#86f198;color:#000;overflow:hidden;position:relative;z-index:31;font:500 13px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
+.tb-t{display:flex;width:max-content;height:100%;align-items:center;animation:tbmove 40s linear infinite}
+.tb-t>*{display:flex;flex:none}
+.tb-g{display:flex;align-items:center;flex:none;white-space:nowrap}
+.tb-g>u{text-underline-offset:2px;text-decoration-thickness:1px;padding:0 clamp(40px,6vw,100px)}
+.tb-g>i{font-style:normal}
+@keyframes tbmove{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tb-t{animation:none;width:100%;justify-content:center}.tb-t>.tb-g:nth-child(n+2),.tb-t>span[aria-hidden]{display:none}}
+body.copage .topbar{display:none}
