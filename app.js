@@ -6,7 +6,7 @@
 const ANNOUNCEMENT = {
   on: true,
   before: 'Winter Sale',
-  highlight: 'Extra 10% Off',
+  highlight: 'Extra 10% Off · Code WINTER10',  // placeholder code, not wired to checkout
   after: 'New In'
 };
 /* Scroll speed for both bars, in pixels per second (higher = faster) */
@@ -14,7 +14,7 @@ const BAR_SPEED = 30;
 /* Thin bar ABOVE the nav (half the nav's height). Same on/off idea: on:true / on:false.
    "text" repeats across the bar, split by "sep". */
 const TOPBAR = {
-  on: true,
+  on: false,  // switched off for now; set to true to bring it back
   text: 'Winter Sale is live | Extra 10% Off',
   sep: '+info'
 };
