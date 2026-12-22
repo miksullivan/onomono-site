@@ -555,11 +555,11 @@ const views = {
        // 6 products + 2 promos = two full rows of 4
     
     // Editorial stack: six photos (three rows of two), one per product, details on hover.
-    const LOOK = [['sweat-blue-circle-front','circle-sweatshirt-blue','sweat-blue-circle-side',true],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
+    const LOOK = [['sweat-blue-circle-front','circle-sweatshirt-blue','sweat-blue-circle-side',true,'sweats'],['tee-grey-circle-front','circle-tee-grey','tee-grey-circle-side-left',true],['hoodie-blue-circle-front','circle-hoodie-blue','hoodie-blue-circle-side-left',true],
                   ['square-tee-white','square-tee','label-detail'],['tote-yellow','logo-tote','label-detail'],['circle-tee-blue','circle-tee','circle-tee-red']];
-    const tile = ([img,id,alt,asProduct]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${asProduct?p.id:c.id}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${asProduct?'Shop now':'Shop '+esc(c.name)}</span></div>
+    const tile = ([img,id,alt,asProduct,to]) => { const p=byId(id), c=catOf(p.cat), n=PRODUCTS.filter(x=>x.cat===c.id).length; return `<a class="look" href="#${to||(asProduct?p.id:c.id)}"><div class="swap">${pic(I(img))}${pic(I(alt))}<span class="fys" aria-hidden="true">${asProduct?'Shop now':'Shop '+esc(c.name)}</span></div>
       <span class="lookinfo"><span><span class="nm">${esc(asProduct?p.name:c.name)}</span><span class="price">${asProduct?fmt(p.price):n+' '+(n===1?'style':'styles')}</span></span></span></a>`; };
-    return `<section class="editorial" aria-label="Lookbook"><div class="herohead"><h1>Circle. Square.<br>Triangle.&nbsp;Repeat.</h1></div>
+    return `<section class="editorial" aria-label="Lookbook">
       ${[0].map(i=>`<div class="erow">${tile(LOOK[i])}${tile(LOOK[i+1])}</div>`).join('')}
     </section>
     ${catBig()}

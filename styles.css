@@ -1836,10 +1836,12 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 /* Featured category tiles: labels sit on light studio backgrounds, so black with no shadow */
 .duo .tile.dark .cap{color:#000;text-shadow:none}
 /* Hero: right-hand tile shows "View" on hover, same type as the headline on the left */
-.erow .look:nth-child(2)::after{content:"View.\A T-Shirts";white-space:pre;position:absolute;z-index:4;left:max(var(--pad),20px);top:max(var(--pad),20px);color:#000;font-size:clamp(36px,4.6vw,72px);font-weight:500;line-height:1;letter-spacing:-.01em;pointer-events:none;opacity:0;transition:opacity .3s}
-.erow .look:nth-child(2):hover::after,.erow .look:nth-child(2):focus-visible::after{opacity:1}
-@media (hover:none){.erow .look:nth-child(2)::after{opacity:1}}
-@media(max-width:760px){.erow .look:nth-child(2)::after{left:var(--pad);top:20px;font-size:calc(26px - 1px);line-height:1.08}}
+.erow .look:nth-child(1)::after{content:"View.\A Sweatshirts"}
+.erow .look:nth-child(2)::after{content:"View.\A T-Shirts"}
+.erow .look:nth-child(1)::after,.erow .look:nth-child(2)::after{white-space:pre;position:absolute;z-index:4;left:max(var(--pad),20px);top:max(var(--pad),20px);color:#000;font-size:clamp(36px,4.6vw,72px);font-weight:500;line-height:1;letter-spacing:-.01em;pointer-events:none;opacity:0;transition:opacity .3s}
+.erow .look:nth-child(1):hover::after,.erow .look:nth-child(1):focus-visible::after,.erow .look:nth-child(2):hover::after,.erow .look:nth-child(2):focus-visible::after{opacity:1}
+@media (hover:none){.erow .look:nth-child(1)::after,.erow .look:nth-child(2)::after{opacity:1}}
+@media(max-width:760px){.erow .look:nth-child(1)::after,.erow .look:nth-child(2)::after{left:var(--pad);top:20px;font-size:calc(26px - 1px);line-height:1.08}}
 /* Hero tiles: no hover zoom, so the gap above the model's hair stays identical in both photos */
 .erow .look:hover img,.erow .look:focus-visible img{transform:none}
 /* About intro: large type matching .catbig, ONOMONO as plain text */
