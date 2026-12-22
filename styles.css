@@ -1886,8 +1886,10 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 @media(hover:none),(pointer:coarse){.card:not(.filler) .swap .ph+.ph,.look .swap .ph+.ph{animation:swapfade 5s ease-in-out infinite}.card:nth-child(7n+1) .swap .ph+.ph,.look:nth-child(1) .swap .ph+.ph{animation-duration:5s;animation-delay:0s}.card:nth-child(7n+2) .swap .ph+.ph,.look:nth-child(2) .swap .ph+.ph{animation-duration:5.6s;animation-delay:-1.3s}.card:nth-child(7n+3) .swap .ph+.ph,.look:nth-child(3) .swap .ph+.ph{animation-duration:4.7s;animation-delay:-3.1s}.card:nth-child(7n+4) .swap .ph+.ph,.look:nth-child(4) .swap .ph+.ph{animation-duration:6.1s;animation-delay:-0.7s}.card:nth-child(7n+5) .swap .ph+.ph,.look:nth-child(5) .swap .ph+.ph{animation-duration:5.3s;animation-delay:-4.2s}.card:nth-child(7n+6) .swap .ph+.ph,.look:nth-child(6) .swap .ph+.ph{animation-duration:4.9s;animation-delay:-2.2s}.card:nth-child(7n+7) .swap .ph+.ph,.look:nth-child(7) .swap .ph+.ph{animation-duration:5.8s;animation-delay:-3.7s}}
 @media(prefers-reduced-motion:reduce){.swap .ph+.ph{animation:none!important}}
 
+/* Bar colour: change it here, both bars use it */
+:root{--annbg:#f5dd09}
 /* Announcement bar (toggle in app.js: ANNOUNCEMENT.on) */
-.ann{background:#86f198;color:#000;overflow:hidden;position:relative;z-index:2;font:500 15px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
+.ann{background:var(--annbg);border-bottom:1px solid #000;color:#000;overflow:hidden;position:relative;z-index:2;font:500 15px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
 .ann-t{display:flex;width:max-content;animation:annmove 28s linear infinite}
 .ann-t>*{display:flex;flex:none}
 .ann-g{display:flex;align-items:center;flex:none}
@@ -1902,7 +1904,7 @@ body.copage .ann{display:none}
 @media(max-width:760px){.ann{font-size:14px}}
 
 /* Thin bar above the nav: half the nav height (toggle in app.js: TOPBAR.on) */
-.topbar{height:calc(var(--hh) / 2);background:#86f198;color:#000;overflow:hidden;position:relative;z-index:31;font:500 13px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
+.topbar{height:calc(var(--hh) / 2);background:var(--annbg);border-top:1px solid #000;box-sizing:border-box;color:#000;overflow:hidden;position:relative;z-index:31;font:500 13px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
 .tb-t{display:flex;width:max-content;height:100%;align-items:center;animation:tbmove 40s linear infinite}
 .tb-t>*{display:flex;flex:none}
 .tb-g{display:flex;align-items:center;flex:none;white-space:nowrap}
