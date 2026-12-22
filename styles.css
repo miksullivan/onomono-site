@@ -1913,3 +1913,16 @@ body.copage .ann{display:none}
 @keyframes tbmove{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tb-t{animation:none;width:100%;justify-content:center}.tb-t>.tb-g:nth-child(n+2),.tb-t>span[aria-hidden]{display:none}}
 body.copage .topbar{display:none}
+
+/* Promo banner (home, under "New in"). Config: PROMO at the top of app.js. Not rendered when off, so no gap. */
+.promoban{position:relative;display:block;margin-top:var(--s4);aspect-ratio:12/5;overflow:hidden;background:var(--soft);color:#fff;text-decoration:none}
+.promoban picture,.promoban img{display:block;width:100%;height:100%}
+.promoban img{object-fit:cover;transition:transform .6s ease}
+.promoban::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);pointer-events:none}
+.pb-txt{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 var(--pad);text-align:center;text-shadow:0 1px 24px rgba(0,0,0,.25)}
+.pb-txt b{font-family:var(--fd);font-weight:900;font-size:clamp(40px,6.4vw,104px);line-height:.95;max-width:100%;letter-spacing:0;text-transform:uppercase}
+.pb-lbl{font:500 clamp(12px,1.1vw,15px)/1 var(--ff);letter-spacing:.06em;text-transform:uppercase}
+.promoban:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}
+@media(hover:hover) and (pointer:fine){.promoban:hover img{transform:scale(1.03)}}
+@media(max-width:760px){.promoban{aspect-ratio:4/5;margin-top:var(--s3)}.pb-txt b{font-size:clamp(26px,8.4vw,60px);line-height:.95}}
+@media(prefers-reduced-motion:reduce){.promoban img{transition:none}}
