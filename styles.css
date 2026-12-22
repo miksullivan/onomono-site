@@ -1885,3 +1885,18 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 @keyframes swapfade{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
 @media(hover:none),(pointer:coarse){.card:not(.filler) .swap .ph+.ph,.look .swap .ph+.ph{animation:swapfade 5s ease-in-out infinite}.card:nth-child(7n+1) .swap .ph+.ph,.look:nth-child(1) .swap .ph+.ph{animation-duration:5s;animation-delay:0s}.card:nth-child(7n+2) .swap .ph+.ph,.look:nth-child(2) .swap .ph+.ph{animation-duration:5.6s;animation-delay:-1.3s}.card:nth-child(7n+3) .swap .ph+.ph,.look:nth-child(3) .swap .ph+.ph{animation-duration:4.7s;animation-delay:-3.1s}.card:nth-child(7n+4) .swap .ph+.ph,.look:nth-child(4) .swap .ph+.ph{animation-duration:6.1s;animation-delay:-0.7s}.card:nth-child(7n+5) .swap .ph+.ph,.look:nth-child(5) .swap .ph+.ph{animation-duration:5.3s;animation-delay:-4.2s}.card:nth-child(7n+6) .swap .ph+.ph,.look:nth-child(6) .swap .ph+.ph{animation-duration:4.9s;animation-delay:-2.2s}.card:nth-child(7n+7) .swap .ph+.ph,.look:nth-child(7) .swap .ph+.ph{animation-duration:5.8s;animation-delay:-3.7s}}
 @media(prefers-reduced-motion:reduce){.swap .ph+.ph{animation:none!important}}
+
+/* Announcement bar (toggle in app.js: ANNOUNCEMENT.on) */
+.ann{grid-column:1/-1;grid-row:2;margin:-16px calc(-1 * var(--pad)) -14px;background:#86f198;color:#000;overflow:hidden;position:relative;z-index:2;font:500 15px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
+.ann-t{display:flex;width:max-content;animation:annmove 28s linear infinite}
+.ann-t>*{display:flex;flex:none}
+.ann-g{display:flex;align-items:center;flex:none}
+.ann-g>*{padding:0 clamp(24px,4vw,64px);white-space:nowrap}
+.ann-g>b{font-weight:500;background:#000;color:#f2f2f2;padding:10px clamp(14px,2vw,28px);margin:0 clamp(10px,2vw,28px)}
+.ann-g>i{font-style:normal;padding:0}
+.ann-g>span{padding:0 clamp(10px,2vw,28px)}
+.ann-g{height:40px}
+@keyframes annmove{to{transform:translateX(-25%)}}
+@media(prefers-reduced-motion:reduce){.ann-t{animation:none;width:100%;justify-content:center}.ann-t>span[aria-hidden]{display:none}}
+body.copage .ann{display:none}
+@media(max-width:760px){.ann{margin:-16px 0 0;grid-row:2}.ann-g{height:36px}.ann{font-size:14px}}

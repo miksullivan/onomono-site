@@ -1,4 +1,15 @@
 {
+/* ================= Announcement bar (under the nav) =================
+   TO TURN IT OFF: set on:false below (or delete the line), commit, deploy.
+   TO TURN IT ON:  set on:true.
+   Text: edit the three strings. "highlight" is the black box in the middle. */
+const ANNOUNCEMENT = {
+  on: true,
+  before: 'Winter Sale',
+  highlight: 'Extra 10% Off',
+  after: 'Winter Sale'
+};
+
 /* ================= Catalogue (placeholder content: swap for real products) =================
    Categories: rename freely; ids are used in links (#t-shirts etc).
    Products: when real photos exist, add images:['a.jpg','b.jpg',...]; the first is the main
@@ -415,6 +426,18 @@ $('#menubtn').addEventListener('click', () => setMenu($('#mobilemenu').hidden));
 
 
 const top = $('#top');
+/* Announcement bar: one row inside the header, so it sticks, hides and measures with it */
+if (ANNOUNCEMENT.on) {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const group = `<span class="ann-g"><span>${esc(ANNOUNCEMENT.before)}</span><i aria-hidden="true">·</i><b>${esc(ANNOUNCEMENT.highlight)}</b><i aria-hidden="true">·</i><span>${esc(ANNOUNCEMENT.after)}</span><i aria-hidden="true">·</i></span>`;
+  const bar = document.createElement('div');
+  bar.className = 'ann'; bar.id = 'ann';
+  bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Announcement');
+  bar.innerHTML = `<div class="ann-t">${group}<span aria-hidden="true">${group.repeat(3)}</span></div>`;
+  top.appendChild(bar);
+  document.body.classList.add('hasann');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => window.dispatchEvent(new Event('resize')));
+}
 /* Sticky buy box sits right under the header, level with where the images scroll to */
 const setTh = () => document.documentElement.style.setProperty('--th', top.offsetHeight + 'px');
 setTh(); window.addEventListener('resize', setTh);
