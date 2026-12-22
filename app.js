@@ -29,7 +29,7 @@ const PROMO = {
 /* Thin bar ABOVE the nav (half the nav's height). Same on/off idea: on:true / on:false.
    "text" repeats across the bar, split by "sep". */
 const TOPBAR = {
-  on: true,
+  on: false,
   text: 'Winter Sale is live | Extra 10% Off',
   sep: '+info'
 };
