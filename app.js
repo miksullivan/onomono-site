@@ -7,7 +7,7 @@ const ANNOUNCEMENT = {
   on: true,
   before: 'Winter Sale',
   highlight: 'Extra 10% Off',
-  after: 'Winter Sale'
+  after: 'New In'
 };
 
 /* ================= Catalogue (placeholder content: swap for real products) =================

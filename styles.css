@@ -1892,11 +1892,11 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 .ann-t>*{display:flex;flex:none}
 .ann-g{display:flex;align-items:center;flex:none}
 .ann-g>*{padding:0 clamp(24px,4vw,64px);white-space:nowrap}
-.ann-g>b{font-weight:500;background:#000;color:#f2f2f2;padding:10px clamp(14px,2vw,28px);margin:0 clamp(10px,2vw,28px)}
+.ann-g>b{font-weight:500;background:#000;color:#f2f2f2;padding:15px clamp(14px,2vw,28px);margin:0 clamp(10px,2vw,28px)}
 .ann-g>i{font-style:normal;padding:0}
 .ann-g>span{padding:0 clamp(10px,2vw,28px)}
-.ann-g{height:40px}
+.ann-g{height:var(--hh)}
 @keyframes annmove{to{transform:translateX(-25%)}}
 @media(prefers-reduced-motion:reduce){.ann-t{animation:none;width:100%;justify-content:center}.ann-t>span[aria-hidden]{display:none}}
 body.copage .ann{display:none}
-@media(max-width:760px){.ann-g{height:36px}.ann{font-size:14px}}
+@media(max-width:760px){.ann{font-size:14px}}
