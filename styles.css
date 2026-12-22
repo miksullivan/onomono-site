@@ -1887,7 +1887,7 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 @media(prefers-reduced-motion:reduce){.swap .ph+.ph{animation:none!important}}
 
 /* Bar colour: change it here, both bars use it */
-:root{--annbg:#fffc00}
+:root{--annbg:#fff}/* was yellow #fffc00 */
 /* Announcement bar (toggle in app.js: ANNOUNCEMENT.on) */
 .ann{background:var(--annbg);border-bottom:1px solid #000;color:#000;overflow:hidden;position:relative;z-index:2;font:500 15px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
 .ann-t{display:flex;width:max-content;animation:annmove 28s linear infinite}
