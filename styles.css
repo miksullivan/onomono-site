@@ -362,9 +362,10 @@ body.copage .sumwrap{top:25px}
 .nlpop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:var(--pad);background:rgb(0 0 0 / .5);opacity:0;transition:opacity .35s ease}
 .nlpop[hidden]{display:none}
 .nlpop.on{opacity:1}
-.nlbox{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(880px,100%);max-height:100%;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:8px;overflow:hidden;transform:translateY(16px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nlbox{position:relative;display:grid;grid-template-columns:360px minmax(0,1fr);width:min(800px,100%);max-height:100%;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:8px;overflow:hidden;transform:translateY(16px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .nlpop.on .nlbox{transform:none}
-.nlimg{display:block;width:100%;height:100%;min-height:440px;object-fit:cover;background:var(--soft)}
+.nlimg{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 30%;background:var(--soft)}
+.nllogo{display:block;width:130px;height:auto;margin:0 0 14px}
 .nlbody{position:relative;display:grid;align-content:center;gap:10px;padding:56px 28px 28px}
 .nlh{font-size:22px;font-weight:500;letter-spacing:0;margin:0;padding-right:28px}
 .nlp{margin:0;font-size:15px;color:var(--mute)}
@@ -373,7 +374,7 @@ body.copage .sumwrap{top:25px}
 .nlx{position:absolute;top:10px;right:12px;width:28px;height:28px;border:0;background:none;color:inherit;font:300 26px/1 var(--ff);cursor:pointer}
 .nlpop .newsform{grid-template-columns:1fr;gap:8px}
 html.nlon,html.nlon body{overflow:hidden}
-@media(max-width:700px){.nlbox{grid-template-columns:1fr;width:min(420px,100%);overflow-y:auto}.nlimg{height:min(34vh,260px);min-height:0;object-position:50% 25%}.nlbody{position:static;padding:20px 20px 24px}.nlx{top:8px;right:8px;background:var(--bg);border-radius:50%}}
+@media(max-width:700px){.nlbox{grid-template-columns:1fr;width:min(420px,100%);overflow-y:auto}.nlimg{aspect-ratio:auto;height:min(34vh,260px);object-position:50% 25%}.nllogo{width:110px;margin-bottom:8px}.nlbody{position:static;padding:20px 20px 24px}.nlx{top:8px;right:8px;background:var(--bg);border-radius:50%}}
 @media(prefers-reduced-motion:reduce){.nlpop,.nlbox{transition:none}}
 /* Shop and category pages: same flush wall as the homepage */
 .wall.shopwall{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 calc(-1 * var(--pad))}
