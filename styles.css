@@ -1887,7 +1887,7 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 @media(prefers-reduced-motion:reduce){.swap .ph+.ph{animation:none!important}}
 
 /* Announcement bar (toggle in app.js: ANNOUNCEMENT.on) */
-.ann{grid-column:1/-1;grid-row:2;margin:-16px calc(-1 * var(--pad)) -14px;background:#86f198;color:#000;overflow:hidden;position:relative;z-index:2;font:500 15px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
+.ann{background:#86f198;color:#000;overflow:hidden;position:relative;z-index:2;font:500 15px/1 var(--ff);letter-spacing:.03em;text-transform:uppercase}
 .ann-t{display:flex;width:max-content;animation:annmove 28s linear infinite}
 .ann-t>*{display:flex;flex:none}
 .ann-g{display:flex;align-items:center;flex:none}
@@ -1899,4 +1899,4 @@ img[src*="heavyweight-tee-stack"]{object-position:50% 56%}
 @keyframes annmove{to{transform:translateX(-25%)}}
 @media(prefers-reduced-motion:reduce){.ann-t{animation:none;width:100%;justify-content:center}.ann-t>span[aria-hidden]{display:none}}
 body.copage .ann{display:none}
-@media(max-width:760px){.ann{margin:-16px 0 0;grid-row:2}.ann-g{height:36px}.ann{font-size:14px}}
+@media(max-width:760px){.ann-g{height:36px}.ann{font-size:14px}}

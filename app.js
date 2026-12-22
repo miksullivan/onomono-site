@@ -426,7 +426,7 @@ $('#menubtn').addEventListener('click', () => setMenu($('#mobilemenu').hidden));
 
 
 const top = $('#top');
-/* Announcement bar: one row inside the header, so it sticks, hides and measures with it */
+/* Announcement bar: its own strip straight after the header (the header itself is untouched) */
 if (ANNOUNCEMENT.on) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const group = `<span class="ann-g"><span>${esc(ANNOUNCEMENT.before)}</span><i aria-hidden="true">·</i><b>${esc(ANNOUNCEMENT.highlight)}</b><i aria-hidden="true">·</i><span>${esc(ANNOUNCEMENT.after)}</span><i aria-hidden="true">·</i></span>`;
@@ -434,10 +434,9 @@ if (ANNOUNCEMENT.on) {
   bar.className = 'ann'; bar.id = 'ann';
   bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Announcement');
   bar.innerHTML = `<div class="ann-t">${group}<span aria-hidden="true">${group.repeat(3)}</span></div>`;
-  top.appendChild(bar);
+  top.after(bar);
   document.body.classList.add('hasann');
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => window.dispatchEvent(new Event('resize')));
-}
+  }
 /* Sticky buy box sits right under the header, level with where the images scroll to */
 const setTh = () => document.documentElement.style.setProperty('--th', top.offsetHeight + 'px');
 setTh(); window.addEventListener('resize', setTh);
