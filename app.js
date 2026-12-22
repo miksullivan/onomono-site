@@ -2,9 +2,13 @@
 /* ================= Announcement bar (under the nav) =================
    TO TURN IT OFF: set on:false below (or delete the line), commit, deploy.
    TO TURN IT ON:  set on:true.
-   Text: edit the three strings. "highlight" is the black box in the middle. */
+   Text: edit the three strings. "highlight" is the black box in the middle.
+   mobileHomeOnly: true = on phones (760px and below) the bar shows on the home page only, so it
+   doesn't push content down on other pages. Set false to show it on every page on mobile too.
+   Desktop always shows it everywhere. */
 const ANNOUNCEMENT = {
   on: true,
+  mobileHomeOnly: true,
   before: 'Winter Sale',
   highlight: 'Extra 10% Off · Code WINTER10',  // placeholder code, not wired to checkout
   after: 'New In'
@@ -472,6 +476,7 @@ if (ANNOUNCEMENT.on) {
   bar.innerHTML = `<div class="ann-t">${group}<span aria-hidden="true">${group.repeat(3)}</span></div>`;
   top.after(bar);
   document.body.classList.add('hasann');
+  if (ANNOUNCEMENT.mobileHomeOnly) document.body.classList.add('ann-home-m');
   }
 /* Same scroll speed (px/s) on both bars, whatever their text length or screen width */
 const syncBarSpeed = () => {
